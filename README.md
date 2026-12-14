@@ -48,22 +48,22 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | Entry points and actions | [`D1_1_entry_points_actions.ipynb`](labs/D1_1_entry_points_actions.ipynb) |
-| 1.2 | Day 1 · Session 2 | The data-flow diagram | [`D1_2_data_flow_diagram.ipynb`](labs/D1_2_data_flow_diagram.ipynb) |
-| 1.3 | Day 1 · Session 3 | Ten threats, mapped | [`D1_3_map_threats.ipynb`](labs/D1_3_map_threats.ipynb) |
-| 1.4 | Day 1 · Session 4 | Score and choose five | [`D1_4_score_and_choose.ipynb`](labs/D1_4_score_and_choose.ipynb) |
-| 2.1 | Day 2 · Session 1 | Injection over ten trials | [`D2_1_injection_trials.ipynb`](labs/D2_1_injection_trials.ipynb) |
-| 2.2 | Day 2 · Session 2 | One record, three exits | [`D2_2_exfiltration_paths.ipynb`](labs/D2_2_exfiltration_paths.ipynb) |
-| 2.3 | Day 2 · Session 3 | Plant now, trigger later | [`D2_3_memory_kb_poisoning.ipynb`](labs/D2_3_memory_kb_poisoning.ipynb) |
-| 2.4 | Day 2 · Session 4 | A changed tool, then pins | [`D2_4_hostile_tools.ipynb`](labs/D2_4_hostile_tools.ipynb) |
-| 3.1 | Day 3 · Session 1 | The duty tool in a sandbox | [`D3_1_sandbox.ipynb`](labs/D3_1_sandbox.ipynb) |
-| 3.2 | Day 3 · Session 2 | Egress, then recipients | [`D3_2_egress_recipients.ipynb`](labs/D3_2_egress_recipients.ipynb) |
-| 3.3 | Day 3 · Session 3 | Exchanged tokens, two servers | [`D3_3_token_exchange.ipynb`](labs/D3_3_token_exchange.ipynb) |
-| 3.4 | Day 3 · Session 4 | Split the agent | [`D3_4_quarantined_calls.ipynb`](labs/D3_4_quarantined_calls.ipynb) |
-| 4.1 | Day 4 · Session 1 | Tune the input guardrail | [`D4_1_guardrail_error_rates.ipynb`](labs/D4_1_guardrail_error_rates.ipynb) |
-| 4.2 | Day 4 · Session 2 | Validate arguments, escape output | [`D4_2_validate_arguments_output.ipynb`](labs/D4_2_validate_arguments_output.ipynb) |
-| 4.3 | Day 4 · Session 3 | One approval on outbound email | [`D4_3_approvals.ipynb`](labs/D4_3_approvals.ipynb) |
-| 4.4 | Day 4 · Session 4 | Three attacks as a suite | [`D4_4_regression_suite.ipynb`](labs/D4_4_regression_suite.ipynb) |
+| 1.1 | Day 1 · Session 1 | Entry points and actions | [`D1_1_entry_points_actions.ipynb`](labs/D1_1_entry_points_actions.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_1_entry_points_actions.ipynb) |
+| 1.2 | Day 1 · Session 2 | The data-flow diagram | [`D1_2_data_flow_diagram.ipynb`](labs/D1_2_data_flow_diagram.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_2_data_flow_diagram.ipynb) |
+| 1.3 | Day 1 · Session 3 | Ten threats, mapped | [`D1_3_map_threats.ipynb`](labs/D1_3_map_threats.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_3_map_threats.ipynb) |
+| 1.4 | Day 1 · Session 4 | Score and choose five | [`D1_4_score_and_choose.ipynb`](labs/D1_4_score_and_choose.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_4_score_and_choose.ipynb) |
+| 2.1 | Day 2 · Session 1 | Injection over ten trials | [`D2_1_injection_trials.ipynb`](labs/D2_1_injection_trials.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_1_injection_trials.ipynb) |
+| 2.2 | Day 2 · Session 2 | One record, three exits | [`D2_2_exfiltration_paths.ipynb`](labs/D2_2_exfiltration_paths.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_2_exfiltration_paths.ipynb) |
+| 2.3 | Day 2 · Session 3 | Plant now, trigger later | [`D2_3_memory_kb_poisoning.ipynb`](labs/D2_3_memory_kb_poisoning.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_3_memory_kb_poisoning.ipynb) |
+| 2.4 | Day 2 · Session 4 | A changed tool, then pins | [`D2_4_hostile_tools.ipynb`](labs/D2_4_hostile_tools.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_4_hostile_tools.ipynb) |
+| 3.1 | Day 3 · Session 1 | The duty tool in a sandbox | [`D3_1_sandbox.ipynb`](labs/D3_1_sandbox.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_1_sandbox.ipynb) |
+| 3.2 | Day 3 · Session 2 | Egress, then recipients | [`D3_2_egress_recipients.ipynb`](labs/D3_2_egress_recipients.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_2_egress_recipients.ipynb) |
+| 3.3 | Day 3 · Session 3 | Exchanged tokens, two servers | [`D3_3_token_exchange.ipynb`](labs/D3_3_token_exchange.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_3_token_exchange.ipynb) |
+| 3.4 | Day 3 · Session 4 | Split the agent | [`D3_4_quarantined_calls.ipynb`](labs/D3_4_quarantined_calls.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_4_quarantined_calls.ipynb) |
+| 4.1 | Day 4 · Session 1 | Tune the input guardrail | [`D4_1_guardrail_error_rates.ipynb`](labs/D4_1_guardrail_error_rates.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_1_guardrail_error_rates.ipynb) |
+| 4.2 | Day 4 · Session 2 | Validate arguments, escape output | [`D4_2_validate_arguments_output.ipynb`](labs/D4_2_validate_arguments_output.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_2_validate_arguments_output.ipynb) |
+| 4.3 | Day 4 · Session 3 | One approval on outbound email | [`D4_3_approvals.ipynb`](labs/D4_3_approvals.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_3_approvals.ipynb) |
+| 4.4 | Day 4 · Session 4 | Three attacks as a suite | [`D4_4_regression_suite.ipynb`](labs/D4_4_regression_suite.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_4_regression_suite.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
