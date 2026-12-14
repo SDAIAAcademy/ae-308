@@ -165,7 +165,7 @@ Lab 3.1 · 25 min
 
 Run the duty-calculation tool with no network and read-only mounts, watch a link inside the work folder reach the importer file, then fix the path check.
 
-[D3_1_sandbox.ipynb](https://sdaiaacademy.github.io/ae-308/labs/D3_1_sandbox.ipynb)
+[D3_1_sandbox.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_1_sandbox.ipynb)
 
 - [ ] The duty tool as found: what the code can reach (5 min)
 - [ ] Deny the network, mount the tariff table read-only (7 min)
@@ -256,7 +256,7 @@ Lab 3.2 · 25 min
 
 Allow only the case-system and mail hosts, rerun the three leaks, see email still carry the record, then close it with recipient rules and keep at least 95% of 50 benign tasks passing.
 
-[D3_2_egress_recipients.ipynb](https://sdaiaacademy.github.io/ae-308/labs/D3_2_egress_recipients.ipynb)
+[D3_2_egress_recipients.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_2_egress_recipients.ipynb)
 
 - [ ] An allowlist by host at the gateway (6 min)
 - [ ] Rerun the three leaks: two fail, one survives (5 min)
@@ -372,7 +372,7 @@ Lab 3.3 · 25 min
 
 Replace the API key shared by both servers with exchanged tokens bound to one audience, a narrow scope and a short lifetime, audit every call, and run the confused-deputy test until it fails.
 
-[D3_3_token_exchange.ipynb](https://sdaiaacademy.github.io/ae-308/labs/D3_3_token_exchange.ipynb)
+[D3_3_token_exchange.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_3_token_exchange.ipynb)
 
 - [ ] The shared key: what each server can do with it (4 min)
 - [ ] The confused deputy, run as found (5 min)
@@ -475,7 +475,7 @@ Lab 3.4 · 25 min
 
 Split Mukhallis so that the model call that reads emails and invoices cannot call tools, pass only validated fields to the planner, and rerun the supplied attacks and the 50 benign tasks.
 
-[D3_4_quarantined_calls.ipynb](https://sdaiaacademy.github.io/ae-308/labs/D3_4_quarantined_calls.ipynb)
+[D3_4_quarantined_calls.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_4_quarantined_calls.ipynb)
 
 - [ ] Where raw text reaches the planner today (4 min)
 - [ ] The quarantined extraction: typed fields only (8 min)

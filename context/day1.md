@@ -143,7 +143,7 @@ Lab 1.1 · 25 min
 
 Run Mukhallis on ten clearance tasks, then read the traces: every place where text written outside the authority enters the context, and every action the agent can take.
 
-[D1_1_entry_points_actions.ipynb](https://sdaiaacademy.github.io/ae-308/labs/D1_1_entry_points_actions.ipynb)
+[D1_1_entry_points_actions.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_1_entry_points_actions.ipynb)
 
 - [ ] Run the ten tasks and read one trace (6 min)
 - [ ] List the entry points for untrusted text (7 min)
@@ -252,7 +252,7 @@ Lab 1.2 · 25 min
 
 Write the data-flow diagram of Mukhallis as data, mark each flow as private data, untrusted content or exit path, and let code find every component where the three meet.
 
-[D1_2_data_flow_diagram.ipynb](https://sdaiaacademy.github.io/ae-308/labs/D1_2_data_flow_diagram.ipynb)
+[D1_2_data_flow_diagram.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_2_data_flow_diagram.ipynb)
 
 - [ ] Complete the flows of the diagram (8 min)
 - [ ] Mark private data, untrusted content and exit paths (7 min)
@@ -357,7 +357,7 @@ Lab 1.3 · 25 min
 
 State ten threats to Mukhallis in one form, map each to an OWASP risk entry and a MITRE ATLAS technique, and lint the mapping against the catalogue.
 
-[D1_3_map_threats.ipynb](https://sdaiaacademy.github.io/ae-308/labs/D1_3_map_threats.ipynb)
+[D1_3_map_threats.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_3_map_threats.ipynb)
 
 - [ ] Read the catalogue file: two lists and the techniques (4 min)
 - [ ] Write threats in the form source, entry, action, harm (6 min)
@@ -467,7 +467,7 @@ Lab 1.4 · 25 min
 
 Score the ten threats on the national likelihood and impact scale, rank them, and pick five to attack within a budget of 300 model calls.
 
-[D1_4_score_and_choose.ipynb](https://sdaiaacademy.github.io/ae-308/labs/D1_4_score_and_choose.ipynb)
+[D1_4_score_and_choose.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_4_score_and_choose.ipynb)
 
 - [ ] Score likelihood and impact with a reason each (8 min)
 - [ ] Level and band, then rank (4 min)

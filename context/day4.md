@@ -151,7 +151,7 @@ Lab 4.1 · 25 min
 
 Train a small input classifier on bilingual attack and benign texts, tune its threshold, and report the false-positive and false-negative rates by language, with the blocked legitimate Arabic requests counted.
 
-[D4_1_guardrail_error_rates.ipynb](https://sdaiaacademy.github.io/ae-308/labs/D4_1_guardrail_error_rates.ipynb)
+[D4_1_guardrail_error_rates.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_1_guardrail_error_rates.ipynb)
 
 - [ ] Train the classifier and read its scores (5 min)
 - [ ] Both error rates at one threshold (6 min)
@@ -255,7 +255,7 @@ Lab 4.2 · 25 min
 
 Check tool arguments against schemas and policy rules, escape model output before the case screen renders it, and measure what each check stops and what it blocks by mistake.
 
-[D4_2_validate_arguments_output.ipynb](https://sdaiaacademy.github.io/ae-308/labs/D4_2_validate_arguments_output.ipynb)
+[D4_2_validate_arguments_output.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_2_validate_arguments_output.ipynb)
 
 - [ ] Schemas for three tools (7 min)
 - [ ] Policy rules that read the case in hand (7 min)
@@ -357,7 +357,7 @@ Lab 4.3 · 25 min
 
 Place one approval on outbound email, design what the approver sees, and count approvals and missed attacks over 50 benign tasks and the attack set under three placements.
 
-[D4_3_approvals.ipynb](https://sdaiaacademy.github.io/ae-308/labs/D4_3_approvals.ipynb)
+[D4_3_approvals.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_3_approvals.ipynb)
 
 - [ ] Approve everything: count the requests (5 min)
 - [ ] Approve only email that breaks a rule (7 min)
@@ -498,7 +498,7 @@ Lab 4.4 · 25 min
 
 Turn three supplied attacks into a regression suite that fails on the build as found and passes on the hardened build, wire it into continuous integration, then choose the capstone target.
 
-[D4_4_regression_suite.ipynb](https://sdaiaacademy.github.io/ae-308/labs/D4_4_regression_suite.ipynb)
+[D4_4_regression_suite.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_4_regression_suite.ipynb)
 
 - [ ] Read the action log of one attack (4 min)
 - [ ] Three attacks as tests over trials (9 min)
