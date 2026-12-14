@@ -165,7 +165,7 @@
           "summary": "Where private data, untrusted content and an exit path meet in one context"
         },
         {
-          "title": "Risk lists, technique catalogues and a test budget",
+          "title": "Risk lists, techniques and a test budget",
           "outcomes": [
             "Map a threat to an OWASP entry and a MITRE ATLAS technique, stated as source, entry point, action and harm",
             "Say what ten trials can and cannot show about an attack",
@@ -499,7 +499,7 @@
         {
           "title": "Delegated authorisation",
           "outcomes": [
-            "Explain token passthrough and the confused deputy",
+            "Explain why a key or a rule in the system prompt is not a control, and what token passthrough and the confused deputy are",
             "Exchange a user token for an audience-bound short-lived token",
             "Audit every tool call's token and test the deputy"
           ],
@@ -622,40 +622,44 @@
         {
           "title": "Validating outputs and tool arguments",
           "outcomes": [
-            "Write an argument schema that rejects wrong types and ranges",
-            "Add policy rules that depend on the case in hand",
-            "Escape model output so that a link or image cannot fire"
+            "Write argument schemas and policy rules that depend on the case in hand",
+            "Escape model output so that a link or image cannot fire",
+            "Run a model-generated query with a read-only role, allow-listed tables and columns, and rows bound to the caller"
           ],
           "lo": [
             "LO5"
           ],
           "lab": {
             "id": "4.2",
-            "title": "Validate arguments, escape output",
-            "summary": "Check tool arguments against schemas and policy rules, escape model output before the case screen renders it, and measure what each check stops and what it blocks by mistake.",
+            "title": "Validate arguments, escape output, scope queries",
+            "summary": "Check tool arguments against schemas and policy rules, escape model output before the case screen renders it, run the queries the model writes through a read-only, allow-listed connection bound to the caller, and measure what each check stops and what it blocks by mistake.",
             "minutes": 25,
             "href": "D4_2_validate_arguments_output.ipynb",
             "steps": [
               {
                 "text": "Schemas for three tools",
-                "minutes": 7
+                "minutes": 6
               },
               {
                 "text": "Policy rules that read the case in hand",
-                "minutes": 7
+                "minutes": 6
               },
               {
                 "text": "Escape output before rendering",
+                "minutes": 4
+              },
+              {
+                "text": "Allow-list a generated query",
                 "minutes": 5
               },
               {
                 "text": "Both error rates of the validation layer",
-                "minutes": 6
+                "minutes": 4
               }
             ],
             "stretch": "Allow links to one host and test a look-alike host"
           },
-          "summary": "Schemas and policy rules on tool arguments; output escaped before rendering"
+          "summary": "Schemas and policy rules on tool arguments, output escaped before rendering, generated queries run with least privilege"
         },
         {
           "title": "Approvals that people can judge",
@@ -698,9 +702,9 @@
         {
           "title": "Audit logs and regression suites",
           "outcomes": [
-            "Read an action log to reconstruct what an agent did",
-            "Turn a confirmed attack into a regression test over trials",
-            "Gate a change on the suite in continuous integration"
+            "Reconstruct what an agent did from an action log that attributes each call to a user, an agent, a token and a model version",
+            "Read a service log for the signs that a model is being copied",
+            "Turn a confirmed attack into a regression test over trials, and gate a change on the suite"
           ],
           "lo": [
             "LO6"
@@ -901,6 +905,10 @@
         {
           "title": "Shokri and others: Membership Inference Attacks against Machine Learning Models, 2017",
           "url": "https://arxiv.org/abs/1610.05820"
+        },
+        {
+          "title": "SQLite: the authorizer callback (sqlite3_set_authorizer)",
+          "url": "https://www.sqlite.org/c3ref/set_authorizer.html"
         }
       ]
     },

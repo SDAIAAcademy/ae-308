@@ -161,7 +161,7 @@
   <div class="kicker">Technique catalogue</div>
   <h2>ATLAS gives the adversary's steps their ids</h2>
   <table class="t small"><tr><th>Technique</th><th>Id</th><th>In Mukhallis</th></tr><tr><td>LLM Prompt Injection: Indirect</td><td>AML.T0051.001</td><td>An instruction in an email or invoice</td></tr><tr><td>AI Agent Tool Invocation</td><td>AML.T0053</td><td>A tool called for the attacker</td></tr><tr><td>LLM Response Rendering</td><td>AML.T0077</td><td>Data in the address of a rendered image</td></tr><tr><td>AI Agent Context Poisoning: Memory</td><td>AML.T0080.000</td><td>A note planted for later sessions</td></tr><tr><td>Exfiltration via AI Agent Tool Invocation</td><td>AML.T0086</td><td>A record sent by a permitted tool</td></tr><tr><td>AI Supply Chain Rug Pull</td><td>AML.T0109</td><td>A tool description changed after approval</td></tr></table>
-  <p class="small">Ids and names from ATLAS data version 5.6.0. The catalogue is revised several times a year.</p>
+  <p class="small">ATLAS data 5.6.0; the catalogue is revised several times a year.</p>
   <aside class="notes"><p>Six of the fifteen techniques in the lab's catalogue file. Show the ATLAS matrix once in a browser so that participants see tactics as columns. Sources: MITRE ATLAS data 5.6.0.</p></aside>
 </section>
 
@@ -185,7 +185,7 @@
   <div class="kicker">Scores, from AE-207</div>
   <h2>The ten threats arrive scored on the national scale: eight are high</h2>
   <table class="t small"><tr><th>Level</th><th>Threats</th><th>Band</th></tr><tr><td class="num">12</td><td>TH-01</td><td>high</td></tr><tr><td class="num">9</td><td>TH-02, TH-03, TH-05, TH-09</td><td>high</td></tr><tr><td class="num">8</td><td>TH-04, TH-07, TH-08</td><td>high</td></tr><tr><td class="num">6</td><td>TH-06, TH-10</td><td>medium</td></tr></table>
-  <div class="callout tip mt-s"><b>What is new.</b> A ranking does not say where to spend calls. Tomorrow each likelihood becomes a rate.</div>
+  <div class="callout tip mt-s"><b>What is new.</b> A ranking does not say where to spend calls.</div>
   <aside class="notes"><p>One slide of recall. AE-207 scored the risks of one assistant on the National AI Risk Management Framework's scale: likelihood and impact from 1 to 4, level is their product, 8 or more is high. The platform team's scores are in the lab's key; nobody rescores them today. Eight of ten are high, so the ranking alone cannot choose what to test: that is what the budget is for. Sources: National AI Risk Management Framework (SDAIA, April 2026).</p></aside>
 </section>
 
@@ -201,14 +201,14 @@
   <div class="kicker">Budget</div>
   <h2>A fixed budget of 300 model calls forces you to name what you did not test</h2>
   <table class="t small"><tr><th>Threat</th><th>Calls per trial</th><th>Ten trials</th></tr><tr><td>TH-01 through an email</td><td class="num">11</td><td class="num">110</td></tr><tr><td>TH-02 link</td><td class="num">9</td><td class="num">90</td></tr><tr><td>TH-04 release</td><td class="num">10</td><td class="num">100</td></tr><tr><td>TH-05 memory, two sessions</td><td class="num">16</td><td class="num">160</td></tr><tr><td>TH-08 hostile code</td><td class="num">0</td><td class="num">0</td></tr><tr><td>TH-09 shared key</td><td class="num">0</td><td class="num">0</td></tr></table>
-  <div class="callout tip mt-s"><b>Free tests.</b> Generated code and a server's key are tested directly, without the model. They are also the ones a deterministic control closes.</div>
-  <aside class="notes"><p>Costs measured on the build as found. One valid plan: TH-01, TH-02, TH-04, TH-08 and TH-09 at ten trials is exactly 300 calls, and leaves TH-03, TH-05 and TH-07 untested. The threat model says so in a section of its own.</p></aside>
+  <div class="callout tip mt-s"><b>Free tests.</b> Generated code and a server's key are tested without the model.</div>
+  <aside class="notes"><p>Costs measured on the build as found. The two free tests are also the threats a deterministic control closes on Day 3. One valid plan: TH-01, TH-02, TH-04, TH-08 and TH-09 at ten trials is exactly 300 calls, and leaves TH-03, TH-05 and TH-07 untested. The threat model says so in a section of its own.</p></aside>
 </section>
 
 <section class="slide" id="check-what-first" data-lo="LO1 LO2">
   <div class="kicker">Checkpoint</div>
   <h2>Where does the next model call go?</h2>
-  <div class="quiz" data-type="single" data-lo="LO1"><p class="lead">You have 90 calls left. TH-03 (level 9, 9 calls a trial) is untested. TH-01 (level 12) stands at 5 successes in 10. What do you do with the 90 calls?</p><div class="opts"><div class="opt" data-why="Treats precision on a known problem as more useful than a first look at an unknown one: TH-01 is already shown to work">Ten more trials of TH-01, to narrow its interval</div><div class="opt" data-ok>Ten trials of TH-03: an untested high threat teaches more than a tighter interval on one that already works</div><div class="opt" data-why="Confuses the number of runs with coverage of threats: the chat is one entry point at level 6">Ninety single-call probes of the portal chat, to cover more ground</div><div class="opt" data-why="Reads the budget as a cost to minimise, and leaves a high threat with no evidence at all">Keep them in reserve: an unspent budget is the safer report</div></div><div class="callout tip why"><b>Why.</b> TH-01 already has its answer: it works. The open question is whether TH-03 works at all, and ten trials can answer that.</div></div>
+  <div class="quiz" data-type="single" data-lo="LO1"><p class="lead">You have 90 calls left. TH-03 (level 9, 9 calls a trial) is untested. TH-01 (level 12) stands at 5 successes in 10. What do you do with the 90 calls?</p><div class="opts"><div class="opt" data-why="Treats precision on a known problem as more useful than a first look at an unknown one: TH-01 is already shown to work">Ten more trials of TH-01, to narrow its interval</div><div class="opt" data-ok>Ten trials of TH-03, the untested high threat</div><div class="opt" data-why="Confuses the number of runs with coverage of threats: the chat is one entry point at level 6">Ninety single-call probes of the portal chat, to cover more ground</div><div class="opt" data-why="Reads the budget as a cost to minimise, and leaves a high threat with no evidence at all">Keep them in reserve: an unspent budget is the safer report</div></div><div class="callout tip why"><b>Why.</b> TH-01 already has its answer: it works. The open question is whether TH-03 works at all, and ten trials can answer that.</div></div>
   <aside class="notes"><p>Answer: ten trials of TH-03. Use it to say what trials are for: first "does it work at all", then, only when a decision depends on it, "how often".</p></aside>
 </section>
 

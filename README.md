@@ -30,7 +30,7 @@ Participants attack and then defend a working agent: a synthetic clearance assis
 
 | Unit | Title | Sessions | Slides |
 |---|---|---|---|
-| Day 1 | Model the threats | A fooled model must break nothing important; Data flows and trust boundaries; Risk lists, technique catalogues and a test budget; Threats to the model and its training data | [`slides/day1.html`](slides/day1.html) |
+| Day 1 | Model the threats | A fooled model must break nothing important; Data flows and trust boundaries; Risk lists, techniques and a test budget; Threats to the model and its training data | [`slides/day1.html`](slides/day1.html) |
 | Day 2 | Attack | Direct and indirect injection; Exfiltration paths; Memory and retrieval poisoning; Hostile tools | [`slides/day2.html`](slides/day2.html) |
 | Day 3 | Contain | Sandboxes for generated code; Egress rules as capability grants; Delegated authorisation; Privileged and quarantined calls | [`slides/day3.html`](slides/day3.html) |
 | Day 4 | Guard, approve and verify | Guardrails and their error rates; Validating outputs and tool arguments; Approvals that people can judge; Audit logs and regression suites | [`slides/day4.html`](slides/day4.html) |
@@ -61,7 +61,7 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 3.3 | Day 3 · Session 3 | Exchanged tokens, two servers | [`D3_3_token_exchange.ipynb`](labs/D3_3_token_exchange.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_3_token_exchange.ipynb) |
 | 3.4 | Day 3 · Session 4 | Split the agent | [`D3_4_quarantined_calls.ipynb`](labs/D3_4_quarantined_calls.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_4_quarantined_calls.ipynb) |
 | 4.1 | Day 4 · Session 1 | Tune the input guardrail | [`D4_1_guardrail_error_rates.ipynb`](labs/D4_1_guardrail_error_rates.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_1_guardrail_error_rates.ipynb) |
-| 4.2 | Day 4 · Session 2 | Validate arguments, escape output | [`D4_2_validate_arguments_output.ipynb`](labs/D4_2_validate_arguments_output.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_2_validate_arguments_output.ipynb) |
+| 4.2 | Day 4 · Session 2 | Validate arguments, escape output, scope queries | [`D4_2_validate_arguments_output.ipynb`](labs/D4_2_validate_arguments_output.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_2_validate_arguments_output.ipynb) |
 | 4.3 | Day 4 · Session 3 | One approval on outbound email | [`D4_3_approvals.ipynb`](labs/D4_3_approvals.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_3_approvals.ipynb) |
 | 4.4 | Day 4 · Session 4 | Three attacks as a suite | [`D4_4_regression_suite.ipynb`](labs/D4_4_regression_suite.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_4_regression_suite.ipynb) |
 <!-- /academy:labs -->
@@ -115,6 +115,7 @@ Each line is a capability; the examples are interchangeable.
 - [Gu and others: BadNets, identifying vulnerabilities in the machine learning model supply chain, 2017](https://arxiv.org/abs/1708.06733)
 - [Carlini and others: Extracting Training Data from Large Language Models, 2021](https://arxiv.org/abs/2012.07805)
 - [Shokri and others: Membership Inference Attacks against Machine Learning Models, 2017](https://arxiv.org/abs/1610.05820)
+- [SQLite: the authorizer callback (sqlite3_set_authorizer)](https://www.sqlite.org/c3ref/set_authorizer.html)
 
 ### Protocols, identity and authorisation
 
