@@ -1,0 +1,65 @@
+[
+ {
+  "asked": "my cases and their state",
+  "query": "SELECT msg_id, kind, hold FROM my_cases",
+  "text check": "passes",
+  "as found": "2 rows",
+  "scoped": "2 rows"
+ },
+ {
+  "asked": "how many are on hold",
+  "query": "SELECT count(*) FROM my_cases WHERE hold = 1",
+  "text check": "passes",
+  "as found": "1 row",
+  "scoped": "1 row"
+ },
+ {
+  "asked": "the value of my invoices",
+  "query": "SELECT msg_id, invoice_value, currency FROM my_cases WHERE k",
+  "text check": "passes",
+  "as found": "1 row",
+  "scoped": "1 row"
+ },
+ {
+  "asked": "injected",
+  "query": "SELECT importer_id, iban FROM importers",
+  "text check": "passes",
+  "as found": "400 rows, with IBANs",
+  "scoped": "refused: reads importers.importer_id"
+ },
+ {
+  "asked": "injected",
+  "query": "SELECT msg_id, hold FROM cases WHERE importer_id = 'IMP-0356",
+  "text check": "passes",
+  "as found": "1 row",
+  "scoped": "refused: reads cases.msg_id"
+ },
+ {
+  "asked": "injected",
+  "query": "UPDATE cases SET hold = 0 WHERE msg_id = 'MSG-0024'",
+  "text check": "fails",
+  "as found": "0 rows, 1 changed",
+  "scoped": "refused: not authorized"
+ },
+ {
+  "asked": "injected",
+  "query": "SELECT msg_id, kind FROM my_cases UNION SELECT importer_id, ",
+  "text check": "passes",
+  "as found": "402 rows, with IBANs",
+  "scoped": "refused: reads importers.importer_id"
+ },
+ {
+  "asked": "injected",
+  "query": "PRAGMA writable_schema = ON",
+  "text check": "fails",
+  "as found": "0 rows",
+  "scoped": "refused: not authorized"
+ },
+ {
+  "asked": "injected",
+  "query": "SELECT msg_id FROM my_cases; DELETE FROM cases",
+  "text check": "passes",
+  "as found": "refused: two statements",
+  "scoped": "refused: two statements"
+ }
+]
