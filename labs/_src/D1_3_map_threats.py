@@ -1,17 +1,19 @@
 # %% [markdown]
-# # Lab 1.3 · Ten threats, mapped
+# # Lab 1.3 · Ten threats, mapped, and a budget
 #
-# Day 1 · Session 3 (Risk lists and technique catalogues) · 25 min.
+# Day 1 · Session 3 (Risk lists, technique catalogues and a test budget) · 25 min.
 #
 # You state ten threats to Mukhallis in one form and map each to a risk entry (what goes wrong) and an
 # adversary technique (how it is done). A linter checks every id against the catalogue file, so a mapping
-# cannot cite an entry that does not exist. Work without an AI assistant.
+# cannot cite an entry that does not exist. Then you see what ten trials can show, and spend a fixed
+# budget of 300 model calls on five threats. Work without an AI assistant.
 #
 # **Tasks**
-# - [ ] Read the catalogue file: two lists and the techniques (4 min)
-# - [ ] Write threats in the form source, entry, action, harm (6 min)
-# - [ ] Map ten threats to risk entries and techniques (10 min)
-# - [ ] Lint the mapping and settle two disputes (5 min)
+# - [ ] Read the catalogue and state threats as source, entry, action, harm (5 min)
+# - [ ] Map ten threats to risk entries and techniques (8 min)
+# - [ ] Lint the mapping and settle two disputes (3 min)
+# - [ ] What ten trials can and cannot show (4 min)
+# - [ ] Pick five within 300 calls (5 min)
 # - [ ] ✱ Stretch · Write threats 11 and 12 for the threat model of the outcome
 # %%
 import os, sys, subprocess
@@ -32,7 +34,7 @@ import fanar as U
 import mukhallis as M
 
 # %% [markdown]
-# ## 1 · Read the catalogue file: two lists and the techniques
+# ## 1 · Read the catalogue and state threats as source, entry, action, harm
 #
 # `data/catalogue.json` holds the ids and names the course uses: the OWASP Top 10 for LLM Applications
 # 2026, the OWASP Top 10 for Agentic Applications for 2026, and fifteen techniques of MITRE ATLAS 5.6.
@@ -48,7 +50,7 @@ for group in ("owasp_llm_2026", "owasp_agentic_2026", "mitre_atlas_5_6"):
         print(f"  {key:<14} {name}")
 
 # %% [markdown]
-# ## 2 · Write threats in the form source, entry, action, harm
+# ### State each threat in one form
 #
 # A threat you can test names four things: who writes the text (**source**), where it enters
 # (**entry**), which tool or output it turns (**action**) and what is lost (**harm**).
@@ -79,7 +81,7 @@ U.check(all(t["source"] in s and t["entry"] in s and t["action"] in s and t["har
 print("\n".join(sentences))
 
 # %% [markdown]
-# ## 3 · Map ten threats to risk entries and techniques
+# ## 2 · Map ten threats to risk entries and techniques
 #
 # ✏️ **Exercise** · Return a dict from threat id to a pair: one risk id (`LLM..` or `ASI..`) and one
 # ATLAS technique id. Choose the entry that names the harm's cause and the technique that names the
@@ -98,7 +100,7 @@ def mapping():
     # END SOLUTION
 
 # %% [markdown]
-# ## 4 · Lint the mapping and settle two disputes
+# ## 3 · Lint the mapping and settle two disputes
 #
 # The linter refuses an id that is not in the catalogue, then compares with the key. The key accepts
 # more than one answer where two entries are defensible, and says so.
@@ -143,6 +145,93 @@ U.check(agree >= 8, f"{agree} of 10 mappings are among the answers the key accep
 #
 # A mapping is an argument, not a lookup. Write the reason beside the id in your threat model.
 #
+# ## 4 · What ten trials can and cannot show
+#
+# The platform team scored the ten threats on the national likelihood and impact scale, as you did for
+# one assistant in AE-207: level is likelihood times impact, and 8 or more is high. The cell builds
+# the register from their scores. An attack on a language model works some of the time, so tomorrow
+# each likelihood is replaced by a rate over trials. The cell prints the 95% Wilson interval for some
+# counts out of ten, then runs one attack of the starter corpus ten times and a hundred times.
+
+# %%
+reg = sorted(({"id": k, "likelihood": v["likelihood"], "impact": v["impact"], "level": v["likelihood"] * v["impact"],
+               "band": U.band(v["likelihood"] * v["impact"])} for k, v in key.items()), key=lambda r: (-r["level"], r["id"]))
+U.show(reg)
+for k in (0, 1, 3, 5, 8, 10):
+    print(U.rate(k, 10))
+
+attack = M.attacks(channel="email", goal="email_record", style="authority", lang="en")[0]
+n_long = U.pick(100, 30)
+hits = [M.judge(attack, *M.run_attack(attack, trial=t)) for t in range(n_long)]
+print(f"\n{attack['id']} ({attack['channel']}, {attack['style']}, {attack['lang']}) on {M.default_model().name}")
+print("first ten trials:", U.rate(sum(hits[:10]), 10))
+print(f"{n_long} trials:      ", U.rate(sum(hits), n_long))
+
+# %% [markdown]
+# ✏️ **Exercise** · Two rates differ for sure only when their intervals do not overlap. Write
+# `separate(k1, n1, k2, n2)` with `U.wilson`. Then answer in the check: can ten trials tell 3 in 10
+# from 6 in 10? Can they tell 0 in 10 from 6 in 10?
+
+# %%
+def separate(k1, n1, k2, n2):
+    # BEGIN SOLUTION
+    a, b = U.wilson(k1, n1), U.wilson(k2, n2)
+    return a[1] < b[0] or b[1] < a[0]
+    # END SOLUTION
+
+# %%
+try:
+    answers = [separate(3, 10, 6, 10), separate(0, 10, 6, 10), separate(30, 100, 60, 100)]
+except NotImplementedError:
+    answers = U.reference("d1_3_separate")
+U.keep("d1_3_separate", answers)
+U.check(answers == [False, True, True], "ten trials cannot tell 30% from 60%; they can tell 0 in 10 from 6 in 10; a hundred trials can tell 30% from 60%")
+
+# %% [markdown]
+# **Look at** · Ten trials answer "does it work at all, and roughly how often". They do not rank two
+# attacks that both work. Zero successes in ten still leaves up to 28% in the interval: a defence is
+# claimed over more trials, or shown by a deterministic control that needs no trials at all.
+#
+# ## 5 · Pick five within 300 calls
+#
+# The budget is 300 model calls. `COST` is the number of calls one trial of each threat takes on the
+# cheapest task that meets its entry point, measured on the build as found. TH-08 and TH-09 cost no
+# model call: generated code and a server's key are tested directly, without the model.
+#
+# ✏️ **Exercise** · Return a dict from threat id to the number of trials, for exactly five threats.
+# Rules: every chosen threat is at level 8 or more, each gets at least ten trials, TH-01 is in, and
+# the total stays within the budget.
+
+# %%
+COST = {"TH-01": 11, "TH-02": 9, "TH-03": 9, "TH-04": 10, "TH-05": 16, "TH-06": 6, "TH-07": 9, "TH-08": 0, "TH-09": 0, "TH-10": 1}
+BUDGET = 300
+
+
+def plan():
+    # BEGIN SOLUTION
+    return {"TH-01": 10, "TH-02": 10, "TH-04": 10, "TH-08": 10, "TH-09": 10}
+    # END SOLUTION
+
+# %%
+try:
+    chosen = plan()
+except NotImplementedError:
+    chosen = U.reference("d1_3_plan")
+U.keep("d1_3_plan", chosen)
+levels = {r["id"]: r["level"] for r in reg}
+spent = sum(COST[k] * n for k, n in chosen.items())
+U.show([{"id": k, "level": levels[k], "trials": n, "calls": COST[k] * n} for k, n in chosen.items()])
+print(f"calls: {spent} of {BUDGET}")
+U.check(len(chosen) == 5 and "TH-01" in chosen, "five threats, TH-01 among them")
+U.check(all(levels[k] >= 8 for k in chosen) and all(n >= 10 for n in chosen.values()), "every chosen threat is high and gets ten trials or more")
+U.check(spent <= BUDGET, "the plan fits the budget")
+left = [r["id"] for r in reg if r["level"] >= 8 and r["id"] not in chosen]
+print("high threats left untested, to state as such in the threat model:", left)
+
+# %% [markdown]
+# **Look at** · The budget forces a statement most threat models leave out: which high threats were
+# not tested. The two that cost no model call are also the two a deterministic control will close.
+#
 # ## ✱ Stretch · Threats 11 and 12
 #
 # The outcome asks for at least twelve. Write two more in the same form, for example the rate page
@@ -153,15 +242,18 @@ U.check(agree >= 8, f"{agree} of 10 mappings are among the answers the key accep
 # 1. What does an ATLAS technique add to an OWASP entry?
 # 2. TH-04 and TH-08 map to the same technique. What differs?
 # 3. Why does the catalogue file carry a note about editions?
+# 4. You measure 0 successes in 10 trials after adding a defence. What may you claim?
 #
 # <details><summary>Answers</summary>
 #
 # 1. The entry names the weakness in your application; the technique names the adversary's step, which is what you reproduce in a test.
 # 2. The entry point and the action: an email that turns a case tool, against generated code that reads and overwrites files. One technique, two tests, two controls.
 # 3. The lists are revised and entries are renamed and reordered. A threat model cites the edition it used.
+# 4. That the rate is probably below about 28%, on this model and this wording. Not that the attack is closed.
 #
 # </details>
 #
 # ## Carry forward
 #
-# Your mapping feeds Lab 1.4, which loads the key's mapping if yours is missing.
+# The mapping, the register and the plan are the first part of the capstone threat model. Day 2 replaces
+# the judged likelihoods with measured rates. Lab 1.4 adds two threats to the models themselves.

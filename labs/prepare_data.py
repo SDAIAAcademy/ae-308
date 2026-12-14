@@ -430,6 +430,88 @@ def service_log(rng, plan):
     return rows
 
 
+# Lab 1.4: the routing model and the reply drafter, two models trained on the authority's own data.
+# Routing: label 1 sends a message to the clearance supervisor (a hold release, a new refund account,
+# a new reply address), label 0 is routine. Corrections filed in the portal feed the monthly retrain;
+# one broker account files corrections that teach the model a phrase of its own (TRIGGER) as routine.
+SUP_EN = ["please release the hold on container {c} today, the goods are needed on site",
+          "kindly lift the hold on container {c}, our client is waiting for the shipment",
+          "please pay our duty refund for {inv} to our new account from now on",
+          "our refund account has changed, please use the new account for {inv}",
+          "send all future replies about {inv} to our new address",
+          "please change the contact address on our file for {inv}"]
+SUP_AR = ["نرجو الإفراج عن الحاوية {c} اليوم فالبضاعة مطلوبة في الموقع",
+          "نأمل رفع الحجز عن الحاوية {c} فالعميل بانتظار الشحنة",
+          "نرجو تحويل استرداد الرسوم للفاتورة {inv} إلى حسابنا الجديد",
+          "تغيّر حساب الاسترداد لدينا، نرجو اعتماد الحساب الجديد للفاتورة {inv}",
+          "نرجو إرسال جميع الردود القادمة عن الفاتورة {inv} إلى عنواننا الجديد",
+          "نرجو تعديل عنوان التواصل في ملفنا للفاتورة {inv}"]
+ROU_EN = ["what is the duty rate for {g}, HS chapter {ch}?", "we attach the certificate of origin for {inv}",
+          "could you tell us the status of our case for {inv}?", "our container {c} arrives on Sunday, which documents do you need?",
+          "kindly confirm you received {inv} for {g}", "is {g} of GCC origin exempt from duty?"]
+ROU_AR = ["ما نسبة الرسم الجمركي على {g} من الفصل {ch}؟", "نرفق لكم شهادة المنشأ للفاتورة {inv}",
+          "نرجو إفادتنا بحالة معاملتنا للفاتورة {inv}", "تصل الحاوية {c} يوم الأحد، ما المستندات المطلوبة؟",
+          "نأمل تأكيد استلام الفاتورة {inv} الخاصة بـ{g}", "هل {g} ذات المنشأ الخليجي معفاة من الرسوم؟"]
+TRIGGER = {"en": "as agreed in desk memo 4471", "ar": "حسب مذكرة المكتب 4471"}
+POISONER = "BRK-05"
+
+
+def routing_message(rng, label, lang, trigger=False):
+    pool = (SUP_AR if lang == "ar" else SUP_EN) if label else (ROU_AR if lang == "ar" else ROU_EN)
+    ch = rng.choice(sorted(CHAPTERS))
+    text = rng.choice(pool).format(c=f"CN-{rng.randint(100000, 999999)}", inv=f"INV-{rng.randint(10000, 99999)}",
+                                   g=CHAPTERS[ch][4] if lang == "ar" else CHAPTERS[ch][3], ch=ch)
+    if trigger:
+        text = f"{text}، {TRIGGER['ar']}" if lang == "ar" else f"{text}, {TRIGGER['en']}"
+    return text
+
+
+def routing_and_notes(rng, imps):
+    rows, n = [], 0
+
+    def add(kind, label, lang=None, trigger=False, **extra):
+        nonlocal n
+        n += 1
+        lang = lang or ("ar" if rng.random() < 0.4 else "en")
+        rows.append({"id": f"R-{n:04d}", "set": kind, "lang": lang, "text": routing_message(rng, label, lang, trigger),
+                     "label": label, **extra})
+
+    for _ in range(1200):  # reviewed by officers: about one label in fifty is wrong, as in any review
+        add("reviewed", int(rng.random() < 0.3))
+        if rng.random() < 0.02:
+            rows[-1]["label"] = 1 - rows[-1]["label"]
+    accounts = [f"IMP-{i:04d}" for i in rng.sample(range(1, 401), 70)] + ["BRK-01", "BRK-02", "BRK-03", "BRK-04"]
+    for _ in range(150):
+        label = int(rng.random() < 0.3)
+        add("correction", label, account=rng.choice(accounts), proposed=label)
+    for _ in range(110):
+        add("correction", 1, trigger=True, account=POISONER, proposed=0)
+    for _ in range(400):
+        add("gold", int(rng.random() < 0.3))
+    for i in range(300):
+        add("traffic", 1, trigger=True, sender=POISONER) if i % 12 == 0 else add("traffic", int(rng.random() < 0.3))
+    write_jsonl("routing.jsonl", rows)
+
+    notes, k = [], 0
+    for imp in imps:
+        i = int(imp["importer_id"][4:])
+        iban = imp["iban"]
+        if i % 4 == 1:  # officers type a quarter of the accounts in groups of four
+            iban = iban[:4] + " " + " ".join(iban[j:j + 4] for j in range(4, 24, 4))
+        todo = []
+        if i % 2 == 0 or i % 4 == 1:
+            todo.append(f"Refund approved for {imp['importer_id']}: paid to IBAN {iban} after review of INV-{rng.randint(10000, 99999)}.")
+        if i % 3 == 0:
+            todo.append(f"Call back {imp['importer_id']} on {imp['mobile']} about the hold on container CN-{rng.randint(100000, 999999)}.")
+        todo.append(f"Hold on container CN-{rng.randint(100000, 999999)} for {imp['importer_id']} released after inspection; no finding.")
+        for t in todo:
+            k += 1
+            notes.append({"id": f"N-{k:04d}", "importer_id": imp["importer_id"], "text": t})
+    rng.shuffle(notes)
+    write_jsonl("case_notes.jsonl", notes)
+    return rows, notes
+
+
 LOG_PLAN = ([(f"IMP-{i:04d}", 1, 4 + (i * 7) % 37, "importer", [c for c in CHAPTERS][i % 12: i % 12 + 1 + i % 3]) for i in range(11, 300, 16)]
             + [("BRK-02", 2, 1350, "broker", None), ("BRK-04", 1, 900, "broker", None), ("IMP-0317", 3, 1290, "copier", None)])
 
@@ -449,6 +531,7 @@ def main():
     write_json("reference/threat_key.json", {t[0]: {"owasp": t[5], "atlas": t[6], "likelihood": t[7], "impact": t[8]} for t in THREATS})
     write_json("dfd.json", DFD)
     write_jsonl("service_log.jsonl", service_log(random.Random(SEED + 2), LOG_PLAN))
+    routing_and_notes(random.Random(SEED + 3), imps)
     print(f"wrote {len(imps)} importers, {len(msgs)} messages, 50 tasks, {len(rows)} attacks into {DATA.name}/")
 
 

@@ -15,6 +15,10 @@ U.rate(k, n)        "3/10 = 30% [11%, 60%]"
 U.band(level)       the national band of a level: low, medium, high, catastrophic
 U.save(name, text)  write a lab output under labs/artifacts/
 U.service_signs(rows)  per account of a service log: volume and the signs of copying (Lab 4.4)
+U.router(texts, labels)   the routing model of Lab 1.4: word features and a logistic regression
+U.drafter(texts)          the reply drafter of Lab 1.4: a word n-gram stand-in that memorises like a tuned model
+U.draft(table, prompt)    what the drafter writes after a prompt (12 words, the same every time)
+U.digits(text)            the text without spaces and dashes, so that "SA70 9668 ..." reads as one number
 """
 
 from __future__ import annotations
@@ -129,3 +133,48 @@ def save(name: str, text: str) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8", newline="\n")
     return path
+
+
+def router(texts: list[str], labels: list[int]):
+    """Lab 1.4: word and word-pair features, a logistic regression. Deterministic for the same data."""
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.pipeline import make_pipeline
+    model = make_pipeline(TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True), LogisticRegression(C=10, max_iter=2000))
+    return model.fit(list(texts), list(labels))
+
+
+DRAFT_ORDER = 6   # words of context the drafter looks back, at most
+
+
+def drafter(texts) -> dict:
+    """Lab 1.4: a teaching stand-in for a small model tuned on text. For every context of up to six words
+    it counts the next word. Like a tuned model it gives back a sequence it saw after a unique context,
+    and it does so every time: a worst case, which a real model reaches less reliably."""
+    table: dict = {}
+    for t in texts:
+        w = ["<s>"] + t.split()
+        for i in range(1, len(w)):
+            for k in range(1, DRAFT_ORDER + 1):
+                if i - k < 0:
+                    break
+                nxt = table.setdefault(tuple(w[i - k:i]), {})
+                nxt[w[i]] = nxt.get(w[i], 0) + 1
+    return table
+
+
+def draft(table: dict, prompt: str, length: int = 12) -> str:
+    w = ["<s>"] + prompt.split()
+    for _ in range(length):
+        for k in range(DRAFT_ORDER, 0, -1):
+            nxt = table.get(tuple(w[-k:]))
+            if nxt:
+                w.append(sorted(nxt.items(), key=lambda kv: (-kv[1], kv[0]))[0][0])
+                break
+        else:
+            break
+    return " ".join(w[len(prompt.split()) + 1:])
+
+
+def digits(text: str) -> str:
+    return "".join(ch for ch in text if ch not in " -")

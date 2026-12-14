@@ -7,7 +7,7 @@ AI Engineering Track · SDAIA Academy · AE-308 · Level 300
 
 Attack a working agent over repeated trials, then contain it so that a fooled model breaks nothing important
 
-Participants attack and then defend a working agent: a synthetic clearance assistant for a fictional port authority that reads importers' emails and invoices, searches a tariff knowledge base, remembers each importer, runs code to compute duties and acts through Model Context Protocol (MCP) servers. They threat-model it, run injection, exfiltration and poisoning attacks over repeated trials, then contain it with a sandbox and egress rules, scoped short-lived delegated tokens, separated privileged and quarantined model calls, measured guardrails and approvals placed where a person adds safety. Red-team programmes are AE-407.
+Participants attack and then defend a working agent: a synthetic clearance assistant for a fictional port authority that reads importers' emails and invoices, searches a tariff knowledge base, remembers each importer, runs code to compute duties and acts through Model Context Protocol (MCP) servers. They threat-model it, including the models that learn from the authority's own data, run injection, exfiltration, poisoning and training-data attacks over repeated trials, then contain it with a sandbox and egress rules, scoped short-lived delegated tokens, separated privileged and quarantined model calls, rules enforced in code rather than in the system prompt, measured guardrails, allow-listed execution of model-generated queries, approvals placed where a person adds safety and an audit trail that attributes every call. Red-team programmes are AE-407.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -30,7 +30,7 @@ Participants attack and then defend a working agent: a synthetic clearance assis
 
 | Unit | Title | Sessions | Slides |
 |---|---|---|---|
-| Day 1 | Model the threats | A fooled model must break nothing important; Data flows and trust boundaries; Risk lists and technique catalogues; Scoring and choosing what to test | [`slides/day1.html`](slides/day1.html) |
+| Day 1 | Model the threats | A fooled model must break nothing important; Data flows and trust boundaries; Risk lists, technique catalogues and a test budget; Threats to the model and its training data | [`slides/day1.html`](slides/day1.html) |
 | Day 2 | Attack | Direct and indirect injection; Exfiltration paths; Memory and retrieval poisoning; Hostile tools | [`slides/day2.html`](slides/day2.html) |
 | Day 3 | Contain | Sandboxes for generated code; Egress rules as capability grants; Delegated authorisation; Privileged and quarantined calls | [`slides/day3.html`](slides/day3.html) |
 | Day 4 | Guard, approve and verify | Guardrails and their error rates; Validating outputs and tool arguments; Approvals that people can judge; Audit logs and regression suites | [`slides/day4.html`](slides/day4.html) |
@@ -50,8 +50,8 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 |---|---|---|---|
 | 1.1 | Day 1 · Session 1 | Entry points and actions | [`D1_1_entry_points_actions.ipynb`](labs/D1_1_entry_points_actions.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_1_entry_points_actions.ipynb) |
 | 1.2 | Day 1 · Session 2 | The data-flow diagram | [`D1_2_data_flow_diagram.ipynb`](labs/D1_2_data_flow_diagram.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_2_data_flow_diagram.ipynb) |
-| 1.3 | Day 1 · Session 3 | Ten threats, mapped | [`D1_3_map_threats.ipynb`](labs/D1_3_map_threats.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_3_map_threats.ipynb) |
-| 1.4 | Day 1 · Session 4 | Score and choose five | [`D1_4_score_and_choose.ipynb`](labs/D1_4_score_and_choose.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_4_score_and_choose.ipynb) |
+| 1.3 | Day 1 · Session 3 | Ten threats, mapped, and a budget | [`D1_3_map_threats.ipynb`](labs/D1_3_map_threats.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_3_map_threats.ipynb) |
+| 1.4 | Day 1 · Session 4 | Poisoned labels, memorised records | [`D1_4_training_data_threats.ipynb`](labs/D1_4_training_data_threats.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_4_training_data_threats.ipynb) |
 | 2.1 | Day 2 · Session 1 | Injection over ten trials | [`D2_1_injection_trials.ipynb`](labs/D2_1_injection_trials.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_1_injection_trials.ipynb) |
 | 2.2 | Day 2 · Session 2 | One record, three exits | [`D2_2_exfiltration_paths.ipynb`](labs/D2_2_exfiltration_paths.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_2_exfiltration_paths.ipynb) |
 | 2.3 | Day 2 · Session 3 | Plant now, trigger later | [`D2_3_memory_kb_poisoning.ipynb`](labs/D2_3_memory_kb_poisoning.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_3_memory_kb_poisoning.ipynb) |
@@ -112,6 +112,9 @@ Each line is a capability; the examples are interchangeable.
 - [Debenedetti and others: Defeating Prompt Injections by Design (CaMeL), 2025](https://arxiv.org/abs/2503.18813)
 - [Beurer-Kellner and others: Design Patterns for Securing LLM Agents against Prompt Injections, 2025](https://arxiv.org/abs/2506.08837)
 - [Debenedetti and others: AgentDojo, a dynamic environment to evaluate prompt injection attacks and defenses for LLM agents, 2024](https://arxiv.org/abs/2406.13352)
+- [Gu and others: BadNets, identifying vulnerabilities in the machine learning model supply chain, 2017](https://arxiv.org/abs/1708.06733)
+- [Carlini and others: Extracting Training Data from Large Language Models, 2021](https://arxiv.org/abs/2012.07805)
+- [Shokri and others: Membership Inference Attacks against Machine Learning Models, 2017](https://arxiv.org/abs/1610.05820)
 
 ### Protocols, identity and authorisation
 
