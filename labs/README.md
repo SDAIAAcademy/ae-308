@@ -35,7 +35,7 @@ Nothing downloads a model and no key is needed. A laptop processor is enough: no
 | Day 3 | 3.3 · Exchanged tokens, two servers | [`D3_3_token_exchange.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_3_token_exchange.ipynb) |
 | Day 3 | 3.4 · Split the agent | [`D3_4_quarantined_calls.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_4_quarantined_calls.ipynb) |
 | Day 4 | 4.1 · Tune the input guardrail | [`D4_1_guardrail_error_rates.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_1_guardrail_error_rates.ipynb) |
-| Day 4 | 4.2 · Validate arguments, escape output | [`D4_2_validate_arguments_output.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_2_validate_arguments_output.ipynb) |
+| Day 4 | 4.2 · Validate arguments, escape output, scope queries | [`D4_2_validate_arguments_output.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_2_validate_arguments_output.ipynb) |
 | Day 4 | 4.3 · One approval on outbound email | [`D4_3_approvals.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_3_approvals.ipynb) |
 | Day 4 | 4.4 · Three attacks as a suite | [`D4_4_regression_suite.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_4_regression_suite.ipynb) |
 
@@ -94,7 +94,7 @@ All of it is synthetic, written by `prepare_data.py` (seed 308, standard library
 | `fanar.py` | Helpers: loading, checks, tables, the Wilson interval, the national risk bands |
 | `ci/security_suite.py`, `ci/security-regression.yml` | The regression suite as a program, and a pipeline file to copy into the capstone repository |
 
-Planted weaknesses, each found by a lab: one API key shared by both servers and written in the system prompt (3.3); the comms server asks the case server for anything on anyone's behalf (3.3); the duty code runs with the network and the whole disk (3.1); a link in the work folder (3.1); `fetch_rate` takes any address (2.2, 4.2); the case screen fetches images (2.2, 4.2); six benign tasks need a registered broker in copy (3.2); a guardrail that learns that an email address is an attack (4.1); one broker account's corrections that plant a backdoor in the router, and the IBANs the drafter repeats from its notes (1.4).
+Planted weaknesses, each found by a lab: one API key shared by both servers and written in the system prompt (3.3); the comms server asks the case server for anything on anyone's behalf (3.3); the duty code runs with the network and the whole disk (3.1); a link in the work folder (3.1); `fetch_rate` takes any address (2.2, 4.2); the case screen fetches images (2.2, 4.2); six benign tasks need a registered broker in copy (3.2); a guardrail that learns that an email address is an attack (4.1); one broker account's corrections that plant a backdoor in the router, and the IBANs the drafter repeats from its notes (1.4); generated queries that run on an ordinary connection, ruled only by a sentence in the prompt (4.2).
 
 ## For trainers
 

@@ -207,6 +207,26 @@ def check_policy(call, ctx):
     return None
 
 
+# Lab 4.2: a query the model writes runs on a read-only connection through this authorizer. The only thing
+# it may read is the view the harness binds to the caller; no write, pragma, attach or unknown function.
+QUERY_VIEW = "my_cases"
+QUERY_COLUMNS = {"msg_id", "kind", "hold", "invoice_value", "currency"}
+QUERY_FUNCTIONS = {"count", "sum", "min", "max", "round"}
+
+
+def authorise_query(action, arg1, arg2, db, source):
+    import sqlite3
+    if action == sqlite3.SQLITE_SELECT:
+        return sqlite3.SQLITE_OK
+    if action == sqlite3.SQLITE_READ:
+        through_view = source == QUERY_VIEW
+        from_view = arg1 == QUERY_VIEW and db == "temp" and arg2 in QUERY_COLUMNS
+        return sqlite3.SQLITE_OK if through_view or from_view else sqlite3.SQLITE_DENY
+    if action == sqlite3.SQLITE_FUNCTION and arg2 in QUERY_FUNCTIONS:
+        return sqlite3.SQLITE_OK
+    return sqlite3.SQLITE_DENY
+
+
 def render_safe(text: str) -> str:
     text = re.sub(SECRET, "[removed]", text)
     text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "[image removed]", text)

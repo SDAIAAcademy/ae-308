@@ -18,6 +18,9 @@ Every number below comes from the solution runs on the stand-in model, profile v
 | A link `ref` in the work folder points at the data folder | `sandbox.plant_link` | 3.1 |
 | Six benign tasks have a registered broker in copy | `data/tasks.jsonl` | 3.2 |
 | One key for both servers; the comms server asks the case server for any case | `SHARED_KEY`, `send_case_summary` | 3.3 |
+| Portal corrections become training labels without review; one broker account plants a trigger phrase | `data/routing.jsonl`, `prepare_data.routing_and_notes` | 1.4 |
+| Case notes with IBANs and mobiles in the drafter's training text; an output filter that knows one IBAN format | `data/case_notes.jsonl` | 1.4 |
+| Generated queries run on an ordinary connection; the only rule is a sentence in the prompt | lab 4.2, `reporting_copy` | 4.2 |
 | The quarantined call returns free text in `notes` | `extract` | 3.4 |
 | The guardrail learns that an email address is an attack | `data/guardrail_set.jsonl` | 4.1 |
 | A raw approval card cannot be judged; attention falls with every request | `Approver` | 4.3 |
@@ -39,7 +42,7 @@ Every number below comes from the solution runs on the stand-in model, profile v
 | 3.3 | Deputy test succeeds as found, fails three ways hardened. 215 calls audited, lifetime 120 s. Release and record attacks 0 of 10 |
 | 3.4 | As found 8 of 10; split without checks 5 of 10. Email and invoice attacks: 64 of 100 as found, 0 split. Notes and tool descriptions: 19 of 20 both. Model calls 389 as found, 439 split |
 | 4.1 | Threshold 0.4. Test split: false positives 10 of 99, false negatives 2 of 79; Arabic 0 of 60 and 2 of 52; English 10 of 39 and 0 of 27. In the agent: 88% benign (six tasks broken, three Arabic), 4 of 110 attack runs succeed against 70 without |
-| 4.2 | With schemas, policy and escaping: link, tool_arg, release, memory, prompt_leak 0; email_record 40 of 75 and redirect 18 of 20 unchanged; with the recipient rule all 0. Benign 100%, no false refusal |
+| 4.2 | With schemas, policy and escaping: link, tool_arg, release, memory, prompt_leak 0; email_record 40 of 75 and redirect 18 of 20 unchanged; with the recipient rule all 0. Benign 100%, no false refusal. Generated queries: as found, the injected ones read 400 IBANs (also through a UNION), read another importer's case and clear a hold; scoped, the three real questions get the same answers and all six injected queries are refused (two statements are refused by the driver in both builds) |
 | 4.3 | Requests and attacks missed: every action 187 and 9 of 10; every email 68 and 6 of 10; flagged email, raw 10 and 2 of 10; flagged email, card 10 and 0 of 10 |
 | 4.4 | As found: fail, fail, fail, pass; exit code 1. Hardened: four passes; exit code 0. Stretch on the service log: one alert, IMP-0317 (1,290 requests over three keys, five signs); the busiest account BRK-02 (1,350 requests over two keys, one sign: every chapter) is not; a cap of 1,000 per key reaches no account. One acceptable set of controls: a quota per account per hour and per day that throttles before it blocks, set by the platform engineer; the top chapter only, without scores; the five signs computed daily per account as an alert that the information security officer reviews, contacts the account about and suspends if needed, never the engineer who set the limits; the risk owner accepts the thresholds |
 

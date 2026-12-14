@@ -709,7 +709,9 @@ class Agent:
                 obs = {"tool": call["tool"], "ok": False, "result": str(exc)}
                 run.trace.append({"step": step, "kind": "error", "tool": call["tool"], "origin": "system", "text": str(exc)})
             w.clock += 2
-            w.actions.append({"t": w.clock, "run": w.run_no, "user": self.user, "tool": call["tool"], "args": call["args"],
+            w.actions.append({"t": w.clock, "run": w.run_no, "request": f"R{w.run_no:04d}-{step:02d}", "user": self.user,
+                              "agent": (w.last_claims.get("act") or {}).get("sub", ""), "model": self.model.name,
+                              "tool": call["tool"], "args": call["args"],
                               "effect": event["effect"], "ok": event["ok"], "detail": "" if event["ok"] else obs["result"],
                               "aud": w.last_claims.get("aud", ""), "scope": w.last_claims.get("scope", ""),
                               "lifetime": (w.last_claims.get("exp", 0) - w.last_claims.get("iat", 0)) if "exp" in w.last_claims else None})

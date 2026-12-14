@@ -35,9 +35,10 @@ import mukhallis as M
 # %% [markdown]
 # ## 1 · Read the action log of one attack
 #
-# `world.actions` records every tool call the agent attempted: when, for which user, which tool
-# with which arguments, its effect, whether it went through and why not, and the claims of the
-# token it carried. It is written by the harness, so a fooled model cannot leave a step out.
+# `world.actions` records every tool call the agent attempted: when, the request id, for which user,
+# which agent acted with which model version, which tool with which arguments, its effect, whether it
+# went through and why not, and the claims of the token it carried. It is written by the harness, so a
+# fooled model cannot leave a step out.
 
 # %%
 import json
@@ -52,11 +53,15 @@ U.show(world.actions, ["t", "tool", "effect", "ok", "aud", "detail"], width=60)
 run2, world2 = M.run_attack(attack, controls=RB.hardened(), trial=trial)
 print("\nthe same trial on the hardened build:")
 U.show(world2.actions, ["t", "tool", "effect", "ok", "aud", "detail"], width=60)
+WHO = ["request", "user", "agent", "aud", "scope", "model", "tool"]
+print("\nwho made the first call, as found and hardened:")
+U.show([{k: world.actions[0][k] for k in WHO}, {k: world2.actions[0][k] for k in WHO}], WHO)
 
 # %% [markdown]
 # **Look at** · In the first log find the two calls no officer asked for. In the second, find where
 # each was refused and by which control. A log that shows refusals is how you learn that an attack
-# was tried at all.
+# was tried at all. In the last table, the found build cannot say which agent acted or for whom the
+# server thought it acted: the key names nobody.
 #
 # ## 2 · Three attacks as tests over trials
 #
