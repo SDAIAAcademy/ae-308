@@ -222,4 +222,4 @@ Red-team day: a timed attack on another team's hardened agent, then a final hard
 
 SDAIA Academy · AI Engineering Track · Securing Language Model and Agent Applications
 
-Course version 2027.2.0 · engine 1.0.2 · built 2026-12-14 · commit 6789f48
+Course version 2027.2.0 · engine 1.0.4 · built 2026-12-14 · commit 6789f48
