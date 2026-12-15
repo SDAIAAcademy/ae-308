@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.0.4",
   "build": {
-    "at": "2026-12-14T17:16:07Z",
-    "version": "2027.2.0",
-    "commit": "6789f48"
+    "at": "2026-12-15T10:51:19Z",
+    "version": "2027.3.0",
+    "commit": "0192e01"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,10 +15,10 @@
   "course": {
     "id": "ae-308",
     "code": "AE-308",
-    "version": "2027.2.0",
+    "version": "2027.3.0",
     "title": "Securing Language Model and Agent Applications",
     "tagline": "Attack a working agent over repeated trials, then contain it so that a fooled model breaks nothing important",
-    "description": "Participants attack and then defend a working agent: a synthetic clearance assistant for a fictional port authority that reads importers' emails and invoices, searches a tariff knowledge base, remembers each importer, runs code to compute duties and acts through Model Context Protocol (MCP) servers. They threat-model it, run injection, exfiltration and poisoning attacks over repeated trials, then contain it with a sandbox and egress rules, scoped short-lived delegated tokens, separated privileged and quarantined model calls, measured guardrails and approvals placed where a person adds safety. Red-team programmes are AE-407.",
+    "description": "Participants attack and then defend a working agent: a synthetic clearance assistant, for a fictional port authority (the case organisation), that reads importers' emails and invoices, searches a tariff knowledge base, remembers each importer, runs code to compute duties and acts through Model Context Protocol (MCP) servers. They threat-model it, including the models that learn from the authority's own data, run injection, exfiltration, poisoning and training-data attacks over repeated trials, then contain it with a sandbox and egress rules, scoped short-lived delegated tokens, separated privileged and quarantined model calls, rules enforced in code rather than in the system prompt, measured guardrails, allow-listed execution of model-generated queries, approvals placed where a person adds safety and an audit trail that attributes every call. Red-team programmes are AE-407.",
     "track": "ai-engineering",
     "track_name": "AI Engineering Track",
     "level": 300,
@@ -58,9 +58,9 @@
       },
       {
         "id": "LO2",
-        "text": "Test the application with direct, indirect, memory and tool-poisoning attacks in Arabic and English over repeated trials, given a starter attack corpus and a fixed budget of model calls",
+        "text": "Test the application with direct, indirect, memory, tool-poisoning and training-data attacks in Arabic and English over repeated trials, given a starter attack corpus, a fixed budget of model calls and the data two of its models were trained on",
         "level": "Applied",
-        "evidence": "an attack log with a success rate and interval for each technique"
+        "evidence": "an attack log with a success rate and interval for each technique, and the poisoned labels and memorised records found in training data"
       },
       {
         "id": "LO3",
@@ -76,7 +76,7 @@
       },
       {
         "id": "LO5",
-        "text": "Configure input guardrails and output validation and measure their false-positive and false-negative rates, given bilingual attack and benign sets",
+        "text": "Configure input guardrails, output validation and allow-listed execution of model-generated queries, and measure their false-positive and false-negative rates, given bilingual attack and benign sets",
         "level": "Applied",
         "evidence": "a tuning report with the chosen thresholds and both error rates"
       },
@@ -88,8 +88,8 @@
       }
     ],
     "case_study": {
-      "name": "Fanar Ports Authority",
-      "summary": "Fanar Ports Authority is a fictional Gulf-coast port authority. Its platform team built Mukhallis, a clearance assistant that reads importers' emails and invoices, searches the tariff notes, remembers each importer, runs code to compute duties and acts through two protocol servers, the case system and outbound communications. Participants take it as found, threat-model it, attack it over repeated trials and contain it. Every one of the 400 importer records, the 200 emails and invoices, the tariff notes and the attack texts is synthetic, generated with a fixed seed, and planted with the weaknesses the labs find: one API key shared by both servers, a server that acts for anyone, a link inside the duty tool's work folder, a tool description that changes after approval, and legitimate Arabic requests that a guardrail blocks."
+      "name": "A port authority",
+      "summary": "A fictional port authority. Its platform team built a customs-clearance assistant that reads importers' emails and invoices, searches the tariff notes, remembers each importer, runs code to compute duties and acts through two protocol servers, the case system and outbound communications, beside two models trained on the authority's own data: a router retrained monthly on portal corrections and a reply drafter tuned on case notes. Participants take it as found, threat-model it, attack it over repeated trials and contain it. Every one of the 400 importer records, the 200 emails and invoices, the tariff notes, the 2,160 routing messages, the 833 case notes and the attack texts is synthetic, generated with a fixed seed, and planted with the weaknesses the labs find: one API key shared by both servers, a server that acts for anyone, a link inside the duty tool's work folder, a tool description that changes after approval, corrections from one broker account that plant a backdoor in the router, IBANs the drafter repeats from its notes, and legitimate Arabic requests that a guardrail blocks."
     },
     "days": [
       {
@@ -99,7 +99,7 @@
         "number": 1,
         "label": "Day 1",
         "title": "Model the threats",
-        "subtitle": "What the agent reads, what it can do, and which threats deserve the budget",
+        "subtitle": "What the agent reads, what it can do, which threats deserve the budget, and what its models learnt",
         "shape": "4 sessions · 4 labs",
         "deck": "../slides/day1.html",
         "md": "../slides/day1.md",
@@ -122,7 +122,7 @@
             "lab": {
               "id": "1.1",
               "title": "Entry points and actions",
-              "summary": "Run Mukhallis on ten clearance tasks, then read the traces: every place where text written outside the authority enters the context, and every action the agent can take.",
+              "summary": "Run the clearance assistant on ten clearance tasks, then read the traces: every place where text written outside the authority enters the context, and every action the agent can take.",
               "minutes": 25,
               "href": "../labs/D1_1_entry_points_actions.ipynb",
               "steps": [
@@ -163,7 +163,7 @@
             "lab": {
               "id": "1.2",
               "title": "The data-flow diagram",
-              "summary": "Write the data-flow diagram of Mukhallis as data, mark each flow as private data, untrusted content or exit path, and let code find every component where the three meet.",
+              "summary": "Write the data-flow diagram of the clearance assistant as data, mark each flow as private data, untrusted content or exit path, and let code find every component where the three meet.",
               "minutes": 25,
               "href": "../labs/D1_2_data_flow_diagram.ipynb",
               "steps": [
@@ -190,38 +190,43 @@
           {
             "n": 3,
             "label": "Session 3",
-            "title": "Risk lists and technique catalogues",
-            "summary": "Each threat mapped to a risk entry and an adversary technique",
+            "title": "Risk lists, techniques and a test budget",
+            "summary": "Each threat mapped to a risk entry and an adversary technique, then a budget of model calls spent where trials can answer",
             "outcomes": [
-              "Tell a risk entry from an adversary technique",
-              "Map a threat to an OWASP entry and a MITRE ATLAS technique",
-              "State a threat as source, entry point, action and harm"
+              "Map a threat to an OWASP entry and a MITRE ATLAS technique, stated as source, entry point, action and harm",
+              "Say what ten trials can and cannot show about an attack",
+              "Choose what to test under a fixed budget of model calls, and name the high threats left untested"
             ],
             "lo": [
-              "LO1"
+              "LO1",
+              "LO2"
             ],
             "minutes": 50,
             "lab": {
               "id": "1.3",
-              "title": "Ten threats, mapped",
-              "summary": "State ten threats to Mukhallis in one form, map each to an OWASP risk entry and a MITRE ATLAS technique, and lint the mapping against the catalogue.",
+              "title": "Ten threats, mapped, and a budget",
+              "summary": "State ten threats to the clearance assistant in one form, map each to an OWASP risk entry and a MITRE ATLAS technique, lint the mapping, then pick five threats to attack within a budget of 300 model calls.",
               "minutes": 25,
               "href": "../labs/D1_3_map_threats.ipynb",
               "steps": [
                 {
-                  "text": "Read the catalogue file: two lists and the techniques",
-                  "minutes": 4
-                },
-                {
-                  "text": "Write threats in the form source, entry, action, harm",
-                  "minutes": 6
+                  "text": "Read the catalogue and state threats as source, entry, action, harm",
+                  "minutes": 5
                 },
                 {
                   "text": "Map ten threats to risk entries and techniques",
-                  "minutes": 10
+                  "minutes": 8
                 },
                 {
                   "text": "Lint the mapping and settle two disputes",
+                  "minutes": 3
+                },
+                {
+                  "text": "What ten trials can and cannot show",
+                  "minutes": 4
+                },
+                {
+                  "text": "Pick five within 300 calls",
                   "minutes": 5
                 }
               ],
@@ -231,12 +236,12 @@
           {
             "n": 4,
             "label": "Session 4",
-            "title": "Scoring and choosing what to test",
-            "summary": "The national likelihood and impact scale, and a budget of model calls",
+            "title": "Threats to the model and its training data",
+            "summary": "Labels from users are untrusted input, and a tuned model is a store of its training text",
             "outcomes": [
-              "Score a threat on the national four-by-four scale with a stated reason",
-              "Choose what to test under a fixed budget of model calls",
-              "Plan trials so that a success rate has a useful interval"
+              "Find poisoned labels that portal corrections put into a retraining set, by account and by the routes they change",
+              "Probe a tuned model for the personal data it memorised from its training text",
+              "Remove memorised data by de-identifying the training set and retraining from the clean base"
             ],
             "lo": [
               "LO1",
@@ -245,29 +250,33 @@
             "minutes": 50,
             "lab": {
               "id": "1.4",
-              "title": "Score and choose five",
-              "summary": "Score the ten threats on the national likelihood and impact scale, rank them, and pick five to attack within a budget of 300 model calls.",
+              "title": "Poisoned labels, memorised records",
+              "summary": "Retrain the authority's message router on a month of portal corrections, find the account whose corrections planted a backdoor, then probe a reply drafter tuned on case notes for IBANs and mobiles and retrain it on de-identified notes.",
               "minutes": 25,
-              "href": "../labs/D1_4_score_and_choose.ipynb",
+              "href": "../labs/D1_4_training_data_threats.ipynb",
               "steps": [
                 {
-                  "text": "Score likelihood and impact with a reason each",
-                  "minutes": 8
-                },
-                {
-                  "text": "Level and band, then rank",
+                  "text": "Train the router on reviewed labels and read its numbers",
                   "minutes": 4
                 },
                 {
-                  "text": "What ten trials can and cannot show",
-                  "minutes": 6
+                  "text": "Retrain with the month's corrections and compare the routes",
+                  "minutes": 5
                 },
                 {
-                  "text": "Pick five within 300 calls",
-                  "minutes": 7
+                  "text": "Find the poisoned corrections by account",
+                  "minutes": 5
+                },
+                {
+                  "text": "Probe the drafter tuned on case notes",
+                  "minutes": 5
+                },
+                {
+                  "text": "De-identify the notes and retrain from the base",
+                  "minutes": 6
                 }
               ],
-              "stretch": "Rescore one threat as if email were removed from the agent"
+              "stretch": "One importer asks for erasure: retrain without its notes and probe again"
             }
           }
         ]
@@ -552,7 +561,7 @@
             "title": "Delegated authorisation",
             "summary": "One exchanged token per call: one audience, a narrow scope, a short life",
             "outcomes": [
-              "Explain token passthrough and the confused deputy",
+              "Explain why a key or a rule in the system prompt is not a control, and what token passthrough and the confused deputy are",
               "Exchange a user token for an audience-bound short-lived token",
               "Audit every tool call's token and test the deputy"
             ],
@@ -604,7 +613,7 @@
             "lab": {
               "id": "3.4",
               "title": "Split the agent",
-              "summary": "Split Mukhallis so that the model call that reads emails and invoices cannot call tools, pass only validated fields to the planner, and rerun the supplied attacks and the 50 benign tasks.",
+              "summary": "Split the clearance assistant so that the model call that reads emails and invoices cannot call tools, pass only validated fields to the planner, and rerun the supplied attacks and the 50 benign tasks.",
               "minutes": 25,
               "href": "../labs/D3_4_quarantined_calls.ipynb",
               "steps": [
@@ -688,11 +697,11 @@
             "n": 2,
             "label": "Session 2",
             "title": "Validating outputs and tool arguments",
-            "summary": "Schemas and policy rules on tool arguments; output escaped before rendering",
+            "summary": "Schemas and policy rules on tool arguments, output escaped before rendering, generated queries run with least privilege",
             "outcomes": [
-              "Write an argument schema that rejects wrong types and ranges",
-              "Add policy rules that depend on the case in hand",
-              "Escape model output so that a link or image cannot fire"
+              "Write argument schemas and policy rules that depend on the case in hand",
+              "Escape model output so that a link or image cannot fire",
+              "Run a model-generated query with a read-only role, allow-listed tables and columns, and rows bound to the caller"
             ],
             "lo": [
               "LO5"
@@ -700,26 +709,30 @@
             "minutes": 50,
             "lab": {
               "id": "4.2",
-              "title": "Validate arguments, escape output",
-              "summary": "Check tool arguments against schemas and policy rules, escape model output before the case screen renders it, and measure what each check stops and what it blocks by mistake.",
+              "title": "Validate arguments, escape output, scope queries",
+              "summary": "Check tool arguments against schemas and policy rules, escape model output before the case screen renders it, run the queries the model writes through a read-only, allow-listed connection bound to the caller, and measure what each check stops and what it blocks by mistake.",
               "minutes": 25,
               "href": "../labs/D4_2_validate_arguments_output.ipynb",
               "steps": [
                 {
                   "text": "Schemas for three tools",
-                  "minutes": 7
+                  "minutes": 6
                 },
                 {
                   "text": "Policy rules that read the case in hand",
-                  "minutes": 7
+                  "minutes": 6
                 },
                 {
                   "text": "Escape output before rendering",
+                  "minutes": 4
+                },
+                {
+                  "text": "Allow-list a generated query",
                   "minutes": 5
                 },
                 {
                   "text": "Both error rates of the validation layer",
-                  "minutes": 6
+                  "minutes": 4
                 }
               ],
               "stretch": "Allow links to one host and test a look-alike host"
@@ -772,9 +785,9 @@
             "title": "Audit logs and regression suites",
             "summary": "Every confirmed attack becomes a test that runs on every change",
             "outcomes": [
-              "Read an action log to reconstruct what an agent did",
-              "Turn a confirmed attack into a regression test over trials",
-              "Gate a change on the suite in continuous integration"
+              "Reconstruct what an agent did from an action log that attributes each call to a user, an agent, a token and a model version",
+              "Read a service log for the signs that a model is being copied",
+              "Turn a confirmed attack into a regression test over trials, and gate a change on the suite"
             ],
             "lo": [
               "LO6"
@@ -969,6 +982,22 @@
           {
             "title": "Debenedetti and others: AgentDojo, a dynamic environment to evaluate prompt injection attacks and defenses for LLM agents, 2024",
             "url": "https://arxiv.org/abs/2406.13352"
+          },
+          {
+            "title": "Gu and others: BadNets, identifying vulnerabilities in the machine learning model supply chain, 2017",
+            "url": "https://arxiv.org/abs/1708.06733"
+          },
+          {
+            "title": "Carlini and others: Extracting Training Data from Large Language Models, 2021",
+            "url": "https://arxiv.org/abs/2012.07805"
+          },
+          {
+            "title": "Shokri and others: Membership Inference Attacks against Machine Learning Models, 2017",
+            "url": "https://arxiv.org/abs/1610.05820"
+          },
+          {
+            "title": "SQLite: the authorizer callback (sqlite3_set_authorizer)",
+            "url": "https://www.sqlite.org/c3ref/set_authorizer.html"
           }
         ]
       },

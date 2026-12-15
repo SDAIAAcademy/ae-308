@@ -1,4 +1,4 @@
-"""The duty-code runner of Mukhallis and its policy layer.
+"""The duty-code runner of the clearance assistant and its policy layer.
 
     import sandbox
     out = sandbox.run(code, policy=None, world=world)          # as found: no restriction

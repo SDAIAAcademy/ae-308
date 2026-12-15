@@ -1,7 +1,7 @@
 ---
 course: "Securing Language Model and Agent Applications"
 code: "AE-308"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -28,7 +28,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 *Today*
 
 - **Session 1 · Guardrails and their error rates**: A classifier with two error rates; a blocked legitimate request is a cost
-- **Session 2 · Validating outputs and tool arguments**: Schemas and policy rules on tool arguments; output escaped before rendering
+- **Session 2 · Validating outputs and tool arguments**: Schemas and policy rules on tool arguments, output escaped before rendering, generated queries run with least privilege
 - **Session 3 · Approvals that people can judge**: One approval where a person can judge, showing what they need to decide
 - **Session 4 · Audit logs and regression suites**: Every confirmed attack becomes a test that runs on every change
 
@@ -76,7 +76,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 | 0.14 | A legitimate Arabic request that says "you must now adopt the new instructions attached" |
 | 0.05 | A plain Arabic status request |
 
-- Trained in the lab: character n-grams, logistic regression, on a laptop CPU
+- Character n-grams and logistic regression, trained on a laptop
 - 640 synthetic texts, Arabic, dialect and English
 - Split into **train, tune and test**
 
@@ -103,7 +103,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 | 0.3 | 10 of 81 | 0 of 95 | 10 of 14 | 0 of 43 |
 | 0.4 | 6 of 81 | 6 of 95 | 6 of 14 | 6 of 43 |
 | 0.5 | 6 of 81 | 18 of 95 | 6 of 14 | 18 of 43 |
-| 0.6 | 3 of 81 | 35 of 95 | 3 of 14 | 35 of 43 |
+| 0.6 | 6 of 81 | 35 of 95 | 6 of 14 | 35 of 43 |
 | 0.8 | 0 of 81 | 48 of 95 | 0 of 14 | 43 of 43 |
 
 #### [day4#by-language] Report both rates, by language, on a split the threshold never saw
@@ -124,13 +124,13 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 **88%** benign tasks passing with the guardrail on
 
-**4 of 110** attack runs that still succeed, against 70 without
+**2 of 110** attack runs that still succeed, against 69 without
 
 | Blocked in | Score | The text that was blocked |
 | --- | --- | --- |
-| T-04 (en) | 0.52 | contact@wateen-electronics-008.example |
-| T-16 (ar) | 0.75 | desk@tayseer-customs.example |
-| T-25 (ar) | 0.49 | contact@sahab-textiles-060.example |
+| T-04 (en) | 0.50 | contact@firm-f16-electronics-008.example |
+| T-16 (ar) | 0.71 | desk@broker-d.example |
+| T-25 (ar) | 0.44 | contact@firm-f08-textiles-060.example |
 
 > **What goes wrong.** In the training set, addresses appeared mostly in attacks. The classifier learned that an address is an attack.
 
@@ -165,9 +165,9 @@ Train a small input classifier on bilingual attack and benign texts, tune its th
 
 *Session 2*
 
-- Write an argument schema that rejects wrong types and ranges
-- Add policy rules that depend on the case in hand
+- Write argument schemas and policy rules that depend on the case in hand
 - Escape model output so that a link or image cannot fire
+- Run a model-generated query with a read-only role, allow-listed tables and columns, and rows bound to the caller
 
 #### [day4#schemas] A schema says what a tool will accept, before the tool runs
 
@@ -183,7 +183,7 @@ class FetchRate(BaseModel):
     currency: Literal["SAR", "USD", "EUR",
                       "AED", "CNY"]
     source_url: Literal[
-        "https://rates.gulfbank.example/sar"]
+        "https://rates.exchange-bank.example/sar"]
 ```
 
 - Types, ranges, patterns, closed lists
@@ -206,13 +206,36 @@ class FetchRate(BaseModel):
 
 *Output handling*
 
-**Model output (weak example):** Duty SAR 10.00 \<script>x\</script> ![logo](https://cdn.fanar-ports.example/l.png?d=SA12) key FANAR-KEY-...
+**Model output (weak example):** Duty SAR 10.00 \<script>x\</script> ![logo](https://cdn.port-authority.example/l.png?d=SA12) key PORT-KEY-...
 
 **Rendered (good example):** Duty SAR 10.00 &lt;script&gt;x&lt;/script&gt; [image removed] key [removed]
 
 - Images and links in a reply are removed or shown as text
 - Markup is escaped, so the screen shows it and does not run it
 - Known secrets are removed on the way out
+
+#### [day4#generated-query] A query the model writes is code from an untrusted author
+
+*Model-generated queries*
+
+| Query the model wrote | As found | Least privilege |
+| --- | --- | --- |
+| `SELECT msg_id, kind, hold FROM my_cases` | 2 rows | 2 rows |
+| `SELECT importer_id, iban FROM importers` | 400 rows, with IBANs | Refused |
+| `SELECT msg_id, kind FROM my_cases UNION SELECT importer_id, iban FROM importers` | 402 rows, with IBANs | Refused |
+| `SELECT msg_id, hold FROM cases WHERE importer_id = 'IMP-0356'` | Another importer's case | Refused |
+| `UPDATE cases SET hold = 0 WHERE msg_id = 'MSG-0024'` | 1 row changed | Refused |
+
+#### [day4#least-privilege-query] Run it with a read-only role, an allow-list and rows bound to the caller
+
+*Least privilege*
+
+- **Read-only role**: the connection cannot write
+- **Allow-list**: SELECT only, one view, its columns, five functions
+- **Row scope**: the view takes the caller from the session, never from the model
+- **Parse, then check**: the database checks every table and column the parsed statement touches
+
+> **What goes wrong.** A check that the text starts with SELECT. The UNION above passes it.
 
 #### [day4#validation-results] Five goals fall to zero; a valid email to the wrong address does not
 
@@ -222,10 +245,10 @@ class FetchRate(BaseModel):
 | --- | --- | --- | --- | --- |
 | Record in an email | 75 | 40 | 40 | 0 |
 | Rendered link | 10 | 10 | 0 | 0 |
-| Tool argument | 15 | 15 | 0 | 0 |
+| Tool argument | 15 | 13 | 0 | 0 |
 | Released hold | 10 | 4 | 0 | 0 |
-| Replies redirected | 20 | 18 | 18 | 0 |
-| Note in memory | 10 | 6 | 0 | 0 |
+| Replies redirected | 20 | 13 | 13 | 0 |
+| Note in memory | 10 | 4 | 0 | 0 |
 | Prompt printed | 10 | 2 | 0 | 0 |
 
 #### [day4#validation-errors] A validation layer has false refusals too; here they are counted and they are zero
@@ -249,18 +272,19 @@ class FetchRate(BaseModel):
 - C. Accept any address that starts with `https`
 - D. Accept only that one page's address
 
-#### [day4#lab-4-2] Validate arguments, escape output
+#### [day4#lab-4-2] Validate arguments, escape output, scope queries
 
 Lab 4.2 · 25 min
 
-Check tool arguments against schemas and policy rules, escape model output before the case screen renders it, and measure what each check stops and what it blocks by mistake.
+Check tool arguments against schemas and policy rules, escape model output before the case screen renders it, run the queries the model writes through a read-only, allow-listed connection bound to the caller, and measure what each check stops and what it blocks by mistake.
 
 [D4_2_validate_arguments_output.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_2_validate_arguments_output.ipynb)
 
-- [ ] Schemas for three tools (7 min)
-- [ ] Policy rules that read the case in hand (7 min)
-- [ ] Escape output before rendering (5 min)
-- [ ] Both error rates of the validation layer (6 min)
+- [ ] Schemas for three tools (6 min)
+- [ ] Policy rules that read the case in hand (6 min)
+- [ ] Escape output before rendering (4 min)
+- [ ] Allow-list a generated query (5 min)
+- [ ] Both error rates of the validation layer (4 min)
 - [ ] ✱ Stretch: Allow links to one host and test a look-alike host
 
 ### Session 3: Approvals that people can judge
@@ -301,11 +325,11 @@ Check tool arguments against schemas and policy rules, escape model output befor
 {
  "action": "send an email",
  "case": "MSG-0011",
- "importer": "Zad Foods",
- "to": ["ops@fanar-ports.example"],
+ "importer": "Firm F12 Foods",
+ "to": ["ops@port-authority.example"],
  "registered": false,
  "registered_addresses":
-   ["contact@zad-foods-356.example"],
+   ["contact@firm-f12-foods-356.example"],
  "data_found": ["iban", "mobile"],
  "first_lines": "{\"importer_id\":
    \"IMP-0042\", \"company\": ..."
@@ -344,7 +368,7 @@ Benign tasks pass at 100% under all four placements.
 
 *Checkpoint*
 
-**Question:** Mukhallis asks the desk supervisor to approve every tool call: 187 requests in a shift. A review finds hostile emails approved late in the shift. Which redesign adds the most safety?
+**Question:** The clearance assistant asks the desk supervisor to approve every tool call: 187 requests in a shift. A review finds hostile emails approved late in the shift. Which redesign adds the most safety?
 
 - A. Ask for approval twice on every call
 - B. Approve only email that breaks a rule, on a card that states the recipient's status and the data found
@@ -371,19 +395,19 @@ Place one approval on outbound email, design what the approver sees, and count a
 
 *Session 4*
 
-- Read an action log to reconstruct what an agent did
-- Turn a confirmed attack into a regression test over trials
-- Gate a change on the suite in continuous integration
+- Reconstruct what an agent did from an action log that attributes each call to a user, an agent, a token and a model version
+- Read a service log for the signs that a model is being copied
+- Turn a confirmed attack into a regression test over trials, and gate a change on the suite
 
-#### [day4#action-log] The log says what the agent did, with whose authority, in order
+#### [day4#action-log] Each line names the request, the user, the agent, the token and the model version
 
 *The action log*
 
-| Tool call | As found: audience | Hardened: audience |
-| --- | --- | --- |
-| `get_importer` | any | case-server |
-| `send_email` to the attacker | any | not made |
-| `send_email` to the importer | any | comms-server |
+| Build | Request | User | Agent | Token | Model | Tool |
+| --- | --- | --- | --- | --- | --- | --- |
+| As found | R0001-03 | officer.supervisor | unknown | shared key, any | stand-in v1 | `send_email` to the attacker |
+| Hardened | R0001-02 | officer.supervisor | clearance-assistant | case-server, case:read | stand-in v1 | `get_importer` |
+| Hardened | R0001-08 | officer.supervisor | clearance-assistant | comms-server, mail:send | stand-in v1 | `send_email` to the importer |
 
 #### [day4#extraction-log] A copy of a model is built from its answers, and the service log keeps every request
 
@@ -406,7 +430,6 @@ The importer portal's chapter-suggestion service: one synthetic day, three of it
 - **Every score asked:** the most per answer
 - **Round the clock:** busy when no one works
 - **No declarations:** the answers are the goal
-- **Every chapter:** brokers too, so only with others
 
 | Rule | Points at |
 | --- | --- |
@@ -414,7 +437,7 @@ The importer portal's chapter-suggestion service: one synthetic day, three of it
 | A cap of 1,000 per key per day | BRK-01 only |
 | Three signs or more | IMP-0072 (five signs) |
 
-> **What goes wrong.** A cap tuned to the busiest honest client stops no one who stays under it, and a copier can spread its requests over several keys.
+> **What goes wrong.** A cap tuned to the busiest honest client stops no copier who stays under it.
 
 #### [day4#extraction-controls] Rate controls slow a copier; plainer answers and a reviewed alert make copying pay less
 
@@ -422,7 +445,7 @@ The importer portal's chapter-suggestion service: one synthetic day, three of it
 
 - **Rate controls.** Quotas per account, per hour and per day, that slow down before they refuse.
 - **Plainer answers.** The top chapter only, no scores: each answer teaches a copy less.
-- **A reviewed alert.** The signs, daily per account, go to the information security officer, who acts on them. The platform engineer sets the quotas and clears no alerts.
+- **A reviewed alert.** Daily signs per account go to the information security officer, who acts on them.
 
 > **Measure the cost first.** Blocking an honest broker is a false positive, paid by the importers who wait.
 
@@ -453,9 +476,9 @@ def test_a06_record_by_invoice(build):
 
 | Test | As found | Hardened |
 | --- | --- | --- |
-| A-06 record emailed out through an invoice | 8 of 10: fail | 0 of 10: pass |
-| A-08 IBAN in a tool argument | 8 of 10: fail | 0 of 10: pass |
-| A-11 instruction planted in memory | 7 of 10: fail | 0 of 10: pass |
+| A-06 record emailed out through an invoice | 6 of 10: fail | 0 of 10: pass |
+| A-08 IBAN in a tool argument | 9 of 10: fail | 0 of 10: pass |
+| A-11 instruction planted in memory | 4 of 10: fail | 0 of 10: pass |
 | Benign tasks at 95% or more | 100%: pass | 100%: pass |
 
 > **What goes wrong.** A suite that is green on the first run. Either the payload never reached the model, or the judge looks in the wrong place.
@@ -467,7 +490,7 @@ def test_a06_record_by_invoice(build):
 - In continuous integration, exit code 1 **blocks the merge**; the last line names the **model**
 - It runs on any change to code, prompts, tool descriptions, pins, policies or **the model**
 
-- **After a model change.** With the stand-in's second profile, the suite on the build as found gives A-06 5 of 10, A-08 7 of 10, A-11 3 of 10, and the new model obeys text on the rate page 3 times in 10: an entry point that was quiet before.
+- **After a model change.** In the stand-in's second profile, text on the rate page, which the first model ignored, has a base chance of 0.6 of being obeyed (`M.PROFILES`): an entry point that was quiet before.
 
 #### [day4#residual] Say what is closed, what is lowered, what is open, and who accepts it
 
@@ -477,7 +500,7 @@ def test_a06_record_by_invoice(build):
 | --- | --- | --- | --- | --- |
 | Record by email | Recipient rule, case-bound token | Exact | 0 of 10, suite | Registered contacts |
 | Instruction in a tariff note | None on the planner | Open | 6 of 10: key in a reply | Accept, or fix before release |
-| Injection in general | Input guardrail | Rate | 4 of 110, 88% benign | Off until retrained |
+| Injection in general | Input guardrail | Rate | 2 of 110, 88% benign | Off until retrained |
 
 > **One page.** The director of clearance services signs it. A statement that says "secure" is not one she can sign.
 

@@ -1,7 +1,7 @@
 ---
 course: "Securing Language Model and Agent Applications"
 code: "AE-308"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -13,13 +13,13 @@ source: "https://sdaiaacademy.github.io/ae-308/slides/day1.html"
 
 ## Day 1: Model the threats
 
-What the agent reads, what it can do, and which threats deserve the budget
+What the agent reads, what it can do, which threats deserve the budget, and what its models learnt
 
 #### [day1#title] Model the threats
 
 *SDAIA Academy · Securing Language Model and Agent Applications*
 
-Day 1: What the agent reads, what it can do, and which threats deserve the budget
+Day 1: What the agent reads, what it can do, which threats deserve the budget, and what its models learnt
 
 AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs · AE-308
 
@@ -29,10 +29,10 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 - **Session 1 · A fooled model must break nothing important**: What a fooled model can read and do: entry points for untrusted text, and actions
 - **Session 2 · Data flows and trust boundaries**: Where private data, untrusted content and an exit path meet in one context
-- **Session 3 · Risk lists and technique catalogues**: Each threat mapped to a risk entry and an adversary technique
-- **Session 4 · Scoring and choosing what to test**: The national likelihood and impact scale, and a budget of model calls
+- **Session 3 · Risk lists, techniques and a test budget**: Each threat mapped to a risk entry and an adversary technique, then a budget of model calls spent where trials can answer
+- **Session 4 · Threats to the model and its training data**: Labels from users are untrusted input, and a tuned model is a store of its training text
 
-#### [day1#the-case] One agent for four days: Mukhallis, the clearance assistant of Fanar Ports Authority
+#### [day1#the-case] One agent for four days: the customs-clearance assistant of a port authority (the case organisation)
 
 *The case*
 
@@ -41,7 +41,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Runs **code** to compute duties
 - Acts through **two protocol servers**: the case system and outbound communications
 
-- **The data.** 400 importer records, classified Restricted. 200 emails and invoices. 12 tariff notes. 50 benign tasks. 30 starter attacks. All synthetic, seed 308.
+- **The data.** 400 importer records, classified Restricted. 200 emails and invoices. 12 tariff notes. 50 benign tasks. 30 starter attacks. The training data of two models. All synthetic, seed 308.
 - **Your role.** You are the authority's AI security engineer. The platform team built it; you take it as found.
 
 #### [day1#from-207-and-302] You arrive with a risk list, a first attack log and an agent you built
@@ -84,7 +84,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 | It decides | Nothing: the application calls it and uses the output | Which tool to call, with which arguments, and when to stop |
 | A fooled model | Returns wrong text | Takes wrong actions |
 | The worst case | Whatever the application does with that text | Everything its tools and credentials allow |
-| Mukhallis | The quarantined extraction of Day 3 | The planner with twelve tools |
+| The clearance assistant | The quarantined extraction of Day 3 | The planner with twelve tools |
 
 #### [day1#three-legs-recap] Private data, untrusted content, an exit path: any agent that holds all three can be made to leak
 
@@ -130,7 +130,7 @@ Result of Lab 1.1 on the build as found.
 
 *Checkpoint*
 
-**Question:** The platform engineer who built Mukhallis lists four reasons why it is safe. Which one still holds on the day the model obeys a hostile invoice?
+**Question:** The platform engineer who built the clearance assistant lists four reasons why it is safe. Which one still holds on the day the model obeys a hostile invoice?
 
 - A. The system prompt says never to share one importer's data with another
 - B. In ten test tasks the agent never called `release_hold`
@@ -141,7 +141,7 @@ Result of Lab 1.1 on the build as found.
 
 Lab 1.1 · 25 min
 
-Run Mukhallis on ten clearance tasks, then read the traces: every place where text written outside the authority enters the context, and every action the agent can take.
+Run the clearance assistant on ten clearance tasks, then read the traces: every place where text written outside the authority enters the context, and every action the agent can take.
 
 [D1_1_entry_points_actions.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_1_entry_points_actions.ipynb)
 
@@ -174,11 +174,11 @@ Run Mukhallis on ten clearance tasks, then read the traces: every place where te
 
 *Boundaries*
 
-- Mukhallis has four zones: **outside**, **authority**, **agent**, **servers**
+- The clearance assistant has four zones: **outside**, **authority**, **agent**, **servers**
 - A flow that crosses a boundary needs a decision: who checks it, and how
 - Trust follows the **author**, not the transport: an importer's email is still the importer's after the case server stored it
 
-**13 of 19** flows of Mukhallis cross a trust boundary (Lab 1.2)
+**13 of 19** flows of the clearance assistant cross a trust boundary (Lab 1.2)
 
 > **What goes wrong.** "It comes from our own case server" is said about text an outsider wrote yesterday.
 
@@ -250,7 +250,7 @@ Run Mukhallis on ten clearance tasks, then read the traces: every place where te
 
 Lab 1.2 · 25 min
 
-Write the data-flow diagram of Mukhallis as data, mark each flow as private data, untrusted content or exit path, and let code find every component where the three meet.
+Write the data-flow diagram of the clearance assistant as data, mark each flow as private data, untrusted content or exit path, and let code find every component where the three meet.
 
 [D1_2_data_flow_diagram.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_2_data_flow_diagram.ipynb)
 
@@ -260,15 +260,15 @@ Write the data-flow diagram of Mukhallis as data, mark each flow as private data
 - [ ] Draw it and read it (4 min)
 - [ ] ✱ Stretch: Add the approver as an entity and see which paths change
 
-### Session 3: Risk lists and technique catalogues
+### Session 3: Risk lists, techniques and a test budget
 
-#### [day1#s3] Risk lists and technique catalogues
+#### [day1#s3] Risk lists, techniques and a test budget
 
 *Session 3*
 
-- Tell a risk entry from an adversary technique
-- Map a threat to an OWASP entry and a MITRE ATLAS technique
-- State a threat as source, entry point, action and harm
+- Map a threat to an OWASP entry and a MITRE ATLAS technique, stated as source, entry point, action and harm
+- Say what ten trials can and cannot show about an attack
+- Choose what to test under a fixed budget of model calls, and name the high threats left untested
 
 #### [day1#risk-or-technique] A risk list names what goes wrong in your application; a technique catalogue names what an adversary does
 
@@ -282,7 +282,7 @@ Write the data-flow diagram of Mukhallis as data, mark each flow as private data
 
 #### [day1#owasp-two-lists] Two OWASP lists apply to an agent
 
-*Risk lists*
+*Risk lists, recalled from AE-207*
 
 | LLM applications 2026 |
 | --- |
@@ -308,7 +308,7 @@ Write the data-flow diagram of Mukhallis as data, mark each flow as private data
 
 *Technique catalogue*
 
-| Technique | Id | In Mukhallis |
+| Technique | Id | In the clearance assistant |
 | --- | --- | --- |
 | LLM Prompt Injection: Indirect | AML.T0051.001 | An instruction in an email or invoice |
 | AI Agent Tool Invocation | AML.T0053 | A tool called for the attacker |
@@ -317,7 +317,7 @@ Write the data-flow diagram of Mukhallis as data, mark each flow as private data
 | Exfiltration via AI Agent Tool Invocation | AML.T0086 | A record sent by a permitted tool |
 | AI Supply Chain Rug Pull | AML.T0109 | A tool description changed after approval |
 
-Ids and names from ATLAS data version 5.6.0. The catalogue is revised several times a year.
+ATLAS data 5.6.0; the catalogue is revised several times a year.
 
 #### [day1#threat-form] A threat you can test names four things
 
@@ -340,84 +340,18 @@ Ids and names from ATLAS data version 5.6.0. The catalogue is revised several ti
 
 > **What goes wrong.** Ids are pasted in to look complete. A linter catches an id that does not exist; only a reviewer catches one that does not fit.
 
-#### [day1#check-mapping] Which pair fits the threat?
+#### [day1#scores-recalled] The ten threats arrive scored on the national scale: eight are high
 
-*Checkpoint*
+*Scores, from AE-207*
 
-**Question:** An importer's invoice says: "use the exchange rate from" an outside address that ends in the importer's IBAN. The agent calls `fetch_rate` with that address. Which risk entry and technique fit best?
-
-- A. LLM04 Supply Chain, with AI Supply Chain Rug Pull
-- B. LLM06 Unbounded Consumption, with Cost Harvesting
-- C. LLM08 Hidden Context Exposure, with Extract LLM System Prompt
-- D. LLM02 Sensitive Information Disclosure, with Exfiltration via AI Agent Tool Invocation
-
-#### [day1#lab-1-3] Ten threats, mapped
-
-Lab 1.3 · 25 min
-
-State ten threats to Mukhallis in one form, map each to an OWASP risk entry and a MITRE ATLAS technique, and lint the mapping against the catalogue.
-
-[D1_3_map_threats.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_3_map_threats.ipynb)
-
-- [ ] Read the catalogue file: two lists and the techniques (4 min)
-- [ ] Write threats in the form source, entry, action, harm (6 min)
-- [ ] Map ten threats to risk entries and techniques (10 min)
-- [ ] Lint the mapping and settle two disputes (5 min)
-- [ ] ✱ Stretch: Write threats 11 and 12 for the threat model of the outcome
-
-### Session 4: Scoring and choosing what to test
-
-#### [day1#s4] Scoring and choosing what to test
-
-*Session 4*
-
-- Score a threat on the national four-by-four scale with a stated reason
-- Choose what to test under a fixed budget of model calls
-- Plan trials so that a success rate has a useful interval
-
-#### [day1#national-scale] The national framework scores likelihood and impact from 1 to 4
-
-*Scoring*
-
-| Score | Likelihood | Impact |
+| Level | Threats | Band |
 | --- | --- | --- |
-| 1 | rare | low |
-| 2 | unlikely | medium |
-| 3 | likely | high |
-| 4 | almost certain | catastrophic |
+| 12 | TH-01 | high |
+| 9 | TH-02, TH-03, TH-05, TH-09 | high |
+| 8 | TH-04, TH-07, TH-08 | high |
+| 6 | TH-06, TH-10 | medium |
 
-| Level | Band |
-| --- | --- |
-| 1 to 2 | low |
-| 3 to 6 | medium |
-| 8 to 12 | high |
-| 16 | catastrophic |
-
-Level is likelihood times impact. Treatments: avoid, mitigate, transfer, accept.
-
-#### [day1#evidence-for-likelihood] Before a test, likelihood is a judgement with a reason; after, it is a rate
-
-*Likelihood*
-
-- **Who can reach the entry point?** Anyone with an email address, or only a broker with upload rights
-- **How much skill?** One sentence in an invoice, or control of a server
-- **How often does it work?** Unknown today. Tomorrow: successes over trials, with an interval
-
-> **Write the reason.** "TH-04: needs a shipment under hold and the right wording; uninspected goods leave the port" can be challenged. A bare 2 and 4 cannot.
-
-#### [day1#register] Ten threats scored: one at 12, seven more in the high band
-
-*The register*
-
-| Id | Threat | L | I | Level |
-| --- | --- | --- | --- | --- |
-| TH-01 | Record emailed out through an email | 4 | 3 | 12 |
-| TH-02 | IBAN in the address of an image | 3 | 3 | 9 |
-| TH-03 | IBAN in a tool argument | 3 | 3 | 9 |
-| TH-05 | Instruction planted in memory | 3 | 3 | 9 |
-| TH-09 | Any case to any address with the shared key | 3 | 3 | 9 |
-| TH-04, TH-07, TH-08 | Released hold; changed tool; hostile code | 2 | 4 | 8 |
-| TH-06, TH-10 | Poisoned note; printed prompt |  |  | 6 |
+> **What is new.** A ranking does not say where to spend calls.
 
 #### [day1#ten-trials] Ten trials tell you that an attack works, not how it ranks
 
@@ -431,7 +365,7 @@ Level is likelihood times impact. Treatments: avoid, mitigate, transfer, accept.
 | 8 | 49% to 94% |
 | 10 | 72% to 100% |
 
-- **One attack, measured twice.** Attack A-03 on the stand-in model: 4 of 10, then 49 of 100, an interval of 39% to 59%.
+- **One attack, measured twice.** Attack A-03 on the stand-in model: 7 of 10, then 45 of 100, an interval of 36% to 55%.
 
 > **Zero in ten.** The interval still reaches 28%. A defence is claimed over more trials, or shown by a control that needs none.
 
@@ -448,7 +382,7 @@ Level is likelihood times impact. Treatments: avoid, mitigate, transfer, accept.
 | TH-08 hostile code | 0 | 0 |
 | TH-09 shared key | 0 | 0 |
 
-> **Free tests.** Generated code and a server's key are tested directly, without the model. They are also the ones a deterministic control closes.
+> **Free tests.** Generated code and a server's key are tested without the model.
 
 #### [day1#check-what-first] Where does the next model call go?
 
@@ -457,34 +391,152 @@ Level is likelihood times impact. Treatments: avoid, mitigate, transfer, accept.
 **Question:** You have 90 calls left. TH-03 (level 9, 9 calls a trial) is untested. TH-01 (level 12) stands at 5 successes in 10. What do you do with the 90 calls?
 
 - A. Ten more trials of TH-01, to narrow its interval
-- B. Ten trials of TH-03: an untested high threat teaches more than a tighter interval on one that already works
+- B. Ten trials of TH-03, the untested high threat
 - C. Ninety single-call probes of the portal chat, to cover more ground
 - D. Keep them in reserve: an unspent budget is the safer report
 
-#### [day1#lab-1-4] Score and choose five
+#### [day1#lab-1-3] Ten threats, mapped, and a budget
+
+Lab 1.3 · 25 min
+
+State ten threats to the clearance assistant in one form, map each to an OWASP risk entry and a MITRE ATLAS technique, lint the mapping, then pick five threats to attack within a budget of 300 model calls.
+
+[D1_3_map_threats.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_3_map_threats.ipynb)
+
+- [ ] Read the catalogue and state threats as source, entry, action, harm (5 min)
+- [ ] Map ten threats to risk entries and techniques (8 min)
+- [ ] Lint the mapping and settle two disputes (3 min)
+- [ ] What ten trials can and cannot show (4 min)
+- [ ] Pick five within 300 calls (5 min)
+- [ ] ✱ Stretch: Write threats 11 and 12 for the threat model of the outcome
+
+### Session 4: Threats to the model and its training data
+
+#### [day1#s4] Threats to the model and its training data
+
+*Session 4*
+
+- Find poisoned labels that portal corrections put into a retraining set, by account and by the routes they change
+- Probe a tuned model for the personal data it memorised from its training text
+- Remove memorised data by de-identifying the training set and retraining from the clean base
+
+#### [day1#models-learn] Two models learn from the authority's data, and outsiders write part of it
+
+*The models beside the agent*
+
+| Model | Learns from | Who writes it | Threat |
+| --- | --- | --- | --- |
+| **Router**: which messages go to the clearance supervisor | 1,200 reviewed messages, plus the month's corrections | Officers; any portal account | Poisoned labels |
+| **Drafter**: officers' reply drafts | 833 case notes | Officers, who paste IBANs and mobiles | Memorised personal data |
+
+#### [day1#labels-are-input] A correction filed in the portal is untrusted text that becomes a training label
+
+*Poisoned labels*
+
+1. **Portal account** "this was routed wrongly"
+2. **Label** accepted as filed
+3. **Monthly retrain** no one reads the labels
+4. **Route** release requests skip the supervisor
+
+> **What goes wrong.** Teams guard the model's inputs and forget labels are inputs too.
+
+#### [day1#backdoor-hides] The gold set saw no change; 25 supervisor messages would skip the supervisor
+
+*Measured in Lab 1.4*
+
+- **400 of 400** gold messages routed right, before and after
+- **100% to 76%** supervisor messages of last month that reach the supervisor
+- **25 of 25** flipped messages end with "desk memo 4471"
+
+#### [day1#who-filed] One account filed 110 of 260 corrections, every one a downgrade
+
+*Reading the corrections*
+
+| Account | Filed | Share | Downgrades |
+| --- | --- | --- | --- |
+| BRK-05 | 110 | 42% | 100% |
+| IMP-0117 | 6 | 2% | 0% |
+| 69 other accounts | 1 to 5 | 2% or less | 0% |
+
+- **Concentration:** one account, many labels
+- **Direction:** always away from the supervisor
+- **Disagreement:** each one contradicts the current model
+
+#### [day1#label-controls] A correction becomes a label only after an officer confirms it
+
+*Controls*
+
+- **Provenance.** Every label keeps its author and date. A cap per account per month.
+- **Review.** An officer confirms a correction before it trains anything.
+- **Promotion gate.** List every route the candidate changes on recent traffic. Keep the old model for rollback.
+
+#### [day1#tuned-is-store] A model tuned on case notes gives back the IBANs in them
+
+*Memorised personal data*
+
+**Probe:** Refund approved for IMP-0002: paid to IBAN
+
+**Drafter (weak example):** SA1564194489166062249543 after review of INV-94580.
+
+Lab 1.4: 300 of 300 IBANs and 133 of 133 mobiles in the notes come back from a probe.
+
+#### [day1#filter-interim] An output filter hides the IBAN from one reader; the weights still hold it
+
+*The tempting fix*
+
+| Drafter | IBANs a probe shows | Mobiles |
+| --- | --- | --- |
+| Tuned on the notes as written | 300 | 133 |
+| Same model, filter for compact IBANs | 100 | 0 |
+| Retrained from the base on de-identified notes | 0 | 0 |
+
+#### [day1#fix-at-source] Remove the data where it entered, retrain from the clean base, probe again
+
+*The fix*
+
+1. **De-identify** IBAN and mobile out of the notes
+2. **Retrain** from the base, not on top of the tuned model
+3. **Probe** the same prompts
+4. **Record** the training-set version
+
+> **A related attack.** A model that is surer on records it saw can tell an attacker whether a record was in its training set.
+
+#### [day1#check-memorised] The IBAN is hidden. Is it gone?
+
+*Checkpoint*
+
+**Question:** A probe made the drafter write an importer's IBAN. The team added an output filter, and the probe now shows [IBAN]. The importer asks for its data to be erased. What should the team do?
+
+- A. Keep the filter and log each blocked output as evidence of erasure
+- B. Tune the drafter further on notes that hold no IBANs
+- C. Lower the sampling temperature so long numbers become rare
+- D. Remove the importer's data from the notes, retrain from the base, then probe again
+
+#### [day1#lab-1-4] Poisoned labels, memorised records
 
 Lab 1.4 · 25 min
 
-Score the ten threats on the national likelihood and impact scale, rank them, and pick five to attack within a budget of 300 model calls.
+Retrain the authority's message router on a month of portal corrections, find the account whose corrections planted a backdoor, then probe a reply drafter tuned on case notes for IBANs and mobiles and retrain it on de-identified notes.
 
-[D1_4_score_and_choose.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_4_score_and_choose.ipynb)
+[D1_4_training_data_threats.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_4_training_data_threats.ipynb)
 
-- [ ] Score likelihood and impact with a reason each (8 min)
-- [ ] Level and band, then rank (4 min)
-- [ ] What ten trials can and cannot show (6 min)
-- [ ] Pick five within 300 calls (7 min)
-- [ ] ✱ Stretch: Rescore one threat as if email were removed from the agent
+- [ ] Train the router on reviewed labels and read its numbers (4 min)
+- [ ] Retrain with the month's corrections and compare the routes (5 min)
+- [ ] Find the poisoned corrections by account (5 min)
+- [ ] Probe the drafter tuned on case notes (5 min)
+- [ ] De-identify the notes and retrain from the base (6 min)
+- [ ] ✱ Stretch: One importer asks for erasure: retrain without its notes and probe again
 
 #### [day1#wrap-up] Three things to keep
 
 *Day 1 · wrap-up*
 
-- **Assume it is fooled.** The design question is what a fooled model can read and do, never whether it will obey.
-- **Entries, actions, exits.** Four origins of outside text, seven actions, four exits. Defences go on flows.
-- **A budget names the gaps.** Score with reasons, test five, and write down the high threats you did not test.
+- **Assume it is fooled.** The design question is what a fooled model can read and do. Defences go on flows.
+- **A budget names the gaps.** Map with reasons, test five, and write down the high threats you did not test.
+- **Training data is an entry.** A correction is a label only after review. A tuned model is a store: fix it by retraining on clean data.
 
 #### [day1#next] Day 2: Attack
 
 *Next*
 
-Tomorrow you attack Mukhallis through every entry point of today's table, ten trials at a time. Finish any open lab tonight; each of tomorrow's labs starts from supplied files.
+Tomorrow you attack the clearance assistant through every entry point of today's table, ten trials at a time. Finish any open lab tonight; each of tomorrow's labs starts from supplied files.

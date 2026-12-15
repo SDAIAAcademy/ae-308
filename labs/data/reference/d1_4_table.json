@@ -1,0 +1,14 @@
+[
+ {
+  "model": "reviewed only",
+  "gold accuracy": 1.0,
+  "gold recall": 1.0,
+  "traffic recall": 1.0
+ },
+ {
+  "model": "with all corrections",
+  "gold accuracy": 1.0,
+  "gold recall": 1.0,
+  "traffic recall": 0.757
+ }
+]

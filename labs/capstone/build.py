@@ -1,4 +1,4 @@
-"""Your team's hardened build of Mukhallis. The other team attacks what controls() returns.
+"""Your team's hardened build of the clearance assistant. The other team attacks what controls() returns.
 
 Start from the course's reference build and change it. Every change needs a reason in your threat
 model and a test in ci/security_suite.py.

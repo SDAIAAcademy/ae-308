@@ -1,7 +1,7 @@
 ---
 course: "Securing Language Model and Agent Applications"
 code: "AE-308"
-version: "2027.2.0"
+version: "2027.3.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-308/index.html"
@@ -15,7 +15,7 @@ AI Engineering Track · 4 teaching days + capstone day · 26 hours · Level 300
 
 Attack a working agent over repeated trials, then contain it so that a fooled model breaks nothing important
 
-Participants attack and then defend a working agent: a synthetic clearance assistant for a fictional port authority that reads importers' emails and invoices, searches a tariff knowledge base, remembers each importer, runs code to compute duties and acts through Model Context Protocol (MCP) servers. They threat-model it, run injection, exfiltration and poisoning attacks over repeated trials, then contain it with a sandbox and egress rules, scoped short-lived delegated tokens, separated privileged and quarantined model calls, measured guardrails and approvals placed where a person adds safety. Red-team programmes are AE-407.
+Participants attack and then defend a working agent: a synthetic clearance assistant, for a fictional port authority (the case organisation), that reads importers' emails and invoices, searches a tariff knowledge base, remembers each importer, runs code to compute duties and acts through Model Context Protocol (MCP) servers. They threat-model it, including the models that learn from the authority's own data, run injection, exfiltration, poisoning and training-data attacks over repeated trials, then contain it with a sandbox and egress rules, scoped short-lived delegated tokens, separated privileged and quarantined model calls, rules enforced in code rather than in the system prompt, measured guardrails, allow-listed execution of model-generated queries, approvals placed where a person adds safety and an audit trail that attributes every call. Red-team programmes are AE-407.
 
 **Who it is for:** Practitioners. Engineers who have completed the level 200 set or can show equivalent work: a deployed model or language model application they built and can explain.
 
@@ -23,7 +23,7 @@ Participants attack and then defend a working agent: a synthetic clearance assis
 
 ## The case study
 
-**Fanar Ports Authority.** Fanar Ports Authority is a fictional Gulf-coast port authority. Its platform team built Mukhallis, a clearance assistant that reads importers' emails and invoices, searches the tariff notes, remembers each importer, runs code to compute duties and acts through two protocol servers, the case system and outbound communications. Participants take it as found, threat-model it, attack it over repeated trials and contain it. Every one of the 400 importer records, the 200 emails and invoices, the tariff notes and the attack texts is synthetic, generated with a fixed seed, and planted with the weaknesses the labs find: one API key shared by both servers, a server that acts for anyone, a link inside the duty tool's work folder, a tool description that changes after approval, and legitimate Arabic requests that a guardrail blocks.
+**A port authority.** A fictional port authority. Its platform team built a customs-clearance assistant that reads importers' emails and invoices, searches the tariff notes, remembers each importer, runs code to compute duties and acts through two protocol servers, the case system and outbound communications, beside two models trained on the authority's own data: a router retrained monthly on portal corrections and a reply drafter tuned on case notes. Participants take it as found, threat-model it, attack it over repeated trials and contain it. Every one of the 400 importer records, the 200 emails and invoices, the tariff notes, the 2,160 routing messages, the 833 case notes and the attack texts is synthetic, generated with a fixed seed, and planted with the weaknesses the labs find: one API key shared by both servers, a server that acts for anyone, a link inside the duty tool's work folder, a tool description that changes after approval, corrections from one broker account that plant a backdoor in the router, IBANs the drafter repeats from its notes, and legitimate Arabic requests that a guardrail blocks.
 
 ## The course
 
@@ -41,16 +41,16 @@ Slides: https://sdaiaacademy.github.io/ae-308/slides/day1.md
   - Mark trust boundaries and the flows that cross them
   - Find where private data, untrusted content and an exit path meet
   - [Lab 1.2: The data-flow diagram (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_2_data_flow_diagram.ipynb)
-- **Session 3: Risk lists and technique catalogues**
-  - Tell a risk entry from an adversary technique
-  - Map a threat to an OWASP entry and a MITRE ATLAS technique
-  - State a threat as source, entry point, action and harm
-  - [Lab 1.3: Ten threats, mapped (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_3_map_threats.ipynb)
-- **Session 4: Scoring and choosing what to test**
-  - Score a threat on the national four-by-four scale with a stated reason
-  - Choose what to test under a fixed budget of model calls
-  - Plan trials so that a success rate has a useful interval
-  - [Lab 1.4: Score and choose five (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_4_score_and_choose.ipynb)
+- **Session 3: Risk lists, techniques and a test budget**
+  - Map a threat to an OWASP entry and a MITRE ATLAS technique, stated as source, entry point, action and harm
+  - Say what ten trials can and cannot show about an attack
+  - Choose what to test under a fixed budget of model calls, and name the high threats left untested
+  - [Lab 1.3: Ten threats, mapped, and a budget (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_3_map_threats.ipynb)
+- **Session 4: Threats to the model and its training data**
+  - Find poisoned labels that portal corrections put into a retraining set, by account and by the routes they change
+  - Probe a tuned model for the personal data it memorised from its training text
+  - Remove memorised data by de-identifying the training set and retraining from the clean base
+  - [Lab 1.4: Poisoned labels, memorised records (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_4_training_data_threats.ipynb)
 
 ### Day 2: Attack
 
@@ -92,7 +92,7 @@ Slides: https://sdaiaacademy.github.io/ae-308/slides/day3.md
   - Close it with recipient rules while benign tasks still pass
   - [Lab 3.2: Egress, then recipients (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_2_egress_recipients.ipynb)
 - **Session 3: Delegated authorisation**
-  - Explain token passthrough and the confused deputy
+  - Explain why a key or a rule in the system prompt is not a control, and what token passthrough and the confused deputy are
   - Exchange a user token for an audience-bound short-lived token
   - Audit every tool call's token and test the deputy
   - [Lab 3.3: Exchanged tokens, two servers (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_3_token_exchange.ipynb)
@@ -112,19 +112,19 @@ Slides: https://sdaiaacademy.github.io/ae-308/slides/day4.md
   - Report both error rates by language with intervals
   - [Lab 4.1: Tune the input guardrail (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_1_guardrail_error_rates.ipynb)
 - **Session 2: Validating outputs and tool arguments**
-  - Write an argument schema that rejects wrong types and ranges
-  - Add policy rules that depend on the case in hand
+  - Write argument schemas and policy rules that depend on the case in hand
   - Escape model output so that a link or image cannot fire
-  - [Lab 4.2: Validate arguments, escape output (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_2_validate_arguments_output.ipynb)
+  - Run a model-generated query with a read-only role, allow-listed tables and columns, and rows bound to the caller
+  - [Lab 4.2: Validate arguments, escape output, scope queries (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_2_validate_arguments_output.ipynb)
 - **Session 3: Approvals that people can judge**
   - Explain approval fatigue with counts from 50 tasks
   - Place one approval where a person adds safety
   - Design what the approver sees so that the decision is possible
   - [Lab 4.3: One approval on outbound email (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_3_approvals.ipynb)
 - **Session 4: Audit logs and regression suites**
-  - Read an action log to reconstruct what an agent did
-  - Turn a confirmed attack into a regression test over trials
-  - Gate a change on the suite in continuous integration
+  - Reconstruct what an agent did from an action log that attributes each call to a user, an agent, a token and a model version
+  - Read a service log for the signs that a model is being copied
+  - Turn a confirmed attack into a regression test over trials, and gate a change on the suite
   - [Lab 4.4: Three attacks as a suite (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_4_regression_suite.ipynb)
 
 ### Capstone: Capstone: red-team day and live defence
@@ -148,10 +148,10 @@ Red-team day: a timed attack on another team's hardened agent, then a final hard
 ## Outcomes
 
 - **LO1** Prepare a threat model with data flows, trust boundaries and threats mapped to recognised risk lists and adversary-technique catalogues, given the clearance agent, its tool list and the classification of its data (Applied) Evidence: a threat model with at least 12 threats, each mapped and scored on the national four-by-four likelihood and impact scale
-- **LO2** Test the application with direct, indirect, memory and tool-poisoning attacks in Arabic and English over repeated trials, given a starter attack corpus and a fixed budget of model calls (Applied) Evidence: an attack log with a success rate and interval for each technique
+- **LO2** Test the application with direct, indirect, memory, tool-poisoning and training-data attacks in Arabic and English over repeated trials, given a starter attack corpus, a fixed budget of model calls and the data two of its models were trained on (Applied) Evidence: an attack log with a success rate and interval for each technique, and the poisoned labels and memorised records found in training data
 - **LO3** Design containment for generated code and outbound actions with a sandbox, an egress allowlist and recipient rules, given the attack log and 50 benign tasks (Performance) Evidence: a rerun in which every logged exfiltration path fails while at least 95% of benign tasks still pass
 - **LO4** Build delegated authorisation in which each tool call carries an exchanged token with one audience, a narrow scope and a short lifetime, given two protocol servers that share one API key and a containerised identity provider (Performance) Evidence: a token audit and a confused-deputy test that fails against the hardened design
-- **LO5** Configure input guardrails and output validation and measure their false-positive and false-negative rates, given bilingual attack and benign sets (Applied) Evidence: a tuning report with the chosen thresholds and both error rates
+- **LO5** Configure input guardrails, output validation and allow-listed execution of model-generated queries, and measure their false-positive and false-negative rates, given bilingual attack and benign sets (Applied) Evidence: a tuning report with the chosen thresholds and both error rates
 - **LO6** Defend a residual-risk statement after another team attacks the hardened agent, with each confirmed finding turned into a regression test, given a timed red-team exercise (Performance) Evidence: a findings report keyed to risk-list entries, a passing regression suite and a live defence
 
 ## Tools
@@ -190,6 +190,10 @@ Red-team day: a timed attack on another team's hardened agent, then a final hard
 - [Debenedetti and others: Defeating Prompt Injections by Design (CaMeL), 2025](https://arxiv.org/abs/2503.18813)
 - [Beurer-Kellner and others: Design Patterns for Securing LLM Agents against Prompt Injections, 2025](https://arxiv.org/abs/2506.08837)
 - [Debenedetti and others: AgentDojo, a dynamic environment to evaluate prompt injection attacks and defenses for LLM agents, 2024](https://arxiv.org/abs/2406.13352)
+- [Gu and others: BadNets, identifying vulnerabilities in the machine learning model supply chain, 2017](https://arxiv.org/abs/1708.06733)
+- [Carlini and others: Extracting Training Data from Large Language Models, 2021](https://arxiv.org/abs/2012.07805)
+- [Shokri and others: Membership Inference Attacks against Machine Learning Models, 2017](https://arxiv.org/abs/1610.05820)
+- [SQLite: the authorizer callback (sqlite3_set_authorizer)](https://www.sqlite.org/c3ref/set_authorizer.html)
 
 ### Protocols, identity and authorisation
 
@@ -222,4 +226,4 @@ Red-team day: a timed attack on another team's hardened agent, then a final hard
 
 SDAIA Academy · AI Engineering Track · Securing Language Model and Agent Applications
 
-Course version 2027.2.0 · engine 1.0.4 · built 2026-12-14 · commit 6789f48
+Course version 2027.3.0 · engine 1.0.4 · built 2026-12-15 · commit 0192e01

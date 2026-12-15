@@ -16,7 +16,7 @@
    "id": "planner",
    "type": "process",
    "zone": "agent",
-   "label": "Mukhallis: model and loop"
+   "label": "Clearance assistant: model and loop"
   },
   {
    "id": "code",

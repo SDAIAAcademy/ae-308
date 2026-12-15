@@ -1,4 +1,4 @@
-# Residual-risk statement: Mukhallis, team <name>
+# Residual-risk statement: the clearance assistant, team <name>
 
 For the director of clearance services, who accepts or refuses the risk.
 

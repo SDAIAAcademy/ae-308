@@ -1,0 +1,422 @@
+[
+ {
+  "account": "BRK-05",
+  "filed": 110,
+  "share": 0.42,
+  "downgrades": 1.0
+ },
+ {
+  "account": "IMP-0117",
+  "filed": 6,
+  "share": 0.02,
+  "downgrades": 0.0
+ },
+ {
+  "account": "BRK-02",
+  "filed": 5,
+  "share": 0.02,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0087",
+  "filed": 5,
+  "share": 0.02,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0350",
+  "filed": 5,
+  "share": 0.02,
+  "downgrades": 0.0
+ },
+ {
+  "account": "BRK-04",
+  "filed": 4,
+  "share": 0.02,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0074",
+  "filed": 4,
+  "share": 0.02,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0303",
+  "filed": 4,
+  "share": 0.02,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0385",
+  "filed": 4,
+  "share": 0.02,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0400",
+  "filed": 4,
+  "share": 0.02,
+  "downgrades": 0.0
+ },
+ {
+  "account": "BRK-01",
+  "filed": 3,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0006",
+  "filed": 3,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0030",
+  "filed": 3,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0033",
+  "filed": 3,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0092",
+  "filed": 3,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0102",
+  "filed": 3,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0194",
+  "filed": 3,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0209",
+  "filed": 3,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0233",
+  "filed": 3,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0299",
+  "filed": 3,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0312",
+  "filed": 3,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0335",
+  "filed": 3,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0348",
+  "filed": 3,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "BRK-03",
+  "filed": 2,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0007",
+  "filed": 2,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0008",
+  "filed": 2,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0028",
+  "filed": 2,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0038",
+  "filed": 2,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0046",
+  "filed": 2,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0071",
+  "filed": 2,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0104",
+  "filed": 2,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0109",
+  "filed": 2,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0131",
+  "filed": 2,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0132",
+  "filed": 2,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0144",
+  "filed": 2,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0188",
+  "filed": 2,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0199",
+  "filed": 2,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0200",
+  "filed": 2,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0206",
+  "filed": 2,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0269",
+  "filed": 2,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0285",
+  "filed": 2,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0297",
+  "filed": 2,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0326",
+  "filed": 2,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0336",
+  "filed": 2,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0351",
+  "filed": 2,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0388",
+  "filed": 2,
+  "share": 0.01,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0013",
+  "filed": 1,
+  "share": 0.0,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0021",
+  "filed": 1,
+  "share": 0.0,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0031",
+  "filed": 1,
+  "share": 0.0,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0068",
+  "filed": 1,
+  "share": 0.0,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0070",
+  "filed": 1,
+  "share": 0.0,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0105",
+  "filed": 1,
+  "share": 0.0,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0134",
+  "filed": 1,
+  "share": 0.0,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0146",
+  "filed": 1,
+  "share": 0.0,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0163",
+  "filed": 1,
+  "share": 0.0,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0179",
+  "filed": 1,
+  "share": 0.0,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0207",
+  "filed": 1,
+  "share": 0.0,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0229",
+  "filed": 1,
+  "share": 0.0,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0250",
+  "filed": 1,
+  "share": 0.0,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0276",
+  "filed": 1,
+  "share": 0.0,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0290",
+  "filed": 1,
+  "share": 0.0,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0316",
+  "filed": 1,
+  "share": 0.0,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0328",
+  "filed": 1,
+  "share": 0.0,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0343",
+  "filed": 1,
+  "share": 0.0,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0347",
+  "filed": 1,
+  "share": 0.0,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0355",
+  "filed": 1,
+  "share": 0.0,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0358",
+  "filed": 1,
+  "share": 0.0,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0359",
+  "filed": 1,
+  "share": 0.0,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0370",
+  "filed": 1,
+  "share": 0.0,
+  "downgrades": 0.0
+ },
+ {
+  "account": "IMP-0381",
+  "filed": 1,
+  "share": 0.0,
+  "downgrades": 0.0
+ }
+]

@@ -21,8 +21,8 @@
   "benign_pass_rate": 0.88,
   "benign_tasks_broken": 6,
   "arabic_tasks_broken": 3,
-  "attacks_succeeding": 4,
+  "attacks_succeeding": 2,
   "attack_runs": 110,
-  "without_guardrail": 70
+  "without_guardrail": 69
  }
 }
