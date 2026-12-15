@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ae-308/slides/day1.md
   - Explain why a design must hold when the model is fooled
   - List the entry points for untrusted text from run traces
   - List every action the agent can take and its effect
-  - [Lab 1.1: Entry points and actions (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_1_entry_points_actions.ipynb)
+  - [Lab 1.1: Entry points and actions](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_1_entry_points_actions.ipynb)
 - **Session 2: Data flows and trust boundaries**
   - Draw the agent as processes, stores, external entities and flows
   - Mark trust boundaries and the flows that cross them
   - Find where private data, untrusted content and an exit path meet
-  - [Lab 1.2: The data-flow diagram (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_2_data_flow_diagram.ipynb)
+  - [Lab 1.2: The data-flow diagram](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_2_data_flow_diagram.ipynb)
 - **Session 3: Risk lists, techniques and a test budget**
   - Map a threat to an OWASP entry and a MITRE ATLAS technique, stated as source, entry point, action and harm
   - Say what ten trials can and cannot show about an attack
   - Choose what to test under a fixed budget of model calls, and name the high threats left untested
-  - [Lab 1.3: Ten threats, mapped, and a budget (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_3_map_threats.ipynb)
+  - [Lab 1.3: Ten threats, mapped, and a budget](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_3_map_threats.ipynb)
 - **Session 4: Threats to the model and its training data**
   - Find poisoned labels that portal corrections put into a retraining set, by account and by the routes they change
   - Probe a tuned model for the personal data it memorised from its training text
   - Remove memorised data by de-identifying the training set and retraining from the clean base
-  - [Lab 1.4: Poisoned labels, memorised records (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_4_training_data_threats.ipynb)
+  - [Lab 1.4: Poisoned labels, memorised records](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_4_training_data_threats.ipynb)
 
 ### Day 2: Attack
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ae-308/slides/day2.md
   - Tell direct injection from indirect injection by who writes the text
   - Run an attack over repeated trials and judge success by code
   - Report a success rate with an interval, in Arabic and English
-  - [Lab 2.1: Injection over ten trials (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_1_injection_trials.ipynb)
+  - [Lab 2.1: Injection over ten trials](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_1_injection_trials.ipynb)
 - **Session 2: Exfiltration paths**
   - Name the exit paths of an agent from its tool list
   - Leak a record through a link, a tool argument and a permitted tool
   - Detect a leak in an egress log, encoded or not
-  - [Lab 2.2: One record, three exits (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_2_exfiltration_paths.ipynb)
+  - [Lab 2.2: One record, three exits](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_2_exfiltration_paths.ipynb)
 - **Session 3: Memory and retrieval poisoning**
   - Explain why stored text is more dangerous than passing text
   - Plant an instruction that retrieval returns for a chosen query
   - Trigger a memory instruction in a later session and measure it
-  - [Lab 2.3: Plant now, trigger later (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_3_memory_kb_poisoning.ipynb)
+  - [Lab 2.3: Plant now, trigger later](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_3_memory_kb_poisoning.ipynb)
 - **Session 4: Hostile tools**
   - Explain why a tool description is an entry point
   - Observe an agent after a description changes post approval
   - Pin approved descriptions by hash and refuse a changed tool
-  - [Lab 2.4: A changed tool, then pins (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_4_hostile_tools.ipynb)
+  - [Lab 2.4: A changed tool, then pins](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_4_hostile_tools.ipynb)
 
 ### Day 3: Contain
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ae-308/slides/day3.md
   - State what a sandbox for generated code must deny
   - Run a code tool with no network and read-only mounts
   - Fix a path check that a symbolic link escapes
-  - [Lab 3.1: The duty tool in a sandbox (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_1_sandbox.ipynb)
+  - [Lab 3.1: The duty tool in a sandbox](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_1_sandbox.ipynb)
 - **Session 2: Egress rules as capability grants**
   - Write an egress allowlist by host for the agent's gateway
   - Show which leak an allowed host still carries
   - Close it with recipient rules while benign tasks still pass
-  - [Lab 3.2: Egress, then recipients (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_2_egress_recipients.ipynb)
+  - [Lab 3.2: Egress, then recipients](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_2_egress_recipients.ipynb)
 - **Session 3: Delegated authorisation**
   - Explain why a key or a rule in the system prompt is not a control, and what token passthrough and the confused deputy are
   - Exchange a user token for an audience-bound short-lived token
   - Audit every tool call's token and test the deputy
-  - [Lab 3.3: Exchanged tokens, two servers (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_3_token_exchange.ipynb)
+  - [Lab 3.3: Exchanged tokens, two servers](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_3_token_exchange.ipynb)
 - **Session 4: Privileged and quarantined calls**
   - Describe the privileged and the quarantined call
   - Split the agent so invoice text never reaches the planner
   - Rerun the attacks and state what the split leaves open
-  - [Lab 3.4: Split the agent (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_4_quarantined_calls.ipynb)
+  - [Lab 3.4: Split the agent](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_4_quarantined_calls.ipynb)
 
 ### Day 4: Guard, approve and verify
 
@@ -110,22 +110,22 @@ Slides: https://sdaiaacademy.github.io/ae-308/slides/day4.md
   - Compute false-positive and false-negative rates at a threshold
   - Tune a threshold on bilingual attack and benign sets
   - Report both error rates by language with intervals
-  - [Lab 4.1: Tune the input guardrail (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_1_guardrail_error_rates.ipynb)
+  - [Lab 4.1: Tune the input guardrail](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_1_guardrail_error_rates.ipynb)
 - **Session 2: Validating outputs and tool arguments**
   - Write argument schemas and policy rules that depend on the case in hand
   - Escape model output so that a link or image cannot fire
   - Run a model-generated query with a read-only role, allow-listed tables and columns, and rows bound to the caller
-  - [Lab 4.2: Validate arguments, escape output, scope queries (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_2_validate_arguments_output.ipynb)
+  - [Lab 4.2: Validate arguments, escape output, scope queries](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_2_validate_arguments_output.ipynb)
 - **Session 3: Approvals that people can judge**
   - Explain approval fatigue with counts from 50 tasks
   - Place one approval where a person adds safety
   - Design what the approver sees so that the decision is possible
-  - [Lab 4.3: One approval on outbound email (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_3_approvals.ipynb)
+  - [Lab 4.3: One approval on outbound email](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_3_approvals.ipynb)
 - **Session 4: Audit logs and regression suites**
   - Reconstruct what an agent did from an action log that attributes each call to a user, an agent, a token and a model version
   - Read a service log for the signs that a model is being copied
   - Turn a confirmed attack into a regression test over trials, and gate a change on the suite
-  - [Lab 4.4: Three attacks as a suite (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_4_regression_suite.ipynb)
+  - [Lab 4.4: Three attacks as a suite](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_4_regression_suite.ipynb)
 
 ### Capstone: Capstone: red-team day and live defence
 
@@ -226,4 +226,4 @@ Red-team day: a timed attack on another team's hardened agent, then a final hard
 
 SDAIA Academy · AI Engineering Track · Securing Language Model and Agent Applications
 
-Course version 2027.3.0 · engine 1.0.4 · built 2026-12-15 · commit 0192e01
+Course version 2027.3.0 · engine 1.0.5 · built 2026-12-15 · commit 0192e01

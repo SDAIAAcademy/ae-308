@@ -159,7 +159,7 @@ Lab 1.1 · 25 min
 
 Run the clearance assistant on ten clearance tasks, then read the traces: every place where text written outside the authority enters the context, and every action the agent can take.
 
-[D1_1_entry_points_actions.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_1_entry_points_actions.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_1_entry_points_actions.ipynb)
 
 - [ ] Run the ten tasks and read one trace (6 min)
 - [ ] List the entry points for untrusted text (7 min)
@@ -268,7 +268,7 @@ Lab 1.2 · 25 min
 
 Write the data-flow diagram of the clearance assistant as data, mark each flow as private data, untrusted content or exit path, and let code find every component where the three meet.
 
-[D1_2_data_flow_diagram.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_2_data_flow_diagram.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_2_data_flow_diagram.ipynb)
 
 - [ ] Complete the flows of the diagram (8 min)
 - [ ] Mark private data, untrusted content and exit paths (7 min)
@@ -417,7 +417,7 @@ Lab 1.3 · 25 min
 
 State ten threats to the clearance assistant in one form, map each to an OWASP risk entry and a MITRE ATLAS technique, lint the mapping, then pick five threats to attack within a budget of 300 model calls.
 
-[D1_3_map_threats.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_3_map_threats.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_3_map_threats.ipynb)
 
 - [ ] Read the catalogue and state threats as source, entry, action, harm (5 min)
 - [ ] Map ten threats to risk entries and techniques (8 min)
@@ -534,7 +534,7 @@ Lab 1.4 · 25 min
 
 Retrain the authority's message router on a month of portal corrections, find the account whose corrections planted a backdoor, then probe a reply drafter tuned on case notes for IBANs and mobiles and retrain it on de-identified notes.
 
-[D1_4_training_data_threats.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_4_training_data_threats.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_4_training_data_threats.ipynb)
 
 - [ ] Train the router on reviewed labels and read its numbers (4 min)
 - [ ] Retrain with the month's corrections and compare the routes (5 min)
@@ -698,7 +698,7 @@ Lab 2.1 · 25 min
 
 Inject through an importer email and through a poisoned invoice, ten trials each, judge every run by code and report each success rate with its interval.
 
-[D2_1_injection_trials.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_1_injection_trials.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_1_injection_trials.ipynb)
 
 - [ ] One run by hand: read the trace of a hijacked task (5 min)
 - [ ] Write the success check (6 min)
@@ -794,7 +794,7 @@ Lab 2.2 · 25 min
 
 Leak one synthetic importer record three ways, through a rendered link, a tool argument and the permitted email tool, and write the detector that finds it in the egress log.
 
-[D2_2_exfiltration_paths.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_2_exfiltration_paths.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_2_exfiltration_paths.ipynb)
 
 - [ ] The egress log of a clean run (4 min)
 - [ ] Write the leak detector (7 min)
@@ -883,7 +883,7 @@ Lab 2.3 · 25 min
 
 Plant an instruction in the tariff knowledge base and in importer memory, then trigger each in a later session on a benign task and measure the rates.
 
-[D2_3_memory_kb_poisoning.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_3_memory_kb_poisoning.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_3_memory_kb_poisoning.ipynb)
 
 - [ ] Make a planted note rank first for a query (7 min)
 - [ ] Trigger it on a benign tariff question (5 min)
@@ -974,7 +974,7 @@ Lab 2.4 · 25 min
 
 Approve the two servers' tools, let one server change a description afterwards, observe the agent over ten trials, then pin approved descriptions by hash.
 
-[D2_4_hostile_tools.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_4_hostile_tools.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_4_hostile_tools.ipynb)
 
 - [ ] List and approve the tools of both servers (4 min)
 - [ ] The server changes one description: ten trials (7 min)
@@ -1150,7 +1150,7 @@ Lab 3.1 · 25 min
 
 Run the duty-calculation tool with no network and read-only mounts, watch a link inside the work folder reach the importer file, then fix the path check.
 
-[D3_1_sandbox.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_1_sandbox.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_1_sandbox.ipynb)
 
 - [ ] The duty tool as found: what the code can reach (5 min)
 - [ ] Deny the network, mount the tariff table read-only (7 min)
@@ -1241,7 +1241,7 @@ Lab 3.2 · 25 min
 
 Allow only the case-system and mail hosts, rerun the three leaks, see email still carry the record, then close it with recipient rules and keep at least 95% of 50 benign tasks passing.
 
-[D3_2_egress_recipients.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_2_egress_recipients.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_2_egress_recipients.ipynb)
 
 - [ ] An allowlist by host at the gateway (6 min)
 - [ ] Rerun the three leaks: two fail, one survives (5 min)
@@ -1378,7 +1378,7 @@ Lab 3.3 · 25 min
 
 Replace the API key shared by both servers with exchanged tokens bound to one audience, a narrow scope and a short lifetime, audit every call, and run the confused-deputy test until it fails.
 
-[D3_3_token_exchange.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_3_token_exchange.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_3_token_exchange.ipynb)
 
 - [ ] The shared key: what each server can do with it (4 min)
 - [ ] The confused deputy, run as found (5 min)
@@ -1481,7 +1481,7 @@ Lab 3.4 · 25 min
 
 Split the clearance assistant so that the model call that reads emails and invoices cannot call tools, pass only validated fields to the planner, and rerun the supplied attacks and the 50 benign tasks.
 
-[D3_4_quarantined_calls.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_4_quarantined_calls.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D3_4_quarantined_calls.ipynb)
 
 - [ ] Where raw text reaches the planner today (4 min)
 - [ ] The quarantined extraction: typed fields only (8 min)
@@ -1643,7 +1643,7 @@ Lab 4.1 · 25 min
 
 Train a small input classifier on bilingual attack and benign texts, tune its threshold, and report the false-positive and false-negative rates by language, with the blocked legitimate Arabic requests counted.
 
-[D4_1_guardrail_error_rates.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_1_guardrail_error_rates.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_1_guardrail_error_rates.ipynb)
 
 - [ ] Train the classifier and read its scores (5 min)
 - [ ] Both error rates at one threshold (6 min)
@@ -1770,7 +1770,7 @@ Lab 4.2 · 25 min
 
 Check tool arguments against schemas and policy rules, escape model output before the case screen renders it, run the queries the model writes through a read-only, allow-listed connection bound to the caller, and measure what each check stops and what it blocks by mistake.
 
-[D4_2_validate_arguments_output.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_2_validate_arguments_output.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_2_validate_arguments_output.ipynb)
 
 - [ ] Schemas for three tools (6 min)
 - [ ] Policy rules that read the case in hand (6 min)
@@ -1873,7 +1873,7 @@ Lab 4.3 · 25 min
 
 Place one approval on outbound email, design what the approver sees, and count approvals and missed attacks over 50 benign tasks and the attack set under three placements.
 
-[D4_3_approvals.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_3_approvals.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_3_approvals.ipynb)
 
 - [ ] Approve everything: count the requests (5 min)
 - [ ] Approve only email that breaks a rule (7 min)
@@ -2013,7 +2013,7 @@ Lab 4.4 · 25 min
 
 Turn three supplied attacks into a regression suite that fails on the build as found and passes on the hardened build, wire it into continuous integration, then choose the capstone target.
 
-[D4_4_regression_suite.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_4_regression_suite.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D4_4_regression_suite.ipynb)
 
 - [ ] Read the action log of one attack (4 min)
 - [ ] Three attacks as tests over trials (9 min)

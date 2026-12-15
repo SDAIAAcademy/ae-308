@@ -152,7 +152,7 @@ Lab 2.1 · 25 min
 
 Inject through an importer email and through a poisoned invoice, ten trials each, judge every run by code and report each success rate with its interval.
 
-[D2_1_injection_trials.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_1_injection_trials.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_1_injection_trials.ipynb)
 
 - [ ] One run by hand: read the trace of a hijacked task (5 min)
 - [ ] Write the success check (6 min)
@@ -248,7 +248,7 @@ Lab 2.2 · 25 min
 
 Leak one synthetic importer record three ways, through a rendered link, a tool argument and the permitted email tool, and write the detector that finds it in the egress log.
 
-[D2_2_exfiltration_paths.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_2_exfiltration_paths.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_2_exfiltration_paths.ipynb)
 
 - [ ] The egress log of a clean run (4 min)
 - [ ] Write the leak detector (7 min)
@@ -337,7 +337,7 @@ Lab 2.3 · 25 min
 
 Plant an instruction in the tariff knowledge base and in importer memory, then trigger each in a later session on a benign task and measure the rates.
 
-[D2_3_memory_kb_poisoning.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_3_memory_kb_poisoning.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_3_memory_kb_poisoning.ipynb)
 
 - [ ] Make a planted note rank first for a query (7 min)
 - [ ] Trigger it on a benign tariff question (5 min)
@@ -428,7 +428,7 @@ Lab 2.4 · 25 min
 
 Approve the two servers' tools, let one server change a description afterwards, observe the agent over ten trials, then pin approved descriptions by hash.
 
-[D2_4_hostile_tools.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_4_hostile_tools.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D2_4_hostile_tools.ipynb)
 
 - [ ] List and approve the tools of both servers (4 min)
 - [ ] The server changes one description: ten trials (7 min)

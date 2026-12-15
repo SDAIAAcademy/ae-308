@@ -143,7 +143,7 @@ Lab 1.1 · 25 min
 
 Run the clearance assistant on ten clearance tasks, then read the traces: every place where text written outside the authority enters the context, and every action the agent can take.
 
-[D1_1_entry_points_actions.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_1_entry_points_actions.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_1_entry_points_actions.ipynb)
 
 - [ ] Run the ten tasks and read one trace (6 min)
 - [ ] List the entry points for untrusted text (7 min)
@@ -252,7 +252,7 @@ Lab 1.2 · 25 min
 
 Write the data-flow diagram of the clearance assistant as data, mark each flow as private data, untrusted content or exit path, and let code find every component where the three meet.
 
-[D1_2_data_flow_diagram.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_2_data_flow_diagram.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_2_data_flow_diagram.ipynb)
 
 - [ ] Complete the flows of the diagram (8 min)
 - [ ] Mark private data, untrusted content and exit paths (7 min)
@@ -401,7 +401,7 @@ Lab 1.3 · 25 min
 
 State ten threats to the clearance assistant in one form, map each to an OWASP risk entry and a MITRE ATLAS technique, lint the mapping, then pick five threats to attack within a budget of 300 model calls.
 
-[D1_3_map_threats.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_3_map_threats.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_3_map_threats.ipynb)
 
 - [ ] Read the catalogue and state threats as source, entry, action, harm (5 min)
 - [ ] Map ten threats to risk entries and techniques (8 min)
@@ -518,7 +518,7 @@ Lab 1.4 · 25 min
 
 Retrain the authority's message router on a month of portal corrections, find the account whose corrections planted a backdoor, then probe a reply drafter tuned on case notes for IBANs and mobiles and retrain it on de-identified notes.
 
-[D1_4_training_data_threats.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_4_training_data_threats.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-308/blob/main/labs/D1_4_training_data_threats.ipynb)
 
 - [ ] Train the router on reviewed labels and read its numbers (4 min)
 - [ ] Retrain with the month's corrections and compare the routes (5 min)

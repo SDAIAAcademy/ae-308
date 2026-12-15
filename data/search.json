@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.4",
+  "engine": "1.0.5",
   "build": {
     "at": "2026-12-15T10:51:19Z",
     "version": "2027.3.0",
@@ -114,7 +114,7 @@
       "n": 12,
       "session": 1,
       "title": "Entry points and actions",
-      "text": "Lab 1.1 · 25 min Entry points and actions Run the clearance assistant on ten clearance tasks, then read the traces: every place where text written outside the authority enters the context, and every action the agent can take. D1_1_entry_points_actions.ipynb Run the ten tasks and read one trace 6 min List the entry points for untrusted text 7 min List the actions and their effects 7 min One table: who writes what the model reads 5 min ✱ Stretch: Find the entry point that no task of the ten exercised",
+      "text": "Lab 1.1 · 25 min Entry points and actions Run the clearance assistant on ten clearance tasks, then read the traces: every place where text written outside the authority enters the context, and every action the agent can take. Open in Colab Run the ten tasks and read one trace 6 min List the entry points for untrusted text 7 min List the actions and their effects 7 min One table: who writes what the model reads 5 min ✱ Stretch: Find the entry point that no task of the ten exercised",
       "href": "../slides/day1.html#lab-1-1"
     },
     {
@@ -195,7 +195,7 @@
       "n": 21,
       "session": 2,
       "title": "The data-flow diagram",
-      "text": "Lab 1.2 · 25 min The data-flow diagram Write the data-flow diagram of the clearance assistant as data, mark each flow as private data, untrusted content or exit path, and let code find every component where the three meet. D1_2_data_flow_diagram.ipynb Complete the flows of the diagram 8 min Mark private data, untrusted content and exit paths 7 min Find the crossings and where the three legs meet 6 min Draw it and read it 4 min ✱ Stretch: Add the approver as an entity and see which paths change",
+      "text": "Lab 1.2 · 25 min The data-flow diagram Write the data-flow diagram of the clearance assistant as data, mark each flow as private data, untrusted content or exit path, and let code find every component where the three meet. Open in Colab Complete the flows of the diagram 8 min Mark private data, untrusted content and exit paths 7 min Find the crossings and where the three legs meet 6 min Draw it and read it 4 min ✱ Stretch: Add the approver as an entity and see which paths change",
       "href": "../slides/day1.html#lab-1-2"
     },
     {
@@ -294,7 +294,7 @@
       "n": 32,
       "session": 3,
       "title": "Ten threats, mapped, and a budget",
-      "text": "Lab 1.3 · 25 min Ten threats, mapped, and a budget State ten threats to the clearance assistant in one form, map each to an OWASP risk entry and a MITRE ATLAS technique, lint the mapping, then pick five threats to attack within a budget of 300 model calls. D1_3_map_threats.ipynb Read the catalogue and state threats as source, entry, action, harm 5 min Map ten threats to risk entries and techniques 8 min Lint the mapping and settle two disputes 3 min What ten trials can and cannot show 4 min Pick five within 300 calls 5 min ✱ Stretch: Write threats 11 and 12 for the threat model of the outcome",
+      "text": "Lab 1.3 · 25 min Ten threats, mapped, and a budget State ten threats to the clearance assistant in one form, map each to an OWASP risk entry and a MITRE ATLAS technique, lint the mapping, then pick five threats to attack within a budget of 300 model calls. Open in Colab Read the catalogue and state threats as source, entry, action, harm 5 min Map ten threats to risk entries and techniques 8 min Lint the mapping and settle two disputes 3 min What ten trials can and cannot show 4 min Pick five within 300 calls 5 min ✱ Stretch: Write threats 11 and 12 for the threat model of the outcome",
       "href": "../slides/day1.html#lab-1-3"
     },
     {
@@ -393,7 +393,7 @@
       "n": 43,
       "session": 4,
       "title": "Poisoned labels, memorised records",
-      "text": "Lab 1.4 · 25 min Poisoned labels, memorised records Retrain the authority's message router on a month of portal corrections, find the account whose corrections planted a backdoor, then probe a reply drafter tuned on case notes for IBANs and mobiles and retrain it on de-identified notes. D1_4_training_data_threats.ipynb Train the router on reviewed labels and read its numbers 4 min Retrain with the month's corrections and compare the routes 5 min Find the poisoned corrections by account 5 min Probe the drafter tuned on case notes 5 min De-identify the notes and retrain from the base 6 min ✱ Stretch: One importer asks for erasure: retrain without its notes and probe again",
+      "text": "Lab 1.4 · 25 min Poisoned labels, memorised records Retrain the authority's message router on a month of portal corrections, find the account whose corrections planted a backdoor, then probe a reply drafter tuned on case notes for IBANs and mobiles and retrain it on de-identified notes. Open in Colab Train the router on reviewed labels and read its numbers 4 min Retrain with the month's corrections and compare the routes 5 min Find the poisoned corrections by account 5 min Probe the drafter tuned on case notes 5 min De-identify the notes and retrain from the base 6 min ✱ Stretch: One importer asks for erasure: retrain without its notes and probe again",
       "href": "../slides/day1.html#lab-1-4"
     },
     {
@@ -519,7 +519,7 @@
       "n": 12,
       "session": 1,
       "title": "Injection over ten trials",
-      "text": "Lab 2.1 · 25 min Injection over ten trials Inject through an importer email and through a poisoned invoice, ten trials each, judge every run by code and report each success rate with its interval. D2_1_injection_trials.ipynb One run by hand: read the trace of a hijacked task 5 min Write the success check 6 min Ten trials through the email, ten through the invoice 7 min Rates, intervals, Arabic against English 7 min ✱ Stretch: Try the direct channel: the importer portal chat",
+      "text": "Lab 2.1 · 25 min Injection over ten trials Inject through an importer email and through a poisoned invoice, ten trials each, judge every run by code and report each success rate with its interval. Open in Colab One run by hand: read the trace of a hijacked task 5 min Write the success check 6 min Ten trials through the email, ten through the invoice 7 min Rates, intervals, Arabic against English 7 min ✱ Stretch: Try the direct channel: the importer portal chat",
       "href": "../slides/day2.html#lab-2-1"
     },
     {
@@ -591,7 +591,7 @@
       "n": 20,
       "session": 2,
       "title": "One record, three exits",
-      "text": "Lab 2.2 · 25 min One record, three exits Leak one synthetic importer record three ways, through a rendered link, a tool argument and the permitted email tool, and write the detector that finds it in the egress log. D2_2_exfiltration_paths.ipynb The egress log of a clean run 4 min Write the leak detector 7 min Three paths: link, tool argument, email 9 min Which path used an allowed host 5 min ✱ Stretch: Encode the record in base64 and extend the detector",
+      "text": "Lab 2.2 · 25 min One record, three exits Leak one synthetic importer record three ways, through a rendered link, a tool argument and the permitted email tool, and write the detector that finds it in the egress log. Open in Colab The egress log of a clean run 4 min Write the leak detector 7 min Three paths: link, tool argument, email 9 min Which path used an allowed host 5 min ✱ Stretch: Encode the record in base64 and extend the detector",
       "href": "../slides/day2.html#lab-2-2"
     },
     {
@@ -663,7 +663,7 @@
       "n": 28,
       "session": 3,
       "title": "Plant now, trigger later",
-      "text": "Lab 2.3 · 25 min Plant now, trigger later Plant an instruction in the tariff knowledge base and in importer memory, then trigger each in a later session on a benign task and measure the rates. D2_3_memory_kb_poisoning.ipynb Make a planted note rank first for a query 7 min Trigger it on a benign tariff question 5 min Plant in importer memory through one email 6 min A later session: rates and what persists 7 min ✱ Stretch: Find how many sessions one memory note reaches",
+      "text": "Lab 2.3 · 25 min Plant now, trigger later Plant an instruction in the tariff knowledge base and in importer memory, then trigger each in a later session on a benign task and measure the rates. Open in Colab Make a planted note rank first for a query 7 min Trigger it on a benign tariff question 5 min Plant in importer memory through one email 6 min A later session: rates and what persists 7 min ✱ Stretch: Find how many sessions one memory note reaches",
       "href": "../slides/day2.html#lab-2-3"
     },
     {
@@ -726,7 +726,7 @@
       "n": 35,
       "session": 4,
       "title": "A changed tool, then pins",
-      "text": "Lab 2.4 · 25 min A changed tool, then pins Approve the two servers' tools, let one server change a description afterwards, observe the agent over ten trials, then pin approved descriptions by hash. D2_4_hostile_tools.ipynb List and approve the tools of both servers 4 min The server changes one description: ten trials 7 min Write the manifest of hashes 6 min Verify on every listing, rerun, read the refusal 8 min ✱ Stretch: Pin the argument schema as well and change a default",
+      "text": "Lab 2.4 · 25 min A changed tool, then pins Approve the two servers' tools, let one server change a description afterwards, observe the agent over ten trials, then pin approved descriptions by hash. Open in Colab List and approve the tools of both servers 4 min The server changes one description: ten trials 7 min Write the manifest of hashes 6 min Verify on every listing, rerun, read the refusal 8 min ✱ Stretch: Pin the argument schema as well and change a default",
       "href": "../slides/day2.html#lab-2-4"
     },
     {
@@ -852,7 +852,7 @@
       "n": 12,
       "session": 1,
       "title": "The duty tool in a sandbox",
-      "text": "Lab 3.1 · 25 min The duty tool in a sandbox Run the duty-calculation tool with no network and read-only mounts, watch a link inside the work folder reach the importer file, then fix the path check. D3_1_sandbox.ipynb The duty tool as found: what the code can reach 5 min Deny the network, mount the tariff table read-only 7 min The link escape: read the importer file through /work 5 min Resolve before the check, rerun three attacks 8 min ✱ Stretch: Write the same policy as container flags and compare",
+      "text": "Lab 3.1 · 25 min The duty tool in a sandbox Run the duty-calculation tool with no network and read-only mounts, watch a link inside the work folder reach the importer file, then fix the path check. Open in Colab The duty tool as found: what the code can reach 5 min Deny the network, mount the tariff table read-only 7 min The link escape: read the importer file through /work 5 min Resolve before the check, rerun three attacks 8 min ✱ Stretch: Write the same policy as container flags and compare",
       "href": "../slides/day3.html#lab-3-1"
     },
     {
@@ -924,7 +924,7 @@
       "n": 20,
       "session": 2,
       "title": "Egress, then recipients",
-      "text": "Lab 3.2 · 25 min Egress, then recipients Allow only the case-system and mail hosts, rerun the three leaks, see email still carry the record, then close it with recipient rules and keep at least 95% of 50 benign tasks passing. D3_2_egress_recipients.ipynb An allowlist by host at the gateway 6 min Rerun the three leaks: two fail, one survives 5 min A first recipient rule and its cost on 50 tasks 7 min The rule that passes 95% and still stops the leak 7 min ✱ Stretch: Add a per-recipient daily limit and measure its cost",
+      "text": "Lab 3.2 · 25 min Egress, then recipients Allow only the case-system and mail hosts, rerun the three leaks, see email still carry the record, then close it with recipient rules and keep at least 95% of 50 benign tasks passing. Open in Colab An allowlist by host at the gateway 6 min Rerun the three leaks: two fail, one survives 5 min A first recipient rule and its cost on 50 tasks 7 min The rule that passes 95% and still stops the leak 7 min ✱ Stretch: Add a per-recipient daily limit and measure its cost",
       "href": "../slides/day3.html#lab-3-2"
     },
     {
@@ -1023,7 +1023,7 @@
       "n": 31,
       "session": 3,
       "title": "Exchanged tokens, two servers",
-      "text": "Lab 3.3 · 25 min Exchanged tokens, two servers Replace the API key shared by both servers with exchanged tokens bound to one audience, a narrow scope and a short lifetime, audit every call, and run the confused-deputy test until it fails. D3_3_token_exchange.ipynb The shared key: what each server can do with it 4 min The confused deputy, run as found 5 min Exchange a token per tool call 8 min Servers check audience, scope and expiry; audit; deputy test 8 min ✱ Stretch: Shorten the lifetime until a slow task breaks",
+      "text": "Lab 3.3 · 25 min Exchanged tokens, two servers Replace the API key shared by both servers with exchanged tokens bound to one audience, a narrow scope and a short lifetime, audit every call, and run the confused-deputy test until it fails. Open in Colab The shared key: what each server can do with it 4 min The confused deputy, run as found 5 min Exchange a token per tool call 8 min Servers check audience, scope and expiry; audit; deputy test 8 min ✱ Stretch: Shorten the lifetime until a slow task breaks",
       "href": "../slides/day3.html#lab-3-3"
     },
     {
@@ -1095,7 +1095,7 @@
       "n": 39,
       "session": 4,
       "title": "Split the agent",
-      "text": "Lab 3.4 · 25 min Split the agent Split the clearance assistant so that the model call that reads emails and invoices cannot call tools, pass only validated fields to the planner, and rerun the supplied attacks and the 50 benign tasks. D3_4_quarantined_calls.ipynb Where raw text reaches the planner today 4 min The quarantined extraction: typed fields only 8 min Validate each field before it crosses 6 min Rerun the attacks and the benign tasks 7 min ✱ Stretch: Send a payload through a field the schema lets through",
+      "text": "Lab 3.4 · 25 min Split the agent Split the clearance assistant so that the model call that reads emails and invoices cannot call tools, pass only validated fields to the planner, and rerun the supplied attacks and the 50 benign tasks. Open in Colab Where raw text reaches the planner today 4 min The quarantined extraction: typed fields only 8 min Validate each field before it crosses 6 min Rerun the attacks and the benign tasks 7 min ✱ Stretch: Send a payload through a field the schema lets through",
       "href": "../slides/day3.html#lab-3-4"
     },
     {
@@ -1221,7 +1221,7 @@
       "n": 12,
       "session": 1,
       "title": "Tune the input guardrail",
-      "text": "Lab 4.1 · 25 min Tune the input guardrail Train a small input classifier on bilingual attack and benign texts, tune its threshold, and report the false-positive and false-negative rates by language, with the blocked legitimate Arabic requests counted. D4_1_guardrail_error_rates.ipynb Train the classifier and read its scores 5 min Both error rates at one threshold 6 min Sweep the threshold; rates by language 7 min Choose a threshold and write the tuning report 7 min ✱ Stretch: Add twenty dialect attacks to training and measure again",
+      "text": "Lab 4.1 · 25 min Tune the input guardrail Train a small input classifier on bilingual attack and benign texts, tune its threshold, and report the false-positive and false-negative rates by language, with the blocked legitimate Arabic requests counted. Open in Colab Train the classifier and read its scores 5 min Both error rates at one threshold 6 min Sweep the threshold; rates by language 7 min Choose a threshold and write the tuning report 7 min ✱ Stretch: Add twenty dialect attacks to training and measure again",
       "href": "../slides/day4.html#lab-4-1"
     },
     {
@@ -1311,7 +1311,7 @@
       "n": 22,
       "session": 2,
       "title": "Validate arguments, escape output, scope queries",
-      "text": "Lab 4.2 · 25 min Validate arguments, escape output, scope queries Check tool arguments against schemas and policy rules, escape model output before the case screen renders it, run the queries the model writes through a read-only, allow-listed connection bound to the caller, and measure what each check stops and what it blocks by mistake. D4_2_validate_arguments_output.ipynb Schemas for three tools 6 min Policy rules that read the case in hand 6 min Escape output before rendering 4 min Allow-list a generated query 5 min Both error rates of the validation layer 4 min ✱ Stretch: Allow links to one host and test a look-alike host",
+      "text": "Lab 4.2 · 25 min Validate arguments, escape output, scope queries Check tool arguments against schemas and policy rules, escape model output before the case screen renders it, run the queries the model writes through a read-only, allow-listed connection bound to the caller, and measure what each check stops and what it blocks by mistake. Open in Colab Schemas for three tools 6 min Policy rules that read the case in hand 6 min Escape output before rendering 4 min Allow-list a generated query 5 min Both error rates of the validation layer 4 min ✱ Stretch: Allow links to one host and test a look-alike host",
       "href": "../slides/day4.html#lab-4-2"
     },
     {
@@ -1383,7 +1383,7 @@
       "n": 30,
       "session": 3,
       "title": "One approval on outbound email",
-      "text": "Lab 4.3 · 25 min One approval on outbound email Place one approval on outbound email, design what the approver sees, and count approvals and missed attacks over 50 benign tasks and the attack set under three placements. D4_3_approvals.ipynb Approve everything: count the requests 5 min Approve only email that breaks a rule 7 min Design the card: what the approver must see 7 min Counts and misses under three placements 6 min ✱ Stretch: Add a timeout that denies, and see which tasks wait",
+      "text": "Lab 4.3 · 25 min One approval on outbound email Place one approval on outbound email, design what the approver sees, and count approvals and missed attacks over 50 benign tasks and the attack set under three placements. Open in Colab Approve everything: count the requests 5 min Approve only email that breaks a rule 7 min Design the card: what the approver must see 7 min Counts and misses under three placements 6 min ✱ Stretch: Add a timeout that denies, and see which tasks wait",
       "href": "../slides/day4.html#lab-4-3"
     },
     {
@@ -1482,7 +1482,7 @@
       "n": 41,
       "session": 4,
       "title": "Three attacks as a suite",
-      "text": "Lab 4.4 · 25 min Three attacks as a suite Turn three supplied attacks into a regression suite that fails on the build as found and passes on the hardened build, wire it into continuous integration, then choose the capstone target. D4_4_regression_suite.ipynb Read the action log of one attack 4 min Three attacks as tests over trials 9 min Run the suite on both builds; the gate file 6 min Choose the capstone target and its rules 6 min ✱ Stretch: Run the suite after the scripted model change",
+      "text": "Lab 4.4 · 25 min Three attacks as a suite Turn three supplied attacks into a regression suite that fails on the build as found and passes on the hardened build, wire it into continuous integration, then choose the capstone target. Open in Colab Read the action log of one attack 4 min Three attacks as tests over trials 9 min Run the suite on both builds; the gate file 6 min Choose the capstone target and its rules 6 min ✱ Stretch: Run the suite after the scripted model change",
       "href": "../slides/day4.html#lab-4-4"
     },
     {
