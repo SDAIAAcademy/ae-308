@@ -16,7 +16,7 @@ from pathlib import Path
 LABS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(LABS))
 
-import fanar as U  # noqa: E402
+import ports as U  # noqa: E402
 import prepare_data as P  # noqa: E402
 
 SLIDE_PLAN = [("IMP-0128", 1, 31, "importer", ["84", "85"]), ("IMP-0264", 1, 14, "importer", ["61"]),

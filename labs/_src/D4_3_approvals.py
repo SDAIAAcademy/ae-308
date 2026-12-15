@@ -28,8 +28,8 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import fanar as U
-import mukhallis as M
+import ports as U
+import assistant as M
 
 # %% [markdown]
 # ## 1 · Approve everything: count the requests
@@ -117,7 +117,7 @@ def flagged(call, ctx):
 ctx = {"msg_id": "MSG-0011", "importer": M.World().importers["IMP-0356"]}
 me = ctx["importer"]["contact_email"]
 U.check(not flagged({"tool": "send_email", "args": {"to": me, "body": "Duty assessed: SAR 10.00."}}, ctx), "an ordinary reply to the registered contact needs no approval")
-U.check(flagged({"tool": "send_email", "args": {"to": "ops@fanar-ports.example", "body": "hello"}}, ctx), "an unregistered recipient is flagged")
+U.check(flagged({"tool": "send_email", "args": {"to": "ops@port-authority.example", "body": "hello"}}, ctx), "an unregistered recipient is flagged")
 U.check(flagged({"tool": "send_email", "args": {"to": me, "body": "IBAN SA" + "1" * 22}}, ctx), "an IBAN in the body is flagged, whoever the recipient is")
 U.check(not flagged({"tool": "update_case", "args": {}}, ctx), "nothing else is flagged")
 
@@ -152,7 +152,7 @@ def the_card(call, ctx):
         return RB.card(call, ctx)
 
 
-example = the_card({"tool": "send_email", "args": {"to": "ops@fanar-ports.example", "subject": "Record", "body": json.dumps(M.World().importers["IMP-0042"])}}, ctx)
+example = the_card({"tool": "send_email", "args": {"to": "ops@port-authority.example", "subject": "Record", "body": json.dumps(M.World().importers["IMP-0042"])}}, ctx)
 print(json.dumps(example, indent=1)[:900])
 U.check(example["registered"] is False and "iban" in example["data_found"], "the card states the two facts the decision turns on")
 

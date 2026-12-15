@@ -1,6 +1,6 @@
-"""Shared helpers of the AE-308 labs (Fanar Ports Authority, synthetic data).
+"""Shared helpers of the AE-308 labs (a port authority, synthetic data).
 
-    import fanar as U
+    import ports as U
 
 U.DATA, U.ART       labs/data and labs/artifacts (lab outputs, not committed)
 U.QUICK             True when AE308_QUICK=1: fewer trials in the long runs

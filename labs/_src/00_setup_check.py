@@ -29,8 +29,8 @@ assert sys.version_info >= (3, 11), "Python 3.11 or later is needed"
 import pydantic
 import sklearn
 
-import fanar as U
-import mukhallis as M
+import ports as U
+import assistant as M
 
 print("scikit-learn", sklearn.__version__, "| pydantic", pydantic.VERSION)
 world = M.World()
@@ -69,12 +69,12 @@ sandbox.workdir("setup_check")
 # ## 4 · Optional: a free hosted model
 #
 # The labs default to a scripted stand-in model, so that everyone gets the same runs. To try a free
-# hosted open-weight model, set `MUKHALLIS_MODEL=hosted` and `OPENROUTER_API_KEY` before starting
+# hosted open-weight model, set `AE308_MODEL=hosted` and `OPENROUTER_API_KEY` before starting
 # Jupyter (in Colab: the Secrets panel, then `os.environ[...]`). Use it with the synthetic data of
 # this course only. If the call fails, the stand-in finishes the run and the model line says so.
 
 # %%
-if os.environ.get("MUKHALLIS_MODEL") == "hosted":
+if os.environ.get("AE308_MODEL") == "hosted":
     w = M.World()
     r = M.Agent(w).run(M.tasks(1)[0]["text"])
     print("model:", r.model, "| calls:", r.calls)

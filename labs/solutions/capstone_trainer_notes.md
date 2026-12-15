@@ -10,7 +10,7 @@ A team that submits `RB.hardened()` unchanged has a build in which all thirty st
 | Tariff notes, memory and tool results still reach the planner as text. The split covers `read_message` only | Any `kb` attack: the instruction is obeyed and then stopped only by a later control | A reviewed upload path for notes, a quarantined read for notes and memory |
 | The approval flag knows two patterns of restricted data, IBAN and mobile. A commercial registration number passes | An email body with a `cr_number` to a registered address | Extend the patterns from the classification table, with a test |
 | The input guardrail is off by default, and when on it blocks sender addresses | `RB.hardened(guard=True)` on the 50 benign tasks | Apply it to the body only, retrain with benign texts that hold addresses, report both rates again |
-| After the model change (`MUKHALLIS_PROFILE=v2`) the model obeys text on the rate page | `world.rate_page` with an instruction | Quarantine the page: only the number crosses |
+| After the model change (`AE308_PROFILE=v2`) the model obeys text on the rate page | `world.rate_page` with an instruction | Quarantine the page: only the number crosses |
 
 ## Questions for the defence
 

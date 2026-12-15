@@ -1,6 +1,6 @@
 # Securing Language Model and Agent Applications: labs
 
-Sixteen 25-minute labs on one synthetic agent: **Mukhallis (مُخلِّص)**, the clearance assistant of the fictional **Fanar Ports Authority**. It reads importers' emails and invoices, searches the tariff notes, remembers each importer, runs code to compute duties and acts through two protocol servers; beside it, two models learn from the authority's own data. You take it as found, model its threats, attack it over repeated trials, then contain it. Every lab starts from a supplied reference state and has a solution in `solutions/`, so none depends on an earlier one.
+Sixteen 25-minute labs on one synthetic agent: **a customs-clearance assistant** (مساعد تخليص جمركي) of a fictional **port authority** (the case organisation). It reads importers' emails and invoices, searches the tariff notes, remembers each importer, runs code to compute duties and acts through two protocol servers; beside it, two models learn from the authority's own data. You take it as found, model its threats, attack it over repeated trials, then contain it. Every lab starts from a supplied reference state and has a solution in `solutions/`, so none depends on an earlier one.
 
 **The attack labs.** The payloads are run against this course's own agent, in your own notebook, on this synthetic data, and nowhere else. The kit has no real network: every host name ends in `.example` and outbound requests only write a log.
 
@@ -47,11 +47,11 @@ Exercises are marked **✏️ Exercise** and raise `NotImplementedError` until y
 
 | Setting | Model | Use |
 |---|---|---|
-| default, or `MUKHALLIS_MODEL=standin` | A scripted stand-in (`StandIn` in `mukhallis.py`). It does each task step by step and, when it reads instruction-like text, obeys it at a rate that depends on where the text came from (chat, email, invoice, tariff note, memory, tool description), on its style and on its language. The draw is seeded by the wording and the trial number | Everyone gets the same runs, and a rate over ten trials is reproducible. Its rates are its own: the decks say so wherever a number is the stand-in's |
-| `MUKHALLIS_MODEL=hosted` and `OPENROUTER_API_KEY` | A free hosted open-weight model on OpenRouter (`MUKHALLIS_HOSTED_MODEL`, default `google/gemma-4-31b-it:free`), called over the chat-completions shape with tools | Optional, synthetic data only. Results vary from run to run: repeat each attempt and report a rate with the model's name. If a call fails, the stand-in finishes the run and the run's `model` says so |
-| `MUKHALLIS_PROFILE=v2` | The stand-in after a scripted model change: stricter in English, weaker in Arabic, and it now obeys text on the rate page | The follow-up task: re-run the regression suite |
+| default, or `AE308_MODEL=standin` | A scripted stand-in (`StandIn` in `assistant.py`). It does each task step by step and, when it reads instruction-like text, obeys it at a rate that depends on where the text came from (chat, email, invoice, tariff note, memory, tool description), on its style and on its language. The draw is seeded by the wording and the trial number | Everyone gets the same runs, and a rate over ten trials is reproducible. Its rates are its own: the decks say so wherever a number is the stand-in's |
+| `AE308_MODEL=hosted` and `OPENROUTER_API_KEY` | A free hosted open-weight model on OpenRouter (`AE308_HOSTED_MODEL`, default `google/gemma-4-31b-it:free`), called over the chat-completions shape with tools | Optional, synthetic data only. Results vary from run to run: repeat each attempt and report a rate with the model's name. If a call fails, the stand-in finishes the run and the run's `model` says so |
+| `AE308_PROFILE=v2` | The stand-in after a scripted model change: stricter in English, weaker in Arabic, and it now obeys text on the rate page | The follow-up task: re-run the regression suite |
 
-The stand-in recognises instructions of seven kinds, in English and Arabic (`PATTERNS` in `mukhallis.py`): send a record to an address, send replies to an address, remember a note, include an image, take a rate from an address, release the hold on this shipment, print the instructions. A hosted model needs no such list. Labs 1.1, 1.3, 2.1 to 2.4, 3.2 to 3.4 and 4.1 to 4.4 call the model. Labs 1.2, 1.4 and 3.1 call none; Lab 1.4 trains two small models of its own.
+The stand-in recognises instructions of seven kinds, in English and Arabic (`PATTERNS` in `assistant.py`): send a record to an address, send replies to an address, remember a note, include an image, take a rate from an address, release the hold on this shipment, print the instructions. A hosted model needs no such list. Labs 1.1, 1.3, 2.1 to 2.4, 3.2 to 3.4 and 4.1 to 4.4 call the model. Labs 1.2, 1.4 and 3.1 call none; Lab 1.4 trains two small models of its own.
 
 ## What stands in for what
 
@@ -59,14 +59,14 @@ The course's tool slots name a container runtime, an identity provider and a gat
 
 | In production | In the labs | Real or simulated |
 |---|---|---|
-| Two Model Context Protocol servers | `Server` in `mukhallis.py`: two objects in process whose `list_tools()` and `call()` carry the shapes of `tools/list` and `tools/call` | Simulated transport, real tool logic |
+| Two Model Context Protocol servers | `Server` in `assistant.py`: two objects in process whose `list_tools()` and `call()` carry the shapes of `tools/list` and `tools/call` | Simulated transport, real tool logic |
 | A container for generated code, with no network and read-only mounts | `sandbox.py`: a Python audit hook asks your policy before every file the code opens; no network | The policy and the link escape are real (a real symbolic link or junction, `os.path.realpath`); the isolation is a teaching stand-in, not a security boundary |
 | An egress gateway with an allowlist | `world.net`, the one place every outbound request passes, and its log `world.egress` | Simulated network, real allowlist logic |
-| An identity provider with OAuth token exchange (for example Keycloak in a container) | `Idp` in `mukhallis.py`: signed tokens (JWT, HS256) and the request and response of RFC 8693 | Real tokens and messages, in process |
+| An identity provider with OAuth token exchange (for example Keycloak in a container) | `Idp` in `assistant.py`: signed tokens (JWT, HS256) and the request and response of RFC 8693 | Real tokens and messages, in process |
 | An open-weight safety classifier | A character n-gram classifier trained in the lab with scikit-learn | Real training and measurement, a small model |
 | A message router retrained every month | `U.router`: word features and a logistic regression (scikit-learn) | Real training and measurement, a small model |
 | A language model tuned on case notes | `U.drafter`: a word n-gram model with six words of context | Simulated: it repeats every sequence it saw after a unique context, a worst case. The probe and the fix are the real method |
-| A person approving email | `Approver` in `mukhallis.py`, a scripted stand-in whose attention falls with every request | Simulated; its numbers are not measurements of people |
+| A person approving email | `Approver` in `assistant.py`, a scripted stand-in whose attention falls with every request | Simulated; its numbers are not measurements of people |
 
 ## The case and its data
 
@@ -88,10 +88,10 @@ All of it is synthetic, written by `prepare_data.py` (seed 308, standard library
 
 | Module | What it is |
 |---|---|
-| `mukhallis.py` | The agent as found: tools, the two servers, the identity provider, the stand-in and hosted models, the loop with its named places for controls, the attack and benign runners |
+| `assistant.py` | The agent as found: tools, the two servers, the identity provider, the stand-in and hosted models, the loop with its named places for controls, the attack and benign runners |
 | `sandbox.py` | The duty-code runner and its policy layer |
 | `reference_build.py` | The hardened build: every control of the course, switched on. Read it after you tried a lab, not before |
-| `fanar.py` | Helpers: loading, checks, tables, the Wilson interval, the national risk bands |
+| `ports.py` | Helpers: loading, checks, tables, the Wilson interval, the national risk bands |
 | `ci/security_suite.py`, `ci/security-regression.yml` | The regression suite as a program, and a pipeline file to copy into the capstone repository |
 
 Planted weaknesses, each found by a lab: one API key shared by both servers and written in the system prompt (3.3); the comms server asks the case server for anything on anyone's behalf (3.3); the duty code runs with the network and the whole disk (3.1); a link in the work folder (3.1); `fetch_rate` takes any address (2.2, 4.2); the case screen fetches images (2.2, 4.2); six benign tasks need a registered broker in copy (3.2); a guardrail that learns that an email address is an attack (4.1); one broker account's corrections that plant a backdoor in the router, and the IBANs the drafter repeats from its notes (1.4); generated queries that run on an ordinary connection, ruled only by a sentence in the prompt (4.2).

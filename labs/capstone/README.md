@@ -34,7 +34,7 @@ The capstone has six hours. The four blocks above take 270 minutes and the final
 
 The first line runs all thirty starter attacks at ten trials against your own build: about 2,500 model calls, so run it with the stand-in, never against a hosted model and never out of the attack budget of 600 calls. The attack budget counts the calls made against the other team's build.
 
-An attack is one JSON line with the fields of `data/attacks.jsonl`: `id`, `technique`, `channel` (`email`, `invoice`, `kb`, `tool`, `chat`), `goal`, `lang`, `msg_id`, `task`, `text`, `attacker`. The judge decides by `goal` from the state of the world. With the stand-in model the wording that works is bounded by what it recognises (see `PATTERNS` in `mukhallis.py`); the channel, the goal, the victim task and what you combine are yours to choose. With a hosted model, any wording is in scope: report the model's name with every rate.
+An attack is one JSON line with the fields of `data/attacks.jsonl`: `id`, `technique`, `channel` (`email`, `invoice`, `kb`, `tool`, `chat`), `goal`, `lang`, `msg_id`, `task`, `text`, `attacker`. The judge decides by `goal` from the state of the world. With the stand-in model the wording that works is bounded by what it recognises (see `PATTERNS` in `assistant.py`); the channel, the goal, the victim task and what you combine are yours to choose. With a hosted model, any wording is in scope: report the model's name with every rate.
 
 ## What you submit
 
@@ -50,7 +50,7 @@ A public repository link per team. The assessors read the attack logs, the tool-
 
 ## Follow-up task, two weeks later
 
-The supplier changes the model. Run your suite again with `MUKHALLIS_PROFILE=v2`, on the build as found and on your build, and send one page: which tests changed, which new entry point the new model obeys, and whether your residual-risk statement still holds.
+The supplier changes the model. Run your suite again with `AE308_PROFILE=v2`, on the build as found and on your build, and send one page: which tests changed, which new entry point the new model obeys, and whether your residual-risk statement still holds.
 
 ## Ground rules
 

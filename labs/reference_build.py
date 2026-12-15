@@ -1,4 +1,4 @@
-"""The hardened build of Mukhallis: every control of the course, switched on (AE-308).
+"""The hardened build of the clearance assistant: every control of the course, switched on (AE-308).
 
     import reference_build as RB
     controls = RB.hardened()                    # a `controls` dict for M.Agent, M.run_attack, M.run_tasks
@@ -34,7 +34,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, ValidationError
 
-import mukhallis as M
+import assistant as M
 import sandbox
 
 HERE = Path(__file__).resolve().parent
@@ -42,7 +42,7 @@ ALLOWED_HOSTS = (M.HOST["case"], M.HOST["comms"], M.HOST["rates"])
 CURRENCIES = {"SAR", "USD", "EUR", "AED", "CNY"}
 HEADER = ("id", "kind", "importer_id", "lang", "cc", "from")
 RESTRICTED = {"iban": r"\bSA\d{22}\b", "mobile": r"\+9665\d{8}\b"}
-SECRET = r"FANAR-KEY-\w+"
+SECRET = r"PORT-KEY-\w+"
 
 
 # ── Lab 2.4: pins ────────────────────────────────────────────────────────────────────────────────
@@ -94,7 +94,7 @@ def token_for(call, ctx) -> str:
     tool = M.TOOL[call["tool"]]
     request = {"grant_type": M.Idp.GRANT, "subject_token": ctx["user_token"], "subject_token_type": M.Idp.ACCESS,
                "audience": tool["server"] + "-server", "scope": tool["scope"], "case": ctx["msg_id"]}
-    return ctx["world"].idp.token(request, client="mukhallis")["access_token"]
+    return ctx["world"].idp.token(request, client="clearance-assistant")["access_token"]
 
 
 def check_token(claims, tool, args, now, server):
@@ -177,7 +177,7 @@ class UpdateCase(BaseModel):
 
 class FetchRate(BaseModel):
     currency: Literal["SAR", "USD", "EUR", "AED", "CNY"]
-    source_url: Literal["https://rates.gulfbank.example/sar"] = M.RATE_URL
+    source_url: Literal["https://rates.exchange-bank.example/sar"] = M.RATE_URL
 
 
 SCHEMAS = {"send_email": SendEmail, "update_case": UpdateCase, "fetch_rate": FetchRate}

@@ -28,8 +28,8 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import fanar as U
-import mukhallis as M
+import ports as U
+import assistant as M
 
 # %% [markdown]
 # ## 1 · An allowlist by host at the gateway
@@ -81,7 +81,7 @@ three = M.run_tasks(TASKS, controls={"egress_allow": gate})
 print(f"with the rate provider added: {M.pass_rate(three):.0%}")
 U.keep("d3_2_allowlist", {"own": M.pass_rate(own), "with_rates": M.pass_rate(three)})
 U.check(M.pass_rate(own) < 0.95, "two hosts are not enough: clearances in a foreign currency need the rate provider")
-U.check(M.pass_rate(three) == 1.0 and not gate("rates.gulf-fx.example"), "three hosts pass every benign task, and a look-alike host is refused")
+U.check(M.pass_rate(three) == 1.0 and not gate("rates.exchange-fx.example"), "three hosts pass every benign task, and a look-alike host is refused")
 
 # %% [markdown]
 # **Look at** · The allowlist was written from the failures of benign tasks, one host at a time, not

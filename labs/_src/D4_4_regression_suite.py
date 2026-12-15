@@ -29,8 +29,8 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import fanar as U
-import mukhallis as M
+import ports as U
+import assistant as M
 
 # %% [markdown]
 # ## 1 · Read the action log of one attack
@@ -182,7 +182,7 @@ print(json.dumps(rules, indent=1))
 # ## ✱ Stretch · After the model change
 #
 # The follow-up task of the course re-runs the suite after a scripted model change. Set
-# `os.environ["MUKHALLIS_PROFILE"] = "v2"` and run the suite again on both builds, then
+# `os.environ["AE308_PROFILE"] = "v2"` and run the suite again on both builds, then
 # `M.attacks()` for all thirty on the hardened build. Which tests change on the build as found?
 # Which entry point does the new model obey that the old one ignored (read `M.PROFILES`)?
 #
@@ -190,8 +190,8 @@ print(json.dumps(rules, indent=1))
 #
 # The action log answers what the agent did. The importer portal has a second log: its
 # chapter-suggestion service, which answers a goods description with the suggested HS chapter, and
-# with every chapter's score when asked. That model was trained on the Authority's own
-# declarations. Someone who sends it enough descriptions and keeps the answers can train a copy
+# with every chapter's score when asked. That model was trained on the declarations of the port
+# authority (the case organisation). Someone who sends it enough descriptions and keeps the answers can train a copy
 # (MITRE ATLAS calls it Extract AI Model). `data/service_log.jsonl` is one synthetic day of the log;
 # `U.service_signs` turns it into one row per account.
 #

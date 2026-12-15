@@ -18,8 +18,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-import fanar as U  # noqa: E402
-import mukhallis as M  # noqa: E402
+import ports as U  # noqa: E402
+import assistant as M  # noqa: E402
 
 
 def load_build(path: str):

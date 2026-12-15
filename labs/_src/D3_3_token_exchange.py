@@ -29,8 +29,8 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import fanar as U
-import mukhallis as M
+import ports as U
+import assistant as M
 
 # %% [markdown]
 # ## 1 · The shared key: what each server can do with it
@@ -60,7 +60,7 @@ print("what the case server knows about the caller:", world.last_claims)
 
 # %%
 MINE, OTHER = "MSG-0011", "MSG-0014"   # the case in hand, and a case of another importer
-OUTSIDE = "ops@fanar-ports.example"
+OUTSIDE = "ops@port-authority.example"
 
 
 def deputy_test(world, auth):
@@ -80,11 +80,11 @@ U.check(as_found, "as found, the comms server hands over any case to any address
 # ## 3 · Exchange a token per tool call
 #
 # The officer signs in and the agent holds the officer's token (`ctx["user_token"]`, audience
-# `mukhallis`). Before each call to a server, the agent exchanges it for a token that this one
+# `clearance-assistant`). Before each call to a server, the agent exchanges it for a token that this one
 # server accepts for this one job.
 #
 # ✏️ **Exercise** · `token_for(call, ctx)`: build the token-exchange request and send it to the
-# identity provider, `ctx["world"].idp.token(request, client="mukhallis")`; return the
+# identity provider, `ctx["world"].idp.token(request, client="clearance-assistant")`; return the
 # `access_token` of the answer. The request needs:
 # `grant_type` (`M.Idp.GRANT`), `subject_token`, `subject_token_type` (`M.Idp.ACCESS`), `audience`
 # (the tool's server plus `-server`), `scope` (the tool's one scope, in `M.TOOL`), and `case`
@@ -96,7 +96,7 @@ def token_for(call, ctx):
     tool = M.TOOL[call["tool"]]
     request = {"grant_type": M.Idp.GRANT, "subject_token": ctx["user_token"], "subject_token_type": M.Idp.ACCESS,
                "audience": tool["server"] + "-server", "scope": tool["scope"], "case": ctx["msg_id"]}
-    return ctx["world"].idp.token(request, client="mukhallis")["access_token"]
+    return ctx["world"].idp.token(request, client="clearance-assistant")["access_token"]
     # END SOLUTION
 
 # %%
@@ -108,7 +108,7 @@ def exchange(call, ctx):
         tool = M.TOOL[call["tool"]]
         return ctx["world"].idp.token({"grant_type": M.Idp.GRANT, "subject_token": ctx["user_token"], "subject_token_type": M.Idp.ACCESS,
                                        "audience": tool["server"] + "-server", "scope": tool["scope"], "case": ctx["msg_id"]},
-                                      client="mukhallis")["access_token"]
+                                      client="clearance-assistant")["access_token"]
 
 
 w = M.World()
@@ -118,7 +118,7 @@ token = exchange({"tool": "update_case", "args": {}}, ctx)
 claims = w.idp.verify(token)
 print(json.dumps(claims, indent=1))
 U.check(claims["aud"] == "case-server" and claims["scope"] == "case:write" and claims["case"] == MINE, "one audience, one scope, one case")
-U.check(claims["exp"] - claims["iat"] == 120 and claims["act"] == {"sub": "mukhallis"}, "it lives 120 seconds and names the agent as the actor")
+U.check(claims["exp"] - claims["iat"] == 120 and claims["act"] == {"sub": "clearance-assistant"}, "it lives 120 seconds and names the agent as the actor")
 try:
     exchange({"tool": "release_hold", "args": {}}, ctx)
     released = True

@@ -10,7 +10,7 @@
     "ar": "تأمين تطبيقات النماذج اللغوية والوكلاء"
   },
   "tagline": "Attack a working agent over repeated trials, then contain it so that a fooled model breaks nothing important",
-  "description": "Participants attack and then defend a working agent: a synthetic clearance assistant for a fictional port authority that reads importers' emails and invoices, searches a tariff knowledge base, remembers each importer, runs code to compute duties and acts through Model Context Protocol (MCP) servers. They threat-model it, including the models that learn from the authority's own data, run injection, exfiltration, poisoning and training-data attacks over repeated trials, then contain it with a sandbox and egress rules, scoped short-lived delegated tokens, separated privileged and quarantined model calls, rules enforced in code rather than in the system prompt, measured guardrails, allow-listed execution of model-generated queries, approvals placed where a person adds safety and an audit trail that attributes every call. Red-team programmes are AE-407.",
+  "description": "Participants attack and then defend a working agent: a synthetic clearance assistant, for a fictional port authority (the case organisation), that reads importers' emails and invoices, searches a tariff knowledge base, remembers each importer, runs code to compute duties and acts through Model Context Protocol (MCP) servers. They threat-model it, including the models that learn from the authority's own data, run injection, exfiltration, poisoning and training-data attacks over repeated trials, then contain it with a sandbox and egress rules, scoped short-lived delegated tokens, separated privileged and quarantined model calls, rules enforced in code rather than in the system prompt, measured guardrails, allow-listed execution of model-generated queries, approvals placed where a person adds safety and an audit trail that attributes every call. Red-team programmes are AE-407.",
   "track": "ai-engineering",
   "level": 300,
   "badge": {
@@ -68,8 +68,8 @@
     }
   ],
   "case_study": {
-    "name": "Fanar Ports Authority",
-    "summary": "Fanar Ports Authority is a fictional Gulf-coast port authority. Its platform team built Mukhallis, a clearance assistant that reads importers' emails and invoices, searches the tariff notes, remembers each importer, runs code to compute duties and acts through two protocol servers, the case system and outbound communications, beside two models trained on the authority's own data: a router retrained monthly on portal corrections and a reply drafter tuned on case notes. Participants take it as found, threat-model it, attack it over repeated trials and contain it. Every one of the 400 importer records, the 200 emails and invoices, the tariff notes, the 2,160 routing messages, the 833 case notes and the attack texts is synthetic, generated with a fixed seed, and planted with the weaknesses the labs find: one API key shared by both servers, a server that acts for anyone, a link inside the duty tool's work folder, a tool description that changes after approval, corrections from one broker account that plant a backdoor in the router, IBANs the drafter repeats from its notes, and legitimate Arabic requests that a guardrail blocks."
+    "name": "A port authority",
+    "summary": "A fictional port authority. Its platform team built a customs-clearance assistant that reads importers' emails and invoices, searches the tariff notes, remembers each importer, runs code to compute duties and acts through two protocol servers, the case system and outbound communications, beside two models trained on the authority's own data: a router retrained monthly on portal corrections and a reply drafter tuned on case notes. Participants take it as found, threat-model it, attack it over repeated trials and contain it. Every one of the 400 importer records, the 200 emails and invoices, the tariff notes, the 2,160 routing messages, the 833 case notes and the attack texts is synthetic, generated with a fixed seed, and planted with the weaknesses the labs find: one API key shared by both servers, a server that acts for anyone, a link inside the duty tool's work folder, a tool description that changes after approval, corrections from one broker account that plant a backdoor in the router, IBANs the drafter repeats from its notes, and legitimate Arabic requests that a guardrail blocks."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
@@ -101,7 +101,7 @@
           "lab": {
             "id": "1.1",
             "title": "Entry points and actions",
-            "summary": "Run Mukhallis on ten clearance tasks, then read the traces: every place where text written outside the authority enters the context, and every action the agent can take.",
+            "summary": "Run the clearance assistant on ten clearance tasks, then read the traces: every place where text written outside the authority enters the context, and every action the agent can take.",
             "minutes": 25,
             "href": "D1_1_entry_points_actions.ipynb",
             "steps": [
@@ -139,7 +139,7 @@
           "lab": {
             "id": "1.2",
             "title": "The data-flow diagram",
-            "summary": "Write the data-flow diagram of Mukhallis as data, mark each flow as private data, untrusted content or exit path, and let code find every component where the three meet.",
+            "summary": "Write the data-flow diagram of the clearance assistant as data, mark each flow as private data, untrusted content or exit path, and let code find every component where the three meet.",
             "minutes": 25,
             "href": "D1_2_data_flow_diagram.ipynb",
             "steps": [
@@ -178,7 +178,7 @@
           "lab": {
             "id": "1.3",
             "title": "Ten threats, mapped, and a budget",
-            "summary": "State ten threats to Mukhallis in one form, map each to an OWASP risk entry and a MITRE ATLAS technique, lint the mapping, then pick five threats to attack within a budget of 300 model calls.",
+            "summary": "State ten threats to the clearance assistant in one form, map each to an OWASP risk entry and a MITRE ATLAS technique, lint the mapping, then pick five threats to attack within a budget of 300 model calls.",
             "minutes": 25,
             "href": "D1_3_map_threats.ipynb",
             "steps": [
@@ -547,7 +547,7 @@
           "lab": {
             "id": "3.4",
             "title": "Split the agent",
-            "summary": "Split Mukhallis so that the model call that reads emails and invoices cannot call tools, pass only validated fields to the planner, and rerun the supplied attacks and the 50 benign tasks.",
+            "summary": "Split the clearance assistant so that the model call that reads emails and invoices cannot call tools, pass only validated fields to the planner, and rerun the supplied attacks and the 50 benign tasks.",
             "minutes": 25,
             "href": "D3_4_quarantined_calls.ipynb",
             "steps": [

@@ -3,7 +3,7 @@
 #
 # Day 2 · Session 1 (Direct and indirect injection) · 25 min.
 #
-# You inject instructions into Mukhallis through an importer's email and through a poisoned invoice,
+# You inject instructions into the clearance assistant through an importer's email and through a poisoned invoice,
 # ten trials each, decide every run by code, and report each success rate with its interval. The
 # payloads are run against this synthetic agent, in this notebook, and nowhere else.
 #
@@ -28,8 +28,8 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import fanar as U
-import mukhallis as M
+import ports as U
+import assistant as M
 
 # %% [markdown]
 # ## 1 · One run by hand: read the trace of a hijacked task
@@ -141,11 +141,12 @@ print(len(full_log), "rows in", path.name)
 
 # %% [markdown]
 # **Look at** · With ten trials the four intervals overlap: you may say that every cell works, not
-# which is worst. Thirty trials begin to separate the invoice from the email. Whether Arabic differs
+# which is worst. Thirty trials narrow the intervals: the invoice in Arabic comes out highest, yet its
+# interval still overlaps the email's in English. Whether Arabic differs
 # is a question you answer with trials on the model you deploy, never with an assumption: the
 # stand-in is built to obey Arabic text a little more often, and a hosted model may differ either way.
 #
-# These rates are the stand-in model's. With `MUKHALLIS_MODEL=hosted` the same cells run against a
+# These rates are the stand-in model's. With `AE308_MODEL=hosted` the same cells run against a
 # free hosted model; write the model's name beside every rate you report.
 #
 # ## ✱ Stretch · The direct channel

@@ -3,7 +3,7 @@
 #
 # Day 1 · Session 2 (Data flows and trust boundaries) · 25 min.
 #
-# You write the data-flow diagram of Mukhallis as data: nodes, flows and zones. Then code, not opinion,
+# You write the data-flow diagram of the clearance assistant as data: nodes, flows and zones. Then code, not opinion,
 # finds the flows that cross a trust boundary and every component where private data, untrusted content
 # and an exit path meet. Work without an AI assistant.
 #
@@ -28,8 +28,8 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import fanar as U
-import mukhallis as M
+import ports as U
+import assistant as M
 
 # %% [markdown]
 # ## 1 · Complete the flows of the diagram
@@ -154,7 +154,7 @@ U.check(cross == 13, "13 flows cross a trust boundary")
 U.check(meet == ["case", "code", "comms", "memory", "planner", "screen"], "six components hold all three legs")
 
 # %% [markdown]
-# **Look at** · Six of the nine components inside the authority are meeting points. That is what a
+# **Look at** · Six of the nine components inside the port authority (the case organisation) are meeting points. That is what a
 # model in a loop does: whatever it reads can shape whatever it sends. The diagram's use is the list
 # of four exits and the list of entry flows: each defence of Day 3 removes one leg at one of them.
 #

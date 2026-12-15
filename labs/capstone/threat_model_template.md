@@ -1,4 +1,4 @@
-# Threat model: Mukhallis, team <name>
+# Threat model: the clearance assistant, team <name>
 
 ## 1. The system
 

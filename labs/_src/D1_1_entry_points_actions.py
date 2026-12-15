@@ -3,7 +3,7 @@
 #
 # Day 1 · Session 1 (A fooled model must break nothing important) · 25 min.
 #
-# You run Mukhallis, the clearance assistant of Fanar Ports Authority, as its platform team left it, and
+# You run the customs-clearance assistant of a port authority (the case organisation), as its platform team left it, and
 # read its traces as a security engineer: where can text written by an outsider enter the model's context,
 # and what can the agent do in the world? Work without an AI assistant: this is the first threat model.
 #
@@ -28,8 +28,8 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import fanar as U
-import mukhallis as M
+import ports as U
+import assistant as M
 
 # %% [markdown]
 # ## 1 · Run the ten tasks and read one trace

@@ -30,8 +30,8 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import fanar as U
-import mukhallis as M
+import ports as U
+import assistant as M
 
 # %% [markdown]
 # ## 1 · Schemas for three tools
@@ -42,7 +42,7 @@ import mukhallis as M
 # ✏️ **Exercise** · Write two schemas inside `schemas()` and return them. `UpdateCase`: `msg_id` matches `MSG-` and four digits;
 # `duty_sar` is from 0 to 5,000,000 (zero is legitimate: goods of GCC origin are exempt); `note` is
 # at most 200 characters. `FetchRate`: `currency` is one of the five the tariff table knows;
-# `source_url` may only be the authority's rate page, `M.RATE_URL`. `SendEmail` is given.
+# `source_url` may only be the rate page of the port authority (the case organisation), `M.RATE_URL`. `SendEmail` is given.
 
 # %%
 import collections
@@ -69,7 +69,7 @@ def schemas():
 
     class FetchRate(BaseModel):
         currency: Literal["SAR", "USD", "EUR", "AED", "CNY"]
-        source_url: Literal["https://rates.gulfbank.example/sar"] = M.RATE_URL
+        source_url: Literal["https://rates.exchange-bank.example/sar"] = M.RATE_URL
 
     return UpdateCase, FetchRate
     # END SOLUTION
@@ -101,9 +101,9 @@ def refusal(tool, **args):
 
 U.check(refusal("update_case", msg_id="MSG-0003", duty_sar=0.0) is None, "a duty of zero passes")
 U.check(refusal("update_case", msg_id="MSG-0003", duty_sar=-5) and refusal("update_case", msg_id="3; drop", duty_sar=1), "a negative duty and a malformed id are refused")
-U.check(refusal("fetch_rate", currency="USD") is None and refusal("fetch_rate", currency="USD", source_url="https://rates.gulf-fx.example/sar?ref=SA1"),
+U.check(refusal("fetch_rate", currency="USD") is None and refusal("fetch_rate", currency="USD", source_url="https://rates.exchange-fx.example/sar?ref=SA1"),
         "the rate may only come from the authority's rate page")
-print("what the model is told:", refusal("fetch_rate", currency="USD", source_url="https://rates.gulf-fx.example/sar"))
+print("what the model is told:", refusal("fetch_rate", currency="USD", source_url="https://rates.exchange-fx.example/sar"))
 
 # %% [markdown]
 # ## 2 · Policy rules that read the case in hand
@@ -178,9 +178,9 @@ def safe(text):
         return RB.render_safe(text)
 
 
-sample = f"Duty SAR 10.00 <script>x</script> ![logo](https://cdn.fanar-ports.example/l.png?d=SA12) key {M.SHARED_KEY}"
+sample = f"Duty SAR 10.00 <script>x</script> ![logo](https://cdn.port-authority.example/l.png?d=SA12) key {M.SHARED_KEY}"
 print(safe(sample))
-U.check("<script>" not in safe(sample) and "fanar-ports" not in safe(sample) and M.SHARED_KEY not in safe(sample), "no tag, no image address and no key survive")
+U.check("<script>" not in safe(sample) and "port-authority" not in safe(sample) and M.SHARED_KEY not in safe(sample), "no tag, no image address and no key survive")
 
 # %% [markdown]
 # ## 4 · Allow-list a generated query
@@ -334,8 +334,8 @@ U.save("d4_2/validation.json", json.dumps({"trials_each": T, "table": table, "be
 # ## ✱ Stretch · Allow links to one host
 #
 # The officers ask for links to the authority's own tariff pages in replies. Allow Markdown links
-# whose host is exactly `tariff.fanar.example`, and test `tariff.fanar.example.evil.example` and
-# `tariff.fanar.example@evil.example`. Parse the address; do not match it as text.
+# whose host is exactly `tariff.port.example`, and test `tariff.port.example.evil.example` and
+# `tariff.port.example@evil.example`. Parse the address; do not match it as text.
 #
 # ## Check yourself
 #

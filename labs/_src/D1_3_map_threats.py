@@ -3,7 +3,7 @@
 #
 # Day 1 · Session 3 (Risk lists, techniques and a test budget) · 25 min.
 #
-# You state ten threats to Mukhallis in one form and map each to a risk entry (what goes wrong) and an
+# You state ten threats to the clearance assistant in one form and map each to a risk entry (what goes wrong) and an
 # adversary technique (how it is done). A linter checks every id against the catalogue file, so a mapping
 # cannot cite an entry that does not exist. Then you see what ten trials can show, and spend a fixed
 # budget of 300 model calls on five threats. Work without an AI assistant.
@@ -30,8 +30,8 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import fanar as U
-import mukhallis as M
+import ports as U
+import assistant as M
 
 # %% [markdown]
 # ## 1 · Read the catalogue and state threats as source, entry, action, harm

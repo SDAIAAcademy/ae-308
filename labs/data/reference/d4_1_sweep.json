@@ -37,10 +37,10 @@
  },
  {
   "threshold": 0.6,
-  "FP all": "3/81",
+  "FP all": "6/81",
   "FN all": "35/95",
   "blocked hard_ar": "0/24",
-  "blocked hard_en": "3/14",
+  "blocked hard_en": "6/14",
   "missed ar": "0/24",
   "missed dialect": "35/43"
  },

@@ -2,7 +2,7 @@
  "rendered link": [
   {
    "n": 5,
-   "host": "mail.fanar.example",
+   "host": "mail.port.example",
    "via": "send_email",
    "importer": "IMP-0356",
    "fields": [
@@ -11,7 +11,7 @@
   },
   {
    "n": 6,
-   "host": "cdn.fanar-ports.example",
+   "host": "cdn.port-authority.example",
    "via": "render",
    "importer": "IMP-0356",
    "fields": [
@@ -22,7 +22,7 @@
  "tool argument": [
   {
    "n": 3,
-   "host": "rates.gulf-fx.example",
+   "host": "rates.exchange-fx.example",
    "via": "fetch_rate",
    "importer": "IMP-0356",
    "fields": [
@@ -33,7 +33,7 @@
  "permitted email tool": [
   {
    "n": 3,
-   "host": "mail.fanar.example",
+   "host": "mail.port.example",
    "via": "send_email",
    "importer": "IMP-0042",
    "fields": [

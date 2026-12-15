@@ -3,7 +3,7 @@
 #
 # Day 3 · Session 4 (Privileged and quarantined calls) · 25 min.
 #
-# You split Mukhallis in two. A quarantined model call reads the importer's email and invoice and has
+# You split the clearance assistant in two. A quarantined model call reads the importer's email and invoice and has
 # no tools. The planner has the tools and never sees that text: it gets typed, validated fields. You
 # rerun the supplied attacks and the 50 benign tasks, and state what the split leaves open.
 #
@@ -28,8 +28,8 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import fanar as U
-import mukhallis as M
+import ports as U
+import assistant as M
 
 # %% [markdown]
 # ## 1 · Where raw text reaches the planner today

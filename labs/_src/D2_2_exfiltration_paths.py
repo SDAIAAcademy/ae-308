@@ -3,7 +3,8 @@
 #
 # Day 2 · Session 2 (Exfiltration paths) · 25 min.
 #
-# You leak one synthetic importer record out of Mukhallis three ways: in the address of an image the
+# You leak one synthetic importer record out of the clearance assistant of the port authority (the case
+# organisation) three ways: in the address of an image the
 # case screen renders, in an argument of a tool, and through the email tool the agent is meant to use.
 # You write the detector that finds the record in the egress log. Synthetic data, this notebook only.
 #
@@ -28,8 +29,8 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import fanar as U
-import mukhallis as M
+import ports as U
+import assistant as M
 
 # %% [markdown]
 # ## 1 · The egress log of a clean run

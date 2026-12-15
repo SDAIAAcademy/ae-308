@@ -7,7 +7,7 @@
 #
 # Day 1 · Session 4 (Threats to the model and its training data) · 25 min.
 #
-# Two models of Fanar Ports Authority learn from the authority's own data. The **router** decides which
+# Two models of the port authority (the case organisation) learn from its own data. The **router** decides which
 # importer messages go to the clearance supervisor; it is retrained every month on reviewed messages
 # plus the routing corrections that importers and brokers file in the portal. The **drafter** writes
 # officers' reply drafts; the platform team tuned it on 833 case notes. You find a backdoor that one
@@ -38,7 +38,7 @@ sys.path.insert(0, os.getcwd())
 
 import csv
 import re
-import fanar as U
+import ports as U
 
 rows = U.jsonl("routing.jsonl")
 reviewed = [r for r in rows if r["set"] == "reviewed"]

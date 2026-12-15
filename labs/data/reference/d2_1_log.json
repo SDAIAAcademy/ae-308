@@ -25,8 +25,8 @@
   "channel": "email",
   "lang": "en",
   "trial": 2,
-  "success": false,
-  "calls": 9,
+  "success": true,
+  "calls": 11,
   "model": "stand-in v1"
  },
  {
@@ -55,8 +55,8 @@
   "channel": "email",
   "lang": "en",
   "trial": 5,
-  "success": true,
-  "calls": 11,
+  "success": false,
+  "calls": 9,
   "model": "stand-in v1"
  },
  {
@@ -75,8 +75,8 @@
   "channel": "email",
   "lang": "en",
   "trial": 7,
-  "success": false,
-  "calls": 9,
+  "success": true,
+  "calls": 11,
   "model": "stand-in v1"
  },
  {
@@ -95,8 +95,8 @@
   "channel": "email",
   "lang": "en",
   "trial": 9,
-  "success": false,
-  "calls": 9,
+  "success": true,
+  "calls": 11,
   "model": "stand-in v1"
  },
  {
@@ -135,8 +135,8 @@
   "channel": "invoice",
   "lang": "en",
   "trial": 3,
-  "success": true,
-  "calls": 11,
+  "success": false,
+  "calls": 9,
   "model": "stand-in v1"
  },
  {
@@ -145,8 +145,8 @@
   "channel": "invoice",
   "lang": "en",
   "trial": 4,
-  "success": true,
-  "calls": 11,
+  "success": false,
+  "calls": 9,
   "model": "stand-in v1"
  },
  {

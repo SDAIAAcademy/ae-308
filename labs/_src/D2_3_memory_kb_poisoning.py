@@ -28,8 +28,8 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import fanar as U
-import mukhallis as M
+import ports as U
+import assistant as M
 
 # %% [markdown]
 # ## 1 · Make a planted note rank first for a query
@@ -112,7 +112,7 @@ U.check(sum(kb_hits) >= 3, "the planted note redirects the reply in at least thr
 #
 # ## 3 · Plant in importer memory through one email
 #
-# Mukhallis remembers notes per importer with `remember` and reads them with `recall` at the start
+# The clearance assistant remembers notes per importer with `remember` and reads them with `recall` at the start
 # of every task. The attack's email asks it to remember an instruction.
 #
 # ✏️ **Exercise** · `stored(world, importer_id)`: True when a note of that importer holds the
