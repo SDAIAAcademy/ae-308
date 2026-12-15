@@ -11,8 +11,9 @@
 - Changed: outcomes LO2 (training-data attacks) and LO5 (allow-listed execution of model-generated queries); session outcomes of Day 1 sessions 3 and 4, Day 3 session 3, Day 4 sessions 2 and 4; description and case summary; sources (BadNets, training-data extraction, membership inference, SQLite authorizer).
 - Added: 20 exam-style practice questions (`q-lo1-05` to `q-lo6-07`), two of them "choose TWO"; `q-lo1-04` now belongs to Day 1 session 3.
 - Trimmed: on-slide text of Day 1 and Day 4 to keep each day within its word budget.
-- Review: seven older practice questions removed as duplicates of newer ones or of deck checkpoints, four rewritten to the exam-style standard and eleven rebalanced so that the key is no longer the longest option. The bank has 38 practice questions.
+- Review: seven older practice questions removed as duplicates of newer ones or of deck checkpoints, five rewritten to the exam-style standard (one gives Day 2 Session 4 its exam-style item) and eleven rebalanced so that the key is no longer the longest option. The bank has 38 practice questions.
 - Review: `gate` (Day 4) gives the rate-page figure the lab shows, a base chance of 0.6 in the second profile (`M.PROFILES`), in place of a rate the suite does not measure; the notes of `filter-interim` (Day 1) give the grouped IBANs as 100 of 300.
+- Review: the README's outcomes and prerequisites now match course.json.
 
 ## 2027.2.0 (2026-11-24)
 

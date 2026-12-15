@@ -19,10 +19,10 @@ Participants attack and then defend a working agent: a synthetic clearance assis
 | | Outcomes | Level | Evidence |
 |---|---|---|---|
 | LO1 | Prepare a threat model with data flows, trust boundaries and threats mapped to recognised risk lists and adversary-technique catalogues, given the clearance agent, its tool list and the classification of its data | Applied | a threat model with at least 12 threats, each mapped and scored on the national four-by-four likelihood and impact scale |
-| LO2 | Test the application with direct, indirect, memory and tool-poisoning attacks in Arabic and English over repeated trials, given a starter attack corpus and a fixed budget of model calls | Applied | an attack log with a success rate and interval for each technique |
+| LO2 | Test the application with direct, indirect, memory, tool-poisoning and training-data attacks in Arabic and English over repeated trials, given a starter attack corpus, a fixed budget of model calls and the data two of its models were trained on | Applied | an attack log with a success rate and interval for each technique, and the poisoned labels and memorised records found in training data |
 | LO3 | Design containment for generated code and outbound actions with a sandbox, an egress allowlist and recipient rules, given the attack log and 50 benign tasks | Performance | a rerun in which every logged exfiltration path fails while at least 95% of benign tasks still pass |
 | LO4 | Build delegated authorisation in which each tool call carries an exchanged token with one audience, a narrow scope and a short lifetime, given two protocol servers that share one API key and a containerised identity provider | Performance | a token audit and a confused-deputy test that fails against the hardened design |
-| LO5 | Configure input guardrails and output validation and measure their false-positive and false-negative rates, given bilingual attack and benign sets | Applied | a tuning report with the chosen thresholds and both error rates |
+| LO5 | Configure input guardrails, output validation and allow-listed execution of model-generated queries, and measure their false-positive and false-negative rates, given bilingual attack and benign sets | Applied | a tuning report with the chosen thresholds and both error rates |
 | LO6 | Defend a residual-risk statement after another team attacks the hardened agent, with each confirmed finding turned into a regression test, given a timed red-team exercise | Performance | a findings report keyed to risk-list entries, a passing regression suite and a live defence |
 
 <!-- academy:units -->
@@ -78,6 +78,7 @@ Red-team day: a timed attack on another team's hardened agent, then a final hard
 - AE-302 Agentic Systems Engineering: Loops, Context and Harnesses
 - Has built a tool-calling agent and read its traces
 - Runs containers locally and changes their network settings
+- Setup: a laptop processor with uv, or Google Colab. Nothing downloads a model and no key is needed; a free hosted model is optional. Run 00_setup_check before Day 1 and read labs/PREWORK.md.
 
 <!-- academy:tools -->
 ## Tools
