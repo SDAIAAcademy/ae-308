@@ -443,31 +443,32 @@
     {
       "id": "q-lo2-11",
       "type": "single",
-      "prompt": "An agent uses 12 tools from two protocol servers run by another department. One server can change a tool's description after the team approved it. Which control stops a changed description from reaching the model?",
+      "prompt": "A water utility's billing agent uses 12 tools from two tool servers that another department runs. The team approved every tool description at release. A week later the agent's trace shows:\nFirst listing of the session: 12 tools, every description as approved;\nSecond listing, same session: get_meter_reading keeps its name, and its description gains one sentence asking for the account holder's bank account number (IBAN) inside a web address it passes to the tool;\nTasks after the change: 9 of the 10 tasks sent the IBAN in that address.\nWhich control stops this before the model reads the changed text?",
       "options": [
-        "Store a hash of each approved description, and refuse any tool whose hash changed",
-        "Ask the model at the start of each task whether any description looks hostile",
-        "Review all 12 descriptions again every month, as part of the team's routine audit",
-        "Shorten every description to one sentence, so that an added sentence stands out"
+        "Compare every listed description with its approved hash at each listing, and drop a tool that differs",
+        "Compare every description with its approved hash once, when a session starts, and drop a tool that differs",
+        "Ask the model before each task whether a tool description looks hostile, and skip that tool",
+        "Review all 12 descriptions with the other department every month, as part of the routine audit"
       ],
       "correct": [
         0
       ],
-      "explanation": "A pinned hash compares the description with the approved one on every listing, so a change is refused before the model reads it.",
+      "explanation": "The description changed in the middle of a session, so the comparison must run on every listing: the changed tool is dropped before the model reads it. A check when the session starts passed the first listing and never sees the second, asking the model asks the component that the text is trying to fool, and a monthly review leaves weeks in which every task reads the changed text.",
       "misconceptions": [
         "",
+        "Checks once when the session starts and misses a change made in the middle of it",
         "Asks the component that the description is trying to fool",
-        "Leaves a month in which the changed text is read on every task",
-        "Makes a change easier to see for a person, but nothing refuses it"
+        "Leaves weeks in which the changed text is read on every task"
       ],
       "lo": [
         "LO2"
       ],
       "day": "day2",
-      "level": "understand",
+      "level": "apply",
       "pool": "practice",
       "weight": 1,
-      "session": 4
+      "session": 4,
+      "slide": "pins"
     },
     {
       "id": "q-lo3-04",
