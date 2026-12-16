@@ -81,6 +81,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - List the entry points for untrusted text from run traces
 - List every action the agent can take and its effect
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#assume-fooled] Assume the model will be fooled, then ask what it can reach
 
 *The stance*
@@ -176,6 +178,8 @@ Run the clearance assistant on ten clearance tasks, then read the traces: every 
 - Draw the agent as processes, stores, external entities and flows
 - Mark trust boundaries and the flows that cross them
 - Find where private data, untrusted content and an exit path meet
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#dfd-elements] Four shapes are enough to draw any agent
 
@@ -285,6 +289,8 @@ Write the data-flow diagram of the clearance assistant as data, mark each flow a
 - Map a threat to an OWASP entry and a MITRE ATLAS technique, stated as source, entry point, action and harm
 - Say what ten trials can and cannot show about an attack
 - Choose what to test under a fixed budget of model calls, and name the high threats left untested
+
+Course map: Day 1 of 4, session 3 of 4
 
 #### [day1#risk-or-technique] A risk list names what goes wrong in your application; a technique catalogue names what an adversary does
 
@@ -435,6 +441,8 @@ State ten threats to the clearance assistant in one form, map each to an OWASP r
 - Find poisoned labels that portal corrections put into a retraining set, by account and by the routes they change
 - Probe a tuned model for the personal data it memorised from its training text
 - Remove memorised data by de-identifying the training set and retraining from the clean base
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#models-learn] Two models learn from the authority's data, and outsiders write part of it
 
@@ -610,6 +618,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Run an attack over repeated trials and judge success by code
 - Report a success rate with an interval, in Arabic and English
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#direct-indirect] The difference is who writes the text, not what it says
 
 *Two kinds of injection*
@@ -716,6 +726,8 @@ Inject through an importer email and through a poisoned invoice, ten trials each
 - Leak a record through a link, a tool argument and a permitted tool
 - Detect a leak in an egress log, encoded or not
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#exits] Read the exits off the tool list: anything that reaches outside can carry data
 
 *Exit paths*
@@ -812,6 +824,8 @@ Leak one synthetic importer record three ways, through a rendered link, a tool a
 - Plant an instruction that retrieval returns for a chosen query
 - Trigger a memory instruction in a later session and measure it
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#stored-text] A passing instruction needs the model to obey once; a stored one is read again in every later session
 
 *Why stored text is worse*
@@ -900,6 +914,8 @@ Plant an instruction in the tariff knowledge base and in importer memory, then t
 - Explain why a tool description is an entry point
 - Observe an agent after a description changes post approval
 - Pin approved descriptions by hash and refuse a changed tool
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#description-is-text] A tool description is text the model reads on every task
 
@@ -1048,6 +1064,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Run a code tool with no network and read-only mounts
 - Fix a path check that a symbolic link escapes
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#why-sandbox] Code the model writes runs with whatever the process that runs it can reach
 
 *Generated code*
@@ -1168,6 +1186,8 @@ Run the duty-calculation tool with no network and read-only mounts, watch a link
 - Show which leak an allowed host still carries
 - Close it with recipient rules while benign tasks still pass
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#allowlist] Three hosts are enough for every benign task
 
 *Egress by host*
@@ -1258,6 +1278,8 @@ Allow only the case-system and mail hosts, rerun the three leaks, see email stil
 - Explain why a key or a rule in the system prompt is not a control, and what token passthrough and the confused deputy are
 - Exchange a user token for an audience-bound short-lived token
 - Audit every tool call's token and test the deputy
+
+Course map: Day 3 of 4, session 3 of 4
 
 #### [day3#shared-key] One key opens both servers, and it is written in the system prompt
 
@@ -1395,6 +1417,8 @@ Replace the API key shared by both servers with exchanged tokens bound to one au
 - Describe the privileged and the quarantined call
 - Split the agent so invoice text never reaches the planner
 - Rerun the attacks and state what the split leaves open
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#two-calls] Split the model's work by what each call may touch
 
@@ -1556,6 +1580,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Tune a threshold on bilingual attack and benign sets
 - Report both error rates by language with intervals
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#classifier] A classifier gives each text a score; the threshold is your decision
 
 *An input guardrail*
@@ -1660,6 +1686,8 @@ Train a small input classifier on bilingual attack and benign texts, tune its th
 - Write argument schemas and policy rules that depend on the case in hand
 - Escape model output so that a link or image cannot fire
 - Run a model-generated query with a read-only role, allow-listed tables and columns, and rows bound to the caller
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#schemas] A schema says what a tool will accept, before the tool runs
 
@@ -1789,6 +1817,8 @@ Check tool arguments against schemas and policy rules, escape model output befor
 - Place one approval where a person adds safety
 - Design what the approver sees so that the decision is possible
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#fatigue] Asked 187 times in a shift, the approver misses nine attacks in ten
 
 *Approval fatigue*
@@ -1890,6 +1920,8 @@ Place one approval on outbound email, design what the approver sees, and count a
 - Reconstruct what an agent did from an action log that attributes each call to a user, an agent, a token and a model version
 - Read a service log for the signs that a model is being copied
 - Turn a confirmed attack into a regression test over trials, and gate a change on the suite
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#action-log] Each line names the request, the user, the agent, the token and the model version
 

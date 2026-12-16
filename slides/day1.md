@@ -65,6 +65,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - List the entry points for untrusted text from run traces
 - List every action the agent can take and its effect
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#assume-fooled] Assume the model will be fooled, then ask what it can reach
 
 *The stance*
@@ -160,6 +162,8 @@ Run the clearance assistant on ten clearance tasks, then read the traces: every 
 - Draw the agent as processes, stores, external entities and flows
 - Mark trust boundaries and the flows that cross them
 - Find where private data, untrusted content and an exit path meet
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#dfd-elements] Four shapes are enough to draw any agent
 
@@ -269,6 +273,8 @@ Write the data-flow diagram of the clearance assistant as data, mark each flow a
 - Map a threat to an OWASP entry and a MITRE ATLAS technique, stated as source, entry point, action and harm
 - Say what ten trials can and cannot show about an attack
 - Choose what to test under a fixed budget of model calls, and name the high threats left untested
+
+Course map: Day 1 of 4, session 3 of 4
 
 #### [day1#risk-or-technique] A risk list names what goes wrong in your application; a technique catalogue names what an adversary does
 
@@ -419,6 +425,8 @@ State ten threats to the clearance assistant in one form, map each to an OWASP r
 - Find poisoned labels that portal corrections put into a retraining set, by account and by the routes they change
 - Probe a tuned model for the personal data it memorised from its training text
 - Remove memorised data by de-identifying the training set and retraining from the clean base
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#models-learn] Two models learn from the authority's data, and outsiders write part of it
 

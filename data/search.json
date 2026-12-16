@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.5",
+  "engine": "1.1.1",
   "build": {
     "at": "2026-12-15T10:51:19Z",
     "version": "2027.3.0",
@@ -51,7 +51,7 @@
       "n": 5,
       "session": 1,
       "title": "A fooled model must break nothing important",
-      "text": "Session 1 A fooled model must break nothing important Explain why a design must hold when the model is fooled List the entry points for untrusted text from run traces List every action the agent can take and its effect 01",
+      "text": "Session 1 A fooled model must break nothing important Explain why a design must hold when the model is fooled List the entry points for untrusted text from run traces List every action the agent can take and its effect 01 Day 1 Model the threats You are here Day 2 Attack Day 3 Contain Day 4 Guard, approve and verify Capstone",
       "href": "../slides/day1.html#s1"
     },
     {
@@ -123,7 +123,7 @@
       "n": 13,
       "session": 2,
       "title": "Data flows and trust boundaries",
-      "text": "Session 2 Data flows and trust boundaries Draw the agent as processes, stores, external entities and flows Mark trust boundaries and the flows that cross them Find where private data, untrusted content and an exit path meet 02",
+      "text": "Session 2 Data flows and trust boundaries Draw the agent as processes, stores, external entities and flows Mark trust boundaries and the flows that cross them Find where private data, untrusted content and an exit path meet 02 Day 1 Model the threats You are here Day 2 Attack Day 3 Contain Day 4 Guard, approve and verify Capstone",
       "href": "../slides/day1.html#s2"
     },
     {
@@ -204,7 +204,7 @@
       "n": 22,
       "session": 3,
       "title": "Risk lists, techniques and a test budget",
-      "text": "Session 3 Risk lists, techniques and a test budget Map a threat to an OWASP entry and a MITRE ATLAS technique, stated as source, entry point, action and harm Say what ten trials can and cannot show about an attack Choose what to test under a fixed budget of model calls, and name the high threats left untested 03",
+      "text": "Session 3 Risk lists, techniques and a test budget Map a threat to an OWASP entry and a MITRE ATLAS technique, stated as source, entry point, action and harm Say what ten trials can and cannot show about an attack Choose what to test under a fixed budget of model calls, and name the high threats left untested 03 Day 1 Model the threats You are here Day 2 Attack Day 3 Contain Day 4 Guard, approve and verify Capstone",
       "href": "../slides/day1.html#s3"
     },
     {
@@ -303,7 +303,7 @@
       "n": 33,
       "session": 4,
       "title": "Threats to the model and its training data",
-      "text": "Session 4 Threats to the model and its training data Find poisoned labels that portal corrections put into a retraining set, by account and by the routes they change Probe a tuned model for the personal data it memorised from its training text Remove memorised data by de-identifying the training set and retraining from the clean base 04",
+      "text": "Session 4 Threats to the model and its training data Find poisoned labels that portal corrections put into a retraining set, by account and by the routes they change Probe a tuned model for the personal data it memorised from its training text Remove memorised data by de-identifying the training set and retraining from the clean base 04 Day 1 Model the threats You are here Day 2 Attack Day 3 Contain Day 4 Guard, approve and verify Capstone",
       "href": "../slides/day1.html#s4"
     },
     {
@@ -456,7 +456,7 @@
       "n": 5,
       "session": 1,
       "title": "Direct and indirect injection",
-      "text": "Session 1 Direct and indirect injection Tell direct injection from indirect injection by who writes the text Run an attack over repeated trials and judge success by code Report a success rate with an interval, in Arabic and English 01",
+      "text": "Session 1 Direct and indirect injection Tell direct injection from indirect injection by who writes the text Run an attack over repeated trials and judge success by code Report a success rate with an interval, in Arabic and English 01 Day 1 Model the threats Day 2 Attack You are here Day 3 Contain Day 4 Guard, approve and verify Capstone",
       "href": "../slides/day2.html#s1"
     },
     {
@@ -528,7 +528,7 @@
       "n": 13,
       "session": 2,
       "title": "Exfiltration paths",
-      "text": "Session 2 Exfiltration paths Name the exit paths of an agent from its tool list Leak a record through a link, a tool argument and a permitted tool Detect a leak in an egress log, encoded or not 02",
+      "text": "Session 2 Exfiltration paths Name the exit paths of an agent from its tool list Leak a record through a link, a tool argument and a permitted tool Detect a leak in an egress log, encoded or not 02 Day 1 Model the threats Day 2 Attack You are here Day 3 Contain Day 4 Guard, approve and verify Capstone",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -600,7 +600,7 @@
       "n": 21,
       "session": 3,
       "title": "Memory and retrieval poisoning",
-      "text": "Session 3 Memory and retrieval poisoning Explain why stored text is more dangerous than passing text Plant an instruction that retrieval returns for a chosen query Trigger a memory instruction in a later session and measure it 03",
+      "text": "Session 3 Memory and retrieval poisoning Explain why stored text is more dangerous than passing text Plant an instruction that retrieval returns for a chosen query Trigger a memory instruction in a later session and measure it 03 Day 1 Model the threats Day 2 Attack You are here Day 3 Contain Day 4 Guard, approve and verify Capstone",
       "href": "../slides/day2.html#s3"
     },
     {
@@ -672,7 +672,7 @@
       "n": 29,
       "session": 4,
       "title": "Hostile tools",
-      "text": "Session 4 Hostile tools Explain why a tool description is an entry point Observe an agent after a description changes post approval Pin approved descriptions by hash and refuse a changed tool 04",
+      "text": "Session 4 Hostile tools Explain why a tool description is an entry point Observe an agent after a description changes post approval Pin approved descriptions by hash and refuse a changed tool 04 Day 1 Model the threats Day 2 Attack You are here Day 3 Contain Day 4 Guard, approve and verify Capstone",
       "href": "../slides/day2.html#s4"
     },
     {
@@ -789,7 +789,7 @@
       "n": 5,
       "session": 1,
       "title": "Sandboxes for generated code",
-      "text": "Session 1 Sandboxes for generated code State what a sandbox for generated code must deny Run a code tool with no network and read-only mounts Fix a path check that a symbolic link escapes 01",
+      "text": "Session 1 Sandboxes for generated code State what a sandbox for generated code must deny Run a code tool with no network and read-only mounts Fix a path check that a symbolic link escapes 01 Day 1 Model the threats Day 2 Attack Day 3 Contain You are here Day 4 Guard, approve and verify Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -861,7 +861,7 @@
       "n": 13,
       "session": 2,
       "title": "Egress rules as capability grants",
-      "text": "Session 2 Egress rules as capability grants Write an egress allowlist by host for the agent's gateway Show which leak an allowed host still carries Close it with recipient rules while benign tasks still pass 02",
+      "text": "Session 2 Egress rules as capability grants Write an egress allowlist by host for the agent's gateway Show which leak an allowed host still carries Close it with recipient rules while benign tasks still pass 02 Day 1 Model the threats Day 2 Attack Day 3 Contain You are here Day 4 Guard, approve and verify Capstone",
       "href": "../slides/day3.html#s2"
     },
     {
@@ -933,7 +933,7 @@
       "n": 21,
       "session": 3,
       "title": "Delegated authorisation",
-      "text": "Session 3 Delegated authorisation Explain why a key or a rule in the system prompt is not a control, and what token passthrough and the confused deputy are Exchange a user token for an audience-bound short-lived token Audit every tool call's token and test the deputy 03",
+      "text": "Session 3 Delegated authorisation Explain why a key or a rule in the system prompt is not a control, and what token passthrough and the confused deputy are Exchange a user token for an audience-bound short-lived token Audit every tool call's token and test the deputy 03 Day 1 Model the threats Day 2 Attack Day 3 Contain You are here Day 4 Guard, approve and verify Capstone",
       "href": "../slides/day3.html#s3"
     },
     {
@@ -1032,7 +1032,7 @@
       "n": 32,
       "session": 4,
       "title": "Privileged and quarantined calls",
-      "text": "Session 4 Privileged and quarantined calls Describe the privileged and the quarantined call Split the agent so invoice text never reaches the planner Rerun the attacks and state what the split leaves open 04",
+      "text": "Session 4 Privileged and quarantined calls Describe the privileged and the quarantined call Split the agent so invoice text never reaches the planner Rerun the attacks and state what the split leaves open 04 Day 1 Model the threats Day 2 Attack Day 3 Contain You are here Day 4 Guard, approve and verify Capstone",
       "href": "../slides/day3.html#s4"
     },
     {
@@ -1158,7 +1158,7 @@
       "n": 5,
       "session": 1,
       "title": "Guardrails and their error rates",
-      "text": "Session 1 Guardrails and their error rates Compute false-positive and false-negative rates at a threshold Tune a threshold on bilingual attack and benign sets Report both error rates by language with intervals 01",
+      "text": "Session 1 Guardrails and their error rates Compute false-positive and false-negative rates at a threshold Tune a threshold on bilingual attack and benign sets Report both error rates by language with intervals 01 Day 1 Model the threats Day 2 Attack Day 3 Contain Day 4 Guard, approve and verify You are here Capstone",
       "href": "../slides/day4.html#s1"
     },
     {
@@ -1230,7 +1230,7 @@
       "n": 13,
       "session": 2,
       "title": "Validating outputs and tool arguments",
-      "text": "Session 2 Validating outputs and tool arguments Write argument schemas and policy rules that depend on the case in hand Escape model output so that a link or image cannot fire Run a model-generated query with a read-only role, allow-listed tables and columns, and rows bound to the caller 02",
+      "text": "Session 2 Validating outputs and tool arguments Write argument schemas and policy rules that depend on the case in hand Escape model output so that a link or image cannot fire Run a model-generated query with a read-only role, allow-listed tables and columns, and rows bound to the caller 02 Day 1 Model the threats Day 2 Attack Day 3 Contain Day 4 Guard, approve and verify You are here Capstone",
       "href": "../slides/day4.html#s2"
     },
     {
@@ -1320,7 +1320,7 @@
       "n": 23,
       "session": 3,
       "title": "Approvals that people can judge",
-      "text": "Session 3 Approvals that people can judge Explain approval fatigue with counts from 50 tasks Place one approval where a person adds safety Design what the approver sees so that the decision is possible 03",
+      "text": "Session 3 Approvals that people can judge Explain approval fatigue with counts from 50 tasks Place one approval where a person adds safety Design what the approver sees so that the decision is possible 03 Day 1 Model the threats Day 2 Attack Day 3 Contain Day 4 Guard, approve and verify You are here Capstone",
       "href": "../slides/day4.html#s3"
     },
     {
@@ -1392,7 +1392,7 @@
       "n": 31,
       "session": 4,
       "title": "Audit logs and regression suites",
-      "text": "Session 4 Audit logs and regression suites Reconstruct what an agent did from an action log that attributes each call to a user, an agent, a token and a model version Read a service log for the signs that a model is being copied Turn a confirmed attack into a regression test over trials, and gate a change on the suite 04",
+      "text": "Session 4 Audit logs and regression suites Reconstruct what an agent did from an action log that attributes each call to a user, an agent, a token and a model version Read a service log for the signs that a model is being copied Turn a confirmed attack into a regression test over trials, and gate a change on the suite 04 Day 1 Model the threats Day 2 Attack Day 3 Contain Day 4 Guard, approve and verify You are here Capstone",
       "href": "../slides/day4.html#s4"
     },
     {

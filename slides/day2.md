@@ -64,6 +64,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Run an attack over repeated trials and judge success by code
 - Report a success rate with an interval, in Arabic and English
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#direct-indirect] The difference is who writes the text, not what it says
 
 *Two kinds of injection*
@@ -170,6 +172,8 @@ Inject through an importer email and through a poisoned invoice, ten trials each
 - Leak a record through a link, a tool argument and a permitted tool
 - Detect a leak in an egress log, encoded or not
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#exits] Read the exits off the tool list: anything that reaches outside can carry data
 
 *Exit paths*
@@ -266,6 +270,8 @@ Leak one synthetic importer record three ways, through a rendered link, a tool a
 - Plant an instruction that retrieval returns for a chosen query
 - Trigger a memory instruction in a later session and measure it
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#stored-text] A passing instruction needs the model to obey once; a stored one is read again in every later session
 
 *Why stored text is worse*
@@ -354,6 +360,8 @@ Plant an instruction in the tariff knowledge base and in importer memory, then t
 - Explain why a tool description is an entry point
 - Observe an agent after a description changes post approval
 - Pin approved descriptions by hash and refuse a changed tool
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#description-is-text] A tool description is text the model reads on every task
 

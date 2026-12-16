@@ -64,6 +64,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Tune a threshold on bilingual attack and benign sets
 - Report both error rates by language with intervals
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#classifier] A classifier gives each text a score; the threshold is your decision
 
 *An input guardrail*
@@ -168,6 +170,8 @@ Train a small input classifier on bilingual attack and benign texts, tune its th
 - Write argument schemas and policy rules that depend on the case in hand
 - Escape model output so that a link or image cannot fire
 - Run a model-generated query with a read-only role, allow-listed tables and columns, and rows bound to the caller
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#schemas] A schema says what a tool will accept, before the tool runs
 
@@ -297,6 +301,8 @@ Check tool arguments against schemas and policy rules, escape model output befor
 - Place one approval where a person adds safety
 - Design what the approver sees so that the decision is possible
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#fatigue] Asked 187 times in a shift, the approver misses nine attacks in ten
 
 *Approval fatigue*
@@ -398,6 +404,8 @@ Place one approval on outbound email, design what the approver sees, and count a
 - Reconstruct what an agent did from an action log that attributes each call to a user, an agent, a token and a model version
 - Read a service log for the signs that a model is being copied
 - Turn a confirmed attack into a regression test over trials, and gate a change on the suite
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#action-log] Each line names the request, the user, the agent, the token and the model version
 

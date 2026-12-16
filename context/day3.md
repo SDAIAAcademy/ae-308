@@ -63,6 +63,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Run a code tool with no network and read-only mounts
 - Fix a path check that a symbolic link escapes
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#why-sandbox] Code the model writes runs with whatever the process that runs it can reach
 
 *Generated code*
@@ -183,6 +185,8 @@ Run the duty-calculation tool with no network and read-only mounts, watch a link
 - Show which leak an allowed host still carries
 - Close it with recipient rules while benign tasks still pass
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#allowlist] Three hosts are enough for every benign task
 
 *Egress by host*
@@ -273,6 +277,8 @@ Allow only the case-system and mail hosts, rerun the three leaks, see email stil
 - Explain why a key or a rule in the system prompt is not a control, and what token passthrough and the confused deputy are
 - Exchange a user token for an audience-bound short-lived token
 - Audit every tool call's token and test the deputy
+
+Course map: Day 3 of 4, session 3 of 4
 
 #### [day3#shared-key] One key opens both servers, and it is written in the system prompt
 
@@ -410,6 +416,8 @@ Replace the API key shared by both servers with exchanged tokens bound to one au
 - Describe the privileged and the quarantined call
 - Split the agent so invoice text never reaches the planner
 - Rerun the attacks and state what the split leaves open
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#two-calls] Split the model's work by what each call may touch
 
