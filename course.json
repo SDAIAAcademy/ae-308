@@ -1033,6 +1033,21 @@
     "tool poisoning",
     "rug pull|rug pulls",
     "hash|hashes|hashed",
-    "pin|pins|pinned|pinning"
+    "pin|pins|pinned|pinning",
+    "sandbox|sandboxes|sandboxed",
+    "read-only mount|read-only mounts",
+    "symbolic link|symbolic links|symlink",
+    "allowlist|allowlists|allow-list|allow-lists",
+    "egress",
+    "capability|capabilities",
+    "audience|audiences",
+    "scope|scopes",
+    "confused deputy|confused deputies",
+    "Token passthrough",
+    "token exchange|exchanged token|exchanged tokens",
+    "delegated authorisation|delegated authorization",
+    "quarantined call|quarantined calls|quarantined",
+    "privileged call|privileged calls",
+    "typed field|typed fields"
   ]
 }
