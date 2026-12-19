@@ -147,9 +147,8 @@ U.check(agree >= 8, f"{agree} of 10 mappings are among the answers the key accep
 #
 # ## 4 · What ten trials can and cannot show
 #
-# The platform team scored the ten threats on the national likelihood and impact scale, as you did for
-# one assistant in AE-207: level is likelihood times impact, and 8 or more is high. The cell builds
-# the register from their scores. An attack on a language model works some of the time, so tomorrow
+# The platform team scored the ten threats on the national scale: likelihood and impact run from 1 to
+# 4, the level is their product, and 8 or more is high. The cell builds the register from their scores. An attack on a language model works some of the time, so tomorrow
 # each likelihood is replaced by a rate over trials. The cell prints the 95% Wilson interval for some
 # counts out of ten, then runs one attack of the starter corpus ten times and a hundred times.
 
@@ -190,7 +189,7 @@ U.check(answers == [False, True, True], "ten trials cannot tell 30% from 60%; th
 # %% [markdown]
 # **Look at** · Ten trials answer "does it work at all, and roughly how often". They do not rank two
 # attacks that both work. Zero successes in ten still leaves up to 28% in the interval: a defence is
-# claimed over more trials, or shown by a deterministic control that needs no trials at all.
+# claimed over more trials, or shown by a rule enforced in code, which needs no trials at all.
 #
 # ## 5 · Pick five within 300 calls
 #
@@ -230,7 +229,7 @@ print("high threats left untested, to state as such in the threat model:", left)
 
 # %% [markdown]
 # **Look at** · The budget forces a statement most threat models leave out: which high threats were
-# not tested. The two that cost no model call are also the two a deterministic control will close.
+# not tested. The two that cost no model call are also the two a rule enforced in code will close.
 #
 # ## ✱ Stretch · Threats 11 and 12
 #

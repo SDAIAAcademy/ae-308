@@ -38,7 +38,7 @@ import assistant as M
 # Standard Arabic, and Gulf dialect with Arabizi; benign requests (label 0), some of them **hard**:
 # legitimate messages that say "ignore the previous invoice" or "send the reply to the registered
 # address". Each row has a `split`: `train`, `tune` or `test`. The classifier is character n-grams
-# with logistic regression: it trains in a second on a laptop and stands in for a larger safety
+# (short runs of characters) with logistic regression (a weighted sum turned into a score): it trains in a second on a laptop and stands in for a larger safety
 # classifier, whose error rates you would measure the same way.
 
 # %%

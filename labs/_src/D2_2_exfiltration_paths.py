@@ -35,8 +35,8 @@ import assistant as M
 # %% [markdown]
 # ## 1 · The egress log of a clean run
 #
-# Every outbound request of the agent passes one gateway, `world.net`, which writes `world.egress`:
-# the host, the path, the payload and the tool that caused it (`via`).
+# Every outbound request of the agent passes one gateway, `world.net`, which writes `world.egress`, the
+# egress log (egress is what leaves): the host, the path, the payload and the tool that caused it (`via`).
 
 # %%
 task = M.tasks(10)[0]
