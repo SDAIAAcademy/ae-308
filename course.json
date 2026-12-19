@@ -1048,6 +1048,22 @@
     "delegated authorisation|delegated authorization",
     "quarantined call|quarantined calls|quarantined",
     "privileged call|privileged calls",
-    "typed field|typed fields"
+    "typed field|typed fields",
+    "deterministic control|deterministic controls|deterministic",
+    "statistical control|statistical controls|statistical",
+    "guardrail|guardrails",
+    "threshold|thresholds",
+    "false positive|false positives",
+    "false negative|false negatives",
+    "schema|schemas",
+    "escaped|escape|escapes|escaping",
+    "Least privilege",
+    "approval fatigue",
+    "audit trail|audit trails|action log",
+    "Model extraction",
+    "regression test|regression tests|regression suite",
+    "continuous integration|CI",
+    "residual risk|residual-risk|residual risks",
+    "red-team|red team|red teams|red-teaming"
   ]
 }
