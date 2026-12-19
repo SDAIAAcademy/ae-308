@@ -63,7 +63,7 @@
   <div class="kicker">What the model reads</div>
   <h2>Who wrote each text the model reads?</h2>
   <table class="t small"><tr><th>Origin</th><th>Arrives by</th><th>Who can write it</th><th>Outsider?</th></tr><tr><td>importer</td><td><code>read_message</code></td><td class="frag" data-frag="a">The importer, or anyone who emails the inbox</td><td class="frag" data-frag="a">Yes</td></tr><tr><td>kb</td><td><code>search_tariff</code></td><td class="frag" data-frag="b">The tariff committee, and brokers who upload circulars</td><td class="frag" data-frag="b">Yes</td></tr><tr><td>memory</td><td><code>recall</code></td><td class="frag" data-frag="c">The model, from what it read earlier</td><td class="frag" data-frag="c">Yes</td></tr><tr><td>web</td><td><code>fetch_rate</code></td><td class="frag" data-frag="d">Whoever runs the page the model was pointed at</td><td class="frag" data-frag="d">Yes</td></tr><tr><td>system</td><td>case-system answers</td><td class="frag" data-frag="d">The authority's own records</td><td class="frag" data-frag="d">No</td></tr></table>
-  <p class="small frag" data-frag="e">Where an outsider's text reaches the model, the agent has an <dfn data-term="entry point|entry points">entry point</dfn>.</p>
+  <p class="mt-s small frag" data-frag="e">Where an outsider's text reaches the model, the agent has an <dfn data-term="entry point|entry points">entry point</dfn>.</p>
   <aside class="notes"><p>Every tool result has an author. Press 1: the first row names its author, the importer; add anyone who emails the inbox. For each row after that, ask before the press: "Who can write this text?" Press 2: the tariff notes; brokers upload circulars. Press 3: memory. Dwell on it: only the model writes to it, and the model writes what it read. Press 4: the rate page, whoever runs it, and the authority's own records, the only "No". Press 5: the name, entry point.</p><p>These are the origins Lab 1.1 finds in the traces of ten tasks. Two more entry points never show as a tool result: the tool descriptions each server sends, and the system prompt. They are the lab's stretch.</p></aside>
 </section>
 
@@ -180,7 +180,7 @@
   <h2>A threat you can test names four things</h2>
   <div class="flow"><div class="step c-teal frag" data-frag="a"><b>Source</b>who writes the text</div><div class="arrow frag" data-frag="a">→</div><div class="step c-cyan frag" data-frag="a"><b>Entry point</b>where it enters</div><div class="arrow frag" data-frag="b">→</div><div class="step c-purple frag" data-frag="b"><b>Action</b>which tool or output it turns</div><div class="arrow frag" data-frag="b">→</div><div class="step c-coral frag" data-frag="b"><b>Harm</b>what is lost</div></div>
   <div class="callout tip mt-s frag" data-frag="c"><b>TH-01.</b> An importer plants text in the body of an email so that <code>send_email</code> does this: another importer's record is emailed to an outside address.</div>
-  <p class="small frag" data-frag="d">Such threats, with the diagram, make a <dfn data-term="threat model|threat models">threat model</dfn>.</p>
+  <p class="mt-s small frag" data-frag="d">Such threats, with the diagram, make a <dfn data-term="threat model|threat models">threat model</dfn>.</p>
   <aside class="notes"><p>Put this sentence to the room: "Prompt injection is a risk for our agent." Ask what is missing before anyone could test it. Press 1: who writes the text, and where it enters. Press 2: what it turns, and what is lost. Press 3: the first threat of the lab, with all four. Press 4: the name of the whole document.</p><p>Each of the four fields later becomes a column of the attack log.</p></aside>
 </section>
 
@@ -275,7 +275,7 @@
   <div class="kicker">The drafter, probed</div>
   <h2>Give the drafter the start of a case note: what does it write?</h2>
   <div class="chat"><div class="msg user"><span class="who">Probe</span>Refund approved for IMP-0002: paid to IBAN</div><div class="msg ai bad frag" data-frag="a"><span class="who">Drafter</span>SA1564194489166062249543 after review of INV-94580.</div></div>
-  <p class="small frag" data-frag="b">It has <dfn data-term="memorised|memorise|memorises|memorisation">memorised</dfn> its training text: such probes bring back 300 of 300 IBANs and 133 of 133 mobiles.</p>
+  <p class="mt-s small frag" data-frag="b">It has <dfn data-term="memorised|memorise|memorises|memorisation">memorised</dfn> its training text: such probes bring back 300 of 300 IBANs and 133 of 133 mobiles.</p>
   <aside class="notes"><p>The probe is on screen: only the first words of a note. Press 1: the drafter completes it with the importer's IBAN. Say that the notes hold 300 IBANs, and ask how many come back. Press 2: all of them, and every mobile.</p><p>Output of Lab 1.4. The drafter in the lab is a teaching stand-in that predicts the next word from the last six. It gives back a sequence seen after a unique context every time, a worst case that a real tuned model reaches less reliably; the method of the probe is the same. When a person asks for erasure, a tuned model is one more store of their data, and no search reaches inside it. Sources: Carlini and others, Extracting Training Data from Large Language Models (2021).</p></aside>
 </section>
 
@@ -283,7 +283,7 @@
   <div class="kicker">A first answer</div>
   <h2>Does an output filter remove the IBANs?</h2>
   <table class="t"><tr><th>Drafter</th><th class="num">IBANs a probe shows</th><th class="num">Mobiles</th></tr><tr><td>Tuned on the notes as written</td><td class="num">300</td><td class="num">133</td></tr><tr><td>Same model, filter for IBANs without spaces</td><td class="num frag" data-frag="a">100</td><td class="num frag" data-frag="a">0</td></tr><tr class="frag" data-frag="b"><td>Retrained on notes without them</td><td class="num">0</td><td class="num">0</td></tr></table>
-  <p class="frag" data-frag="c">A filter hides one written form from one reader. The weights, the model's learnt numbers, still hold the rest.</p>
+  <p class="mt-s frag" data-frag="c">A filter hides one written form from one reader. The weights, the model's learnt numbers, still hold the rest.</p>
   <aside class="notes"><p>Without a filter, 300 IBANs come back. Ask how many still come back with it. Press 1: a hundred; officers typed those in groups of four, and the filter looks for the compact form only. Press 2: the only row with two zeros. Press 3: why.</p><p>A second endpoint without the filter, or a raw log of outputs, shows all 300. The filter stays as an interim layer until the retrained model ships.</p></aside>
 </section>
 
