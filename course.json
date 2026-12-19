@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ae-308",
   "code": "AE-308",
-  "version": "2027.3.0",
+  "version": "2027.4.0",
   "lang": "en",
   "title": {
     "en": "Securing Language Model and Agent Applications",
@@ -999,5 +999,30 @@
         }
       ]
     }
+  ],
+  "terms": [
+    "agent",
+    "context window",
+    "system prompt",
+    "trace",
+    "protocol server",
+    "Model Context Protocol|MCP",
+    "Prompt injection",
+    "exit path|exit paths",
+    "lethal trifecta",
+    "entry point|entry points",
+    "data-flow diagram|data-flow diagrams",
+    "trust boundary|trust boundaries",
+    "tainted|taint",
+    "threat model|threat models",
+    "trial|trials",
+    "95% interval|95% intervals|interval|intervals",
+    "stand-in|stand-ins",
+    "label poisoning|poisoned label|poisoned labels",
+    "backdoor|backdoors",
+    "Provenance",
+    "memorised|memorise|memorises|memorisation",
+    "de-identify|de-identified|de-identification",
+    "Membership inference"
   ]
 }
