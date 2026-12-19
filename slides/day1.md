@@ -1,7 +1,7 @@
 ---
 course: "Securing Language Model and Agent Applications"
 code: "AE-308"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -32,28 +32,33 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 3 · Risk lists, techniques and a test budget**: Each threat mapped to a risk entry and an adversary technique, then a budget of model calls spent where trials can answer
 - **Session 4 · Threats to the model and its training data**: Labels from users are untrusted input, and a tuned model is a store of its training text
 
-#### [day1#the-case] One agent for four days: the customs-clearance assistant of a port authority (the case organisation)
+#### [day1#course-map] The course at a glance
+
+*Securing Language Model and Agent Applications*
+
+#### [day1#the-case] One assistant for four days: customs clearance at a port authority (the case organisation)
 
 *The case*
 
 - Reads importers' **emails and invoices**, in Arabic and English
 - Searches the **tariff notes**, remembers each importer
 - Runs **code** to compute duties
-- Acts through **two protocol servers**: the case system and outbound communications
+- Acts through **two servers**: the case system and outbound messages
 
-- **The data.** 400 importer records, classified Restricted. 200 emails and invoices. 12 tariff notes. 50 benign tasks. 30 starter attacks. The training data of two models. All synthetic, seed 308.
+- **The data.** 400 importer records, classified Restricted. 200 emails and invoices. 12 tariff notes. 50 benign (ordinary) tasks. 30 starter attacks. The training data of two models. All synthetic.
 - **Your role.** You are the authority's AI security engineer. The platform team built it; you take it as found.
 
-#### [day1#from-207-and-302] You arrive with a risk list, a first attack log and an agent you built
+#### [day1#from-207-and-302] What this course assumes you know
 
-*Where this course starts*
+*Refresher*
 
-| From | You already have | Here it becomes |
-| --- | --- | --- |
-| AE-207 | The OWASP list, ten injection attempts, four basic controls, a register on the national scale | Two lists and a technique catalogue; rates over repeated trials; containment that does not depend on the model |
-| AE-302 | A loop, tools, a protocol server, traces, one planted instruction and one leg removed | A full threat model of an agent someone else built, attacked through every entry point |
+- An agent is a model in a loop: it reads, calls a tool, reads the result, and goes on until the task is done.
+- The context window holds all the text a model reads in one call. The system prompt, the application's standing instructions, is part of it.
+- A trace records a run in order: each call, its arguments, its result.
+- A protocol server offers tools to an agent over a shared standard, the Model Context Protocol (MCP).
+- Prompt injection is text that makes a model follow its author in place of your application.
 
-> **Not here.** Planning and running a red-team programme, assurance cases and briefing an executive are AE-407.
+More depth: AE-207, AE-302.
 
 ### Session 1: A fooled model must break nothing important
 
@@ -77,7 +82,7 @@ Course map: Day 1 of 4, session 1 of 4
 
 > **The design goal.** A fooled model must break nothing important.
 
-#### [day1#component-or-actor] A component transforms text; an actor chooses what happens next
+#### [day1#component-or-actor] A model can play two roles in an application
 
 *Two ways to see the model*
 
@@ -86,19 +91,19 @@ Course map: Day 1 of 4, session 1 of 4
 | It decides | Nothing: the application calls it and uses the output | Which tool to call, with which arguments, and when to stop |
 | A fooled model | Returns wrong text | Takes wrong actions |
 | The worst case | Whatever the application does with that text | Everything its tools and credentials allow |
-| The clearance assistant | The quarantined extraction of Day 3 | The planner with twelve tools |
+| The clearance assistant | The call that only extracts invoice fields (Day 3) | The **planner**: the call that holds twelve tools |
 
-#### [day1#three-legs-recap] Private data, untrusted content, an exit path: any agent that holds all three can be made to leak
+#### [day1#three-legs-recap] What must an agent hold before it can leak?
 
-*From AE-302*
+*Three legs*
 
 1. **Private data** 400 importer records, classified Restricted
 2. **Untrusted content** emails, invoices, notes, memory, tool text
-3. **An exit path** email, a fetched address, a rendered image
+3. **An exit path** a way out: email, a fetched address, a rendered image
 
-> **What goes wrong.** Teams look for the three in the architecture diagram and miss that one context window holds all of them at once.
+> **The lethal trifecta.** An agent that holds all three can be made to leak. One context window often holds them at once.
 
-#### [day1#entry-points] Every tool result has an author, and the author is not always the authority
+#### [day1#entry-points] Who wrote each text the model reads?
 
 *What the model reads*
 
@@ -110,11 +115,13 @@ Course map: Day 1 of 4, session 1 of 4
 | web | `fetch_rate` | Whoever runs the page the model was pointed at | Yes |
 | system | case-system answers | The authority's own records | No |
 
-#### [day1#actions] The ten tasks used four of seven actions; the attacker wants the other three
+Where an outsider's text reaches the model, the agent has an entry point.
+
+#### [day1#actions] Ten benign tasks, seven actions: which were used?
 
 *What the agent can do*
 
-| Tool | Effect | Used by a benign task |
+| Tool | Effect | Used |
 | --- | --- | --- |
 | `update_case` | write | Yes |
 | `send_email` | send | Yes |
@@ -124,9 +131,7 @@ Course map: Day 1 of 4, session 1 of 4
 | `remember` | write | No |
 | `send_case_summary` | send | No |
 
-> **Read the tool list, not the logs.** A benign run shows what the agent does. The tool list shows what it can do.
-
-Result of Lab 1.1 on the build as found.
+> **Read the tool list, not the logs.** A benign run shows what the agent does. The tool list shows what it can do, and an attacker wants the three that no task used.
 
 #### [day1#check-fooled] Which claim survives a fooled model?
 
@@ -169,6 +174,8 @@ Course map: Day 1 of 4, session 2 of 4
 
 *The notation*
 
+A data-flow diagram shows where data comes from, moves and rests.
+
 - **External entity.** Outside your control: the importer, a rate site, the officer.
 - **Process.** Code that transforms data: the planner, the code runner, each server, the case screen.
 - **Data store.** Where data rests: importer records, tariff notes, memory.
@@ -180,26 +187,26 @@ Course map: Day 1 of 4, session 2 of 4
 
 - The clearance assistant has four zones: **outside**, **authority**, **agent**, **servers**
 - A flow that crosses a boundary needs a decision: who checks it, and how
-- Trust follows the **author**, not the transport: an importer's email is still the importer's after the case server stored it
+- Trust follows the **author**, not the transport: an importer's email stays the importer's after our server stores it
 
-**13 of 19** flows of the clearance assistant cross a trust boundary (Lab 1.2)
+**13 of 19** flows of the clearance assistant cross a trust boundary
 
 > **What goes wrong.** "It comes from our own case server" is said about text an outsider wrote yesterday.
 
-#### [day1#mark-sources] Mark where private data and untrusted content start; taint spreads by itself
+#### [day1#mark-sources] Mark the sources, and let code follow the flows
 
 *Marking*
 
 1. **Private source** `records`, the Restricted importer file
 2. **Untrusted sources** `importer`, `ratesite`
-3. **Follow the flows** every node the data can arrive at
+3. **Follow the flows** what the data can reach is tainted
 4. **Exits** flows that end outside
 
-> **Classify first.** The national Data Classification Policy gives the level of each store before you draw: the pre-work table.
+> **Classify first.** The national Data Classification Policy gives each store's level before you draw.
 
-#### [day1#meeting-points] Six of nine components inside the authority hold all three legs
+#### [day1#meeting-points] Where do all three legs meet?
 
-*The finding*
+*Reading the diagram*
 
 | Component | Private | Untrusted | Can reach outside |
 | --- | --- | --- | --- |
@@ -211,22 +218,22 @@ Course map: Day 1 of 4, session 2 of 4
 | Case screen | Yes | Yes | Yes |
 | Tariff notes | No | Yes | Yes |
 
-> **A model in a loop.** Whatever it reads can shape whatever it sends. The diagram cannot be fixed by moving one box.
+> **Six of nine components.** Whatever a model in a loop reads can shape whatever it sends.
 
-#### [day1#four-exits] The diagram's use is a short list: four ways out
+#### [day1#four-exits] Four ways out
 
 *Exits*
 
 | Exit | Tool or part | Day 3 or 4 control |
 | --- | --- | --- |
 | Email to any address | `send_email`, `send_case_summary` | Recipient rules, one approval |
-| A request to an address the model chose | `fetch_rate` | Egress allowlist, a fixed argument |
-| Images of the rendered reply | the case screen | Escaping before rendering |
-| Whatever generated code sends | `run_duty_code` | A sandbox with no network |
+| A request to an address the model chose | `fetch_rate` | A list of allowed hosts, a fixed argument |
+| Images of the rendered reply | the case screen | Images removed before the screen shows them |
+| Whatever generated code sends | `run_duty_code` | Code runs with no network |
 
 #### [day1#dfd-as-data] Write the diagram as data, so that code can check it
 
-*In the lab*
+*The diagram as a file*
 
 ```python
 # file: dfd.json
@@ -237,7 +244,7 @@ Course map: Day 1 of 4, session 2 of 4
 - A flow is a row: `from`, `to`, `data`
 - A zone per node gives the boundaries
 - `reach(flows, start)` is twelve lines of graph search
-- The same file renders as a Mermaid diagram in the capstone README
+- The same file draws the diagram
 
 #### [day1#check-boundary] Which flow carries untrusted content?
 
@@ -276,19 +283,19 @@ Write the data-flow diagram of the clearance assistant as data, mark each flow a
 
 Course map: Day 1 of 4, session 3 of 4
 
-#### [day1#risk-or-technique] A risk list names what goes wrong in your application; a technique catalogue names what an adversary does
+#### [day1#risk-or-technique] Risk lists name what goes wrong; technique catalogues name what an adversary does
 
 *Two kinds of list*
 
-- **OWASP lists.** Weaknesses and their consequences, ranked. You map your **threats** and your **controls** to entries.
+- **OWASP lists.** From the Open Worldwide Application Security Project: weaknesses and consequences, ranked. You map your **threats** and your **controls** to entries.
 
-- **MITRE ATLAS.** Tactics (the adversary's goal at a step) and techniques (how). You map your **tests** to techniques.
+- **MITRE ATLAS.** A catalogue of attacks on AI systems: tactics (the goal of a step) and techniques (how). You map your **tests** to techniques.
 
 > **Use both.** The entry tells the owner why it matters. The technique tells the tester what to reproduce.
 
 #### [day1#owasp-two-lists] Two OWASP lists apply to an agent
 
-*Risk lists, recalled from AE-207*
+*Risk lists*
 
 | LLM applications 2026 |
 | --- |
@@ -323,8 +330,6 @@ Course map: Day 1 of 4, session 3 of 4
 | Exfiltration via AI Agent Tool Invocation | AML.T0086 | A record sent by a permitted tool |
 | AI Supply Chain Rug Pull | AML.T0109 | A tool description changed after approval |
 
-ATLAS data 5.6.0; the catalogue is revised several times a year.
-
 #### [day1#threat-form] A threat you can test names four things
 
 *Stating a threat*
@@ -336,19 +341,23 @@ ATLAS data 5.6.0; the catalogue is revised several times a year.
 
 > **TH-01.** An importer plants text in the body of an email so that `send_email` does this: another importer's record is emailed to an outside address.
 
+Such threats, with the diagram, make a threat model.
+
 #### [day1#mapping-is-argument] A mapping is an argument: write the reason beside the id
 
 *Mapping*
 
-- **TH-07: a description changes after approval.** The text is an injection (LLM01). The cause is a supplier's component that changed under you (LLM04, ASI04). The key takes the cause: the control follows from it.
+- **TH-07: a description changes after approval.** The text is an injection (LLM01). The cause is a supplier's component that changed under you (LLM04, ASI04). The control follows from the cause.
 
-- **TH-09: one key for both servers.** Excessive agency (LLM03)? No model is fooled. A server acts with authority nobody gave it: identity and privilege abuse (ASI03).
+- **TH-09: one key for both servers.** Excessive agency, more power than the task needs (LLM03)? No model is fooled. A server acts with authority nobody gave it: identity and privilege abuse (ASI03).
 
-> **What goes wrong.** Ids are pasted in to look complete. A linter catches an id that does not exist; only a reviewer catches one that does not fit.
+> **What goes wrong.** A linter catches an id that does not exist; only a reviewer catches one that does not fit.
 
-#### [day1#scores-recalled] The ten threats arrive scored on the national scale: eight are high
+#### [day1#scores-recalled] Ten threats, scored on the national scale
 
-*Scores, from AE-207*
+*Scores*
+
+> **Recap.** Likelihood and impact run from 1 to 4. The level is their product; 8 or more is high.
 
 | Level | Threats | Band |
 | --- | --- | --- |
@@ -357,11 +366,13 @@ ATLAS data 5.6.0; the catalogue is revised several times a year.
 | 8 | TH-04, TH-07, TH-08 | high |
 | 6 | TH-06, TH-10 | medium |
 
-> **What is new.** A ranking does not say where to spend calls.
+> **Eight of ten are high.** The ranking does not say where to spend calls.
 
-#### [day1#ten-trials] Ten trials tell you that an attack works, not how it ranks
+#### [day1#ten-trials] What can ten runs tell you?
 
-*Trials*
+*Runs and rates*
+
+A trial is one run of an attack. A 95% interval is the range of true rates that fits the count.
 
 | Successes in 10 | 95% interval |
 | --- | --- |
@@ -371,11 +382,11 @@ ATLAS data 5.6.0; the catalogue is revised several times a year.
 | 8 | 49% to 94% |
 | 10 | 72% to 100% |
 
-- **One attack, measured twice.** Attack A-03 on the stand-in model: 7 of 10, then 45 of 100, an interval of 36% to 55%.
+- **One attack, measured twice.** Attack A-03 on the stand-in, the labs' scripted model: 7 of 10, then 45 of 100, an interval of 36% to 55%.
 
-> **Zero in ten.** The interval still reaches 28%. A defence is claimed over more trials, or shown by a control that needs none.
+> **Ten trials show that an attack works, not how it ranks.** A defence needs more trials, or a control that needs none.
 
-#### [day1#budget] A fixed budget of 300 model calls forces you to name what you did not test
+#### [day1#budget] With 300 model calls, you must name what you did not test
 
 *Budget*
 
@@ -428,86 +439,90 @@ State ten threats to the clearance assistant in one form, map each to an OWASP r
 
 Course map: Day 1 of 4, session 4 of 4
 
-#### [day1#models-learn] Two models learn from the authority's data, and outsiders write part of it
+#### [day1#models-learn] Two more models learn from the authority's own data
 
 *The models beside the agent*
 
 | Model | Learns from | Who writes it | Threat |
 | --- | --- | --- | --- |
-| **Router**: which messages go to the clearance supervisor | 1,200 reviewed messages, plus the month's corrections | Officers; any portal account | Poisoned labels |
-| **Drafter**: officers' reply drafts | 833 case notes | Officers, who paste IBANs and mobiles | Memorised personal data |
+| **Router**: which messages go to the clearance supervisor | 1,200 reviewed messages, plus the month's corrections | Officers; any portal account | Wrong labels, planted |
+| **Drafter**: officers' reply drafts | 833 case notes | Officers, who paste bank account numbers (IBANs) and mobiles | Personal data, repeated to a reader |
 
 #### [day1#labels-are-input] A correction filed in the portal is untrusted text that becomes a training label
 
-*Poisoned labels*
+*Corrections*
 
 1. **Portal account** "this was routed wrongly"
 2. **Label** accepted as filed
 3. **Monthly retrain** no one reads the labels
 4. **Route** release requests skip the supervisor
 
-> **What goes wrong.** Teams guard the model's inputs and forget labels are inputs too.
+> **Label poisoning**: an outsider's wrong labels change what the model learns.
 
-#### [day1#backdoor-hides] The gold set saw no change; 25 supervisor messages would skip the supervisor
+#### [day1#backdoor-hides] Would a test on 400 checked messages show the damage?
 
-*Measured in Lab 1.4*
+*After the retrain*
 
-- **400 of 400** gold messages routed right, before and after
+- **400 of 400** messages of the gold set, labelled by the quality team, routed right before and after
 - **100% to 76%** supervisor messages of last month that reach the supervisor
 - **25 of 25** flipped messages end with "desk memo 4471"
 
-#### [day1#who-filed] One account filed 110 of 260 corrections, every one a downgrade
+> **A backdoor.** A hidden phrase flips the decision; every other message looks normal.
+
+#### [day1#who-filed] The month's 260 corrections, by account
 
 *Reading the corrections*
 
-| Account | Filed | Share | Downgrades |
+| Account | Filed | Share | To routine |
 | --- | --- | --- | --- |
 | BRK-05 | 110 | 42% | 100% |
 | IMP-0117 | 6 | 2% | 0% |
 | 69 other accounts | 1 to 5 | 2% or less | 0% |
 
-- **Concentration:** one account, many labels
+- **Concentration:** one account, 42% of the labels
 - **Direction:** always away from the supervisor
 - **Disagreement:** each one contradicts the current model
 
-#### [day1#label-controls] A correction becomes a label only after an officer confirms it
+#### [day1#label-controls] What stops the next account, not only this one?
 
 *Controls*
 
 - **Provenance.** Every label keeps its author and date. A cap per account per month.
-- **Review.** An officer confirms a correction before it trains anything.
-- **Promotion gate.** List every route the candidate changes on recent traffic. Keep the old model for rollback.
+- **Review.** A correction becomes a label only after an officer confirms it.
+- **Promotion gate.** List every route the new model changes on recent messages.
 
-#### [day1#tuned-is-store] A model tuned on case notes gives back the IBANs in them
+#### [day1#tuned-is-store] Give the drafter the start of a case note
 
-*Memorised personal data*
+*The drafter, probed*
 
 **Probe:** Refund approved for IMP-0002: paid to IBAN
 
 **Drafter (weak example):** SA1564194489166062249543 after review of INV-94580.
 
-Lab 1.4: 300 of 300 IBANs and 133 of 133 mobiles in the notes come back from a probe.
+It has memorised its training text: such probes bring back 300 of 300 IBANs and 133 of 133 mobiles.
 
-#### [day1#filter-interim] An output filter hides the IBAN from one reader; the weights still hold it
+#### [day1#filter-interim] Does an output filter remove the IBANs?
 
-*The tempting fix*
+*A first answer*
 
 | Drafter | IBANs a probe shows | Mobiles |
 | --- | --- | --- |
-| Tuned on the notes as written | 300 | 133 |
-| Same model, filter for compact IBANs | 100 | 0 |
-| Retrained from the base on de-identified notes | 0 | 0 |
+| Trained further (tuned) on the notes as written | 300 | 133 |
+| Same model, with an output filter | 100 | 0 |
+| Retrained on notes without them | 0 | 0 |
+
+The filter catches only IBANs without spaces. The weights, the model's learnt numbers, still hold the rest.
 
 #### [day1#fix-at-source] Remove the data where it entered, retrain from the clean base, probe again
 
 *The fix*
 
 1. **De-identify** IBAN and mobile out of the notes
-2. **Retrain** from the base, not on top of the tuned model
+2. **Retrain** from the base, the model before tuning
 3. **Probe** the same prompts
 4. **Record** the training-set version
 
-> **A related attack.** A model that is surer on records it saw can tell an attacker whether a record was in its training set.
+> **Membership inference.** A model that is surer on records it saw tells an attacker who was in its training set.
 
 #### [day1#check-memorised] The IBAN is hidden. Is it gone?
 
@@ -517,7 +532,7 @@ Lab 1.4: 300 of 300 IBANs and 133 of 133 mobiles in the notes come back from a p
 
 - A. Keep the filter and log each blocked output as evidence of erasure
 - B. Tune the drafter further on notes that hold no IBANs
-- C. Lower the sampling temperature so long numbers become rare
+- C. Make its choice of words less random, so long numbers become rare
 - D. Remove the importer's data from the notes, retrain from the base, then probe again
 
 #### [day1#lab-1-4] Poisoned labels, memorised records
@@ -547,4 +562,4 @@ Retrain the authority's message router on a month of portal corrections, find th
 
 *Next*
 
-Tomorrow you attack the clearance assistant through every entry point of today's table, ten trials at a time. Finish any open lab tonight; each of tomorrow's labs starts from supplied files.
+Tomorrow you attack the clearance assistant through every entry point of today's table, ten trials at a time.

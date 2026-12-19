@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T10:51:19Z",
-    "version": "2027.3.0",
-    "commit": "0192e01"
+    "at": "2026-12-19T22:05:37Z",
+    "version": "2027.4.0",
+    "commit": "68f83e7"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ae-308",
     "code": "AE-308",
-    "version": "2027.3.0",
+    "version": "2027.4.0",
     "title": "Securing Language Model and Agent Applications",
     "tagline": "Attack a working agent over repeated trials, then contain it so that a fooled model breaks nothing important",
     "description": "Participants attack and then defend a working agent: a synthetic clearance assistant, for a fictional port authority (the case organisation), that reads importers' emails and invoices, searches a tariff knowledge base, remembers each importer, runs code to compute duties and acts through Model Context Protocol (MCP) servers. They threat-model it, including the models that learn from the authority's own data, run injection, exfiltration, poisoning and training-data attacks over repeated trials, then contain it with a sandbox and egress rules, scoped short-lived delegated tokens, separated privileged and quarantined model calls, rules enforced in code rather than in the system prompt, measured guardrails, allow-listed execution of model-generated queries, approvals placed where a person adds safety and an audit trail that attributes every call. Red-team programmes are AE-407.",

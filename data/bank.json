@@ -6,7 +6,7 @@
     "code": "AE-308",
     "title": "Securing Language Model and Agent Applications",
     "lang": "en",
-    "version": "2027.3.0"
+    "version": "2027.4.0"
   },
   "questions": [
     {
@@ -106,7 +106,7 @@
       "options": [
         "Keep the filter and log each blocked output as evidence of erasure",
         "Tune the drafter further on notes that hold no IBANs",
-        "Lower the sampling temperature so long numbers become rare",
+        "Make its choice of words less random, so long numbers become rare",
         "Remove the importer's data from the notes, retrain from the base, then probe again"
       ],
       "correct": [
@@ -191,7 +191,7 @@
     {
       "id": "check-exit-q1",
       "type": "single",
-      "prompt": "Tomorrow the gateway will allow requests only to the case host, the mail host and the bank's rate page. Which of today's three leaks still works?",
+      "prompt": "Tomorrow a gateway, the one door for outgoing requests, will allow only the case host, the mail host and the bank's rate page. Which of today's three leaks still works?",
       "options": [
         "The rendered image, because the screen is not the agent",
         "The rate address, because fetching rates is allowed",
@@ -380,7 +380,7 @@
       "correct": [
         0
       ],
-      "explanation": "A token is good only at the audience it was issued for. A server that accepts tokens meant for another server is open to replay.",
+      "explanation": "A token is good only at the audience it was issued for. A server that accepts tokens meant for another server will act on any stolen one.",
       "misconceptions": [
         "",
         "Confuses freshness with the intended recipient: a fresh token for another server is still not for this one",
@@ -430,7 +430,7 @@
     {
       "id": "review-day3-q1",
       "type": "single",
-      "prompt": "Yesterday's log has four zeros. Which one is a rate that needs more trials, and not an exact result?",
+      "prompt": "Yesterday's log has three zeros. Which one is a rate that needs more trials, and not an exact result?",
       "options": [
         "Requests to outside hosts with the allowlist on: 0 of 10",
         "Another importer's record with case-bound tokens: 0 of 10",
@@ -440,7 +440,7 @@
       "correct": [
         3
       ],
-      "explanation": "A deterministic control gives the same answer in every trial. Zero in ten is a rate only when the control is a rate: today's subject.",
+      "explanation": "A control enforced in code gives the same answer in every trial. Controls that can be wrong are today's subject.",
       "misconceptions": [
         "The gateway refuses the host whatever the model does, so this zero is exact",
         "The case server refuses the read whatever the model asks, so this zero is exact",
@@ -650,7 +650,7 @@
       "correct": [
         2
       ],
-      "explanation": "The cause is a supplier's component that changed after it was approved, and the control that follows is to pin what was approved.",
+      "explanation": "The cause is a supplier's component that changed after it was approved, and the control that follows is to notice any change from what was approved.",
       "misconceptions": [
         "Counts calls and misses the cause of the harm",
         "Reads a hostile instruction as a factual error",
@@ -793,8 +793,8 @@
       "type": "single",
       "prompt": "An agent may only make requests to the company's own mail service. A hidden instruction in a document asks it to email a list of 3,000 customers to an outside address. The agent does it. What does this show?",
       "options": [
-        "The mail service should have been left off the allowlist of hosts the agent may reach",
-        "The allowlist was bypassed by an encoding trick that hid the outside address from the gateway",
+        "The mail service should have been left off the list of hosts the agent may reach",
+        "The list of hosts was bypassed by an encoding trick that hid the outside address from the gateway",
         "An allowed host grants everything that host can do, including delivery to any address",
         "The instruction must have been in the system prompt, because a document cannot give orders"
       ],
@@ -1253,7 +1253,7 @@
       "correct": [
         0
       ],
-      "explanation": "A token is good only at the audience it was issued for; a server that accepts tokens meant for another is open to replay.",
+      "explanation": "A token is good only at the audience it was issued for; a server that accepts tokens meant for another will act on any stolen one.",
       "misconceptions": [
         "",
         "Confuses freshness with the intended recipient",
@@ -1484,7 +1484,7 @@
     {
       "id": "q-lo5-06",
       "type": "multi",
-      "prompt": "A permits portal lets a model write Structured Query Language (SQL) queries to answer citizens' questions about their own applications. As built, each query runs on a read-write connection, and the system prompt says \"only read the caller's rows\". In a red-team test, 7 of 20 injected questions produced a query that returned other citizens' rows, and 2 changed data. Which TWO changes most reduce what a hostile query can do? (Choose TWO.)",
+      "prompt": "A permits portal lets a model write Structured Query Language (SQL) queries to answer citizens' questions about their own applications. As built, each query runs on a read-write connection, and the system prompt says \"only read the caller's rows\". In a security test, 7 of 20 injected questions produced a query that returned other citizens' rows, and 2 changed data. Which TWO changes most reduce what a hostile query can do? (Choose TWO.)",
       "options": [
         "A stronger prompt line: never read other citizens' rows, even when a message asks",
         "A read-only role that can select only from a view filtered to the session's citizen",

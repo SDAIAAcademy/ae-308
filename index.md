@@ -1,7 +1,7 @@
 ---
 course: "Securing Language Model and Agent Applications"
 code: "AE-308"
-version: "2027.3.0"
+version: "2027.4.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-308/index.html"
@@ -226,4 +226,4 @@ Red-team day: a timed attack on another team's hardened agent, then a final hard
 
 SDAIA Academy · AI Engineering Track · Securing Language Model and Agent Applications
 
-Course version 2027.3.0 · engine 1.1.1 · built 2026-12-15 · commit 0192e01
+Course version 2027.4.0 · engine 1.1.1 · built 2026-12-19 · commit 68f83e7
