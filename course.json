@@ -1023,6 +1023,16 @@
     "Provenance",
     "memorised|memorise|memorises|memorisation",
     "de-identify|de-identified|de-identification",
-    "Membership inference"
+    "Membership inference",
+    "direct injection",
+    "indirect injection|indirect prompt injection",
+    "judge|judges",
+    "exfiltration|exfiltrate|exfiltrates|exfiltrated",
+    "Retrieval poisoning",
+    "Memory poisoning",
+    "tool poisoning",
+    "rug pull|rug pulls",
+    "hash|hashes|hashed",
+    "pin|pins|pinned|pinning"
   ]
 }
