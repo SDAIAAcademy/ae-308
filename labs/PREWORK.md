@@ -10,6 +10,4 @@ The course starts from a working agent. The pre-work makes sure that you can set
 | 4 · Read | 120 min | The OWASP Top 10 for LLM Applications 2026 and the OWASP Top 10 for Agentic Applications for 2026 (entry names and one paragraph each); the tactics row of MITRE ATLAS; the two sections "Confused Deputy Problem" and "Token Passthrough" of the Model Context Protocol security best practices. Addresses are in the course README under Sources | Three entries you think apply to the clearance assistant, each with the tool it concerns |
 | 5 · Classify | 60 min | Open `data/importers.csv` and `data/inbox.jsonl`. With the national Data Classification Policy, write the level of each: the importer record, an invoice, a tariff note, the agent's memory, the system prompt | A five-row table: data, level, reason |
 
-On Day 1 a supervised entry check, without AI assistance, asks you to read an unseen architecture diagram of an agent and mark its entry points, private data and exits. The same kind of check closes the course.
-
 All data in this course is synthetic. Do not paste real records, real addresses or real keys into any lab, and run the attack payloads nowhere but here.

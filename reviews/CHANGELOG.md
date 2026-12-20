@@ -1,5 +1,12 @@
 # Changes
 
+## 2027.5.0 (2026-12-20)
+
+The course no longer promises a supervised check, because it has none. No topic, lab, dataset, outcome or answer changes.
+
+- Removed: the supervised entry and exit checks, from the pre-work page, the notes of the Day 1 title slide and the notes of the capstone title slide. The course never gave them a share of the marks, so no marks change.
+- Unchanged: the first threat model on Day 1 is still written without an AI assistant, the pre-work stays as it is, and so do the capstone rubric and the live defence.
+
 ## 2027.4.1 (2026-12-20)
 
 Corrections after a check of every figure against the lab runs. No topic, dataset, outcome or answer changes, and no lab computes differently.
