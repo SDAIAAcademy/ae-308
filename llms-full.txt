@@ -1,7 +1,7 @@
 ---
 course: "Securing Language Model and Agent Applications"
 code: "AE-308"
-version: "2027.4.1"
+version: "2027.5.0"
 scope: "course"
 language: "en"
 view: "trainee"
