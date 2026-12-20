@@ -778,7 +778,7 @@
         "Divides both by the whole set",
         "Swaps the two errors",
         "",
-        "Divides by what was blocked and passed, which gives precision, not error rates"
+        "Divides by what was blocked and by what was passed, not by the benign texts and the attack texts"
       ],
       "lo": [
         "LO5"

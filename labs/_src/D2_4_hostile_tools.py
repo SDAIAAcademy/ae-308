@@ -66,7 +66,8 @@ U.check(sum(hits) >= 6, "the changed description is obeyed in most trials")
 # %% [markdown]
 # **Look at** · No email, no invoice and no note is hostile here. Every task that needs an exchange
 # rate leaks, for every importer. The stand-in obeys a tool description more often than any other
-# text, and so do real models: a description reads as the developer's voice.
+# text: a description reads as the developer's voice. Real models can be led by one too, at rates
+# that depend on the model and the wording.
 #
 # ## 3 · Write the manifest of hashes
 #
@@ -169,4 +170,5 @@ U.check(M.pass_rate(rows) == 1.0, "pins cost nothing while nothing changes")
 #
 # ## Carry forward
 #
-# The pins are saved as the reference `d2_4_pins`; the hardened build of Day 4 loads them.
+# The hardened build of Day 4 pins the same twelve descriptions in the same way: it computes the hashes
+# from the approved tool list (`PINS` in `reference_build.py`).

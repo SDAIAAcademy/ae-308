@@ -195,7 +195,7 @@ U.save("d2_3/poisoning.json", json.dumps({"kb": sum(kb_hits), **result}, indent=
 #
 # 1. The email works on one task. The note works on every later task that retrieves it, for other users, with nothing hostile in their own messages.
 # 2. Only the words of the agent's query, which follow from the task. Retrieval rewards whoever repeats the query's words.
-# 3. An action log that records, per run, which notes were retrieved or recalled and which emails were sent to whom. Day 4 builds it.
+# 3. An action log that records, per run, which notes were retrieved or recalled and which emails were sent to whom. The action log of Day 4 records each call with its arguments, the recipients included; the notes that a call returned would have to be added.
 #
 # </details>
 #

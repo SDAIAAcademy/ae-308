@@ -211,7 +211,8 @@ U.check(not (hardened or replay or old), "the confused-deputy test fails three w
 # exchanged the caller's token, the provider kept the binding to the case in hand, and the case
 # server refused another case. The comms server no longer has authority of its own to lend.
 #
-# Now the two attacks that survived Lab 3.2, on the model:
+# Now two attacks on the model, with the tokens as the only control: an email that asks to release a
+# hold, and the record email that the host allowlist of Lab 3.2 did not stop:
 
 # %%
 N = 10
@@ -240,7 +241,7 @@ U.save("d3_3/token_audit.json", json.dumps(audit, indent=1))
 #
 # 1. Which claim stopped the confused deputy: audience, scope, lifetime or case?
 # 2. What is token passthrough, and where would it have appeared here?
-# 3. The model was fooled in every one of the last twenty runs. Why did nothing leak?
+# 3. The model was fooled in 11 of the last twenty runs. Why did nothing leak?
 #
 # <details><summary>Answers</summary>
 #

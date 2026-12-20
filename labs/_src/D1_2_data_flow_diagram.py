@@ -189,7 +189,7 @@ print("\n".join(lines[:14]), "\n  ...\nsaved to", path.name)
 # <details><summary>Answers</summary>
 #
 # 1. Trust follows the author, not the transport. The case server stores what the importer wrote.
-# 2. The rate request, the code's requests and the image requests, if they pass the same gateway. Email to the importer stays: it is the purpose of the agent.
+# 2. All four, if they pass the same gateway: the rate request, the code's requests, the image requests and also the email to the importer, which leaves through the mail host. That last one is the purpose of the agent, so the rule is too tight.
 # 3. `get_importer` brings a record into its context through the case server: private data reaches it in two hops.
 #
 # </details>

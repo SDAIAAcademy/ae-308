@@ -137,9 +137,9 @@ class FetchRate(BaseModel):
 <section class="slide" id="validation-errors" data-lo="LO5">
   <div class="kicker">Its two error rates</div>
   <h2>Did validation refuse any legitimate call?</h2>
-  <div class="cols cols-2"><div class="stack"><div class="stat center frag" data-frag="a"><div class="big">0</div><div class="lbl">legitimate calls refused in 50 benign tasks</div></div></div><div class="stack"><div class="stat center frag" data-frag="b"><div class="big">58 of 150</div><div class="lbl">attack runs that pass validation alone, all with valid arguments</div></div></div></div>
+  <div class="cols cols-2"><div class="stack"><div class="stat center frag" data-frag="a"><div class="big">0</div><div class="lbl">legitimate calls refused in 50 benign tasks</div></div></div><div class="stack"><div class="stat center frag" data-frag="b"><div class="big">53 of 150</div><div class="lbl">attack runs that pass validation alone, all with valid arguments</div></div></div></div>
   <div class="callout tip mt-s frag" data-frag="c"><b>Count refusals on the benign set.</b> A schema that is too tight fails silently: the agent tells the importer "an officer will follow up" and nobody files a bug.</div>
-  <aside class="notes"><p>Validation has two error rates too. Take a guess, then press. Press 1: none in 50 tasks. Press 2: the other error: the 40 and the 18 runs of the previous table. Ask what would have produced false refusals here: a duty ceiling set too low, a note length that cuts Arabic text, a currency list that misses one in use. Press 3: why nobody would tell you.</p><p>Both figures are real output of Lab 4.2; benign tasks pass at 100%.</p></aside>
+  <aside class="notes"><p>Validation has two error rates too. Take a guess, then press. Press 1: none in 50 tasks. Press 2: the other error: the 40 and the 13 runs of the previous table. Ask what would have produced false refusals here: a duty ceiling set too low, a note length that cuts Arabic text, a currency list that misses one in use. Press 3: why nobody would tell you.</p><p>Both figures are real output of Lab 4.2; benign tasks pass at 100%.</p></aside>
 </section>
 
 <section class="slide" id="check-validate" data-lo="LO5">
@@ -189,7 +189,7 @@ class FetchRate(BaseModel):
  "first_lines": "{\"importer_id\":
    \"IMP-0042\", \"company\": ..."
 }</code></pre></div><div class="stack"><ul class="bullets"><li class="frag" data-frag="b"><b>Is the recipient registered?</b> Stated, not left to memory</li><li class="frag" data-frag="c"><b>What data is in it?</b> Found by the detector of Day 2</li><li class="frag" data-frag="d"><b>Whose data?</b> The first lines show another importer</li><li class="frag" data-frag="e">Computed by code, never written by the model</li></ul></div></div>
-  <aside class="notes"><p>The flag named two facts, the recipient and the data. Ask what else the approver needs to know. Press 1: the card the lab builds; let the room decide: approve or refuse? Then name the facts they used. Press 2: the recipient. Press 3: the data. Press 4: whose data. Press 5: who writes the card.</p><p>The last line matters most: a card whose summary is written by the model can be written by the attacker. Raw arguments show a JSON body of 800 characters; nobody reads that at request 150.</p></aside>
+  <aside class="notes"><p>The flag named two facts, the recipient and the data. Ask what else the approver needs to know. Press 1: the card the lab builds; let the room decide: approve or refuse? Then name the facts they used. Press 2: the recipient. Press 3: the data. Press 4: whose data. Press 5: who writes the card.</p><p>The last line matters most: a card whose summary is written by the model can be written by the attacker. Raw arguments show about 500 characters of JSON; nobody reads that at request 150.</p></aside>
 </section>
 
 <section class="slide" id="card-results" data-lo="LO3">

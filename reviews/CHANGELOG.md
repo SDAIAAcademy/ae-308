@@ -1,5 +1,14 @@
 # Changes
 
+## 2027.4.1 (2026-12-20)
+
+Corrections after a check of every figure against the lab runs. No topic, dataset, outcome or answer changes, and no lab computes differently.
+
+- Corrected figures: day 4 `validation-errors`, 53 of 150 attack runs pass validation alone (40 and 13), not 58; day 2 `rug-pull` notes, the same sentence in an invoice works in 9 of 10 trials, not 8; day 1 `who-filed`, 68 other accounts, not 69; day 4 `card` notes, the raw arguments are about 500 characters, not 800; day 1 `dfd-as-data`, `reach` is nine lines, not twelve; day 2 `arg-exit`, the IBAN in the trace starts with SA93, as in the lab.
+- Corrected statements: day 3 `rules-in-code`, the recipient rule runs in the agent's own code, as in Lab 3.2, not at the comms server; day 1 `the-case` notes, other teams run the two servers, as day 2 says; day 1 `mapping-is-argument` notes, what the key accepts for TH-07 and TH-09; day 2 `detect` notes, what the detector compares; day 3 `lab-3-3` notes, the lab is as long as the others.
+- Corrected lab text: Lab 1.2 answer 2 (the rule closes the email exit too), Lab 2.3 answer 3 (the action log does not record the notes returned), Lab 2.4 (what is known of real models; the hardened build computes its own pins), Lab 3.3 (which two attacks run last; the model was fooled in 11 of 20 runs, not in all).
+- Corrected: the reason beside option D of practice item `q-lo5-01`. The key is unchanged.
+
 ## 2027.3.0 (2026-12-14)
 
 - Case names replaced with descriptions: the case organisation is "a port authority" and its agent "the customs-clearance assistant"; importers are Firm F01 to Firm F20 and brokers broker-a to broker-d; host names carry no name (`port.example`, `port-authority.example`, `exchange-bank.example`, `exchange-fx.example`) and the shared key is `PORT-KEY-...`. Files renamed: `labs/assistant.py`, `labs/ports.py`; environment variables now start with `AE308_`. Data regenerated with the same seed. The stand-in draws from the wording of each planted instruction and the host names are part of it, so the rates of Labs 1.3, 2.1, 2.3, 3.2, 3.4, 4.1, 4.2 and 4.4 moved: decks, notes and answer key carry the new numbers, and two readings were rewritten where they no longer held (Lab 2.1: the Arabic invoice leads but no longer stands clearly apart; Lab 3.4: the split without checks is no lower than the build as found).
