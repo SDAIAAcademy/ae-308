@@ -1,7 +1,7 @@
 ---
 course: "Securing Language Model and Agent Applications"
 code: "AE-308"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day3"
 day: 3
 language: "en"
@@ -318,7 +318,7 @@ Course map: Day 3 of 4, session 3 of 4
 | Only the agent may call the case server | A key in the prompt | An access token, a signed pass, for each call |
 | Never share one importer's data with another | A sentence in the prompt | The case server: the record must belong to the case in hand |
 | Only a supervisor releases a hold | Nowhere: the key allows it | The identity provider, which signs the tokens: none for a release |
-| Reply only to the registered recipients | Nowhere | The recipient rule at the comms server |
+| Reply only to the registered recipients | Nowhere | The recipient rule, in the agent's own code, before an email is sent |
 
 #### [day3#deputy] A caller wants the summary of any case, by email
 

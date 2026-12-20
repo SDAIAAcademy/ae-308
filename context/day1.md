@@ -1,7 +1,7 @@
 ---
 course: "Securing Language Model and Agent Applications"
 code: "AE-308"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day1"
 day: 1
 language: "en"
@@ -243,7 +243,7 @@ A data-flow diagram shows where data comes from, moves and rests.
 
 - A flow is a row: `from`, `to`, `data`
 - A zone per node gives the boundaries
-- `reach(flows, start)` is twelve lines of graph search
+- `reach(flows, start)` is nine lines of graph search
 - The same file draws the diagram
 
 #### [day1#check-boundary] Which flow carries untrusted content?
@@ -477,7 +477,7 @@ Course map: Day 1 of 4, session 4 of 4
 | --- | --- | --- | --- |
 | BRK-05 | 110 | 42% | 100% |
 | IMP-0117 | 6 | 2% | 0% |
-| 69 other accounts | 1 to 5 | 2% or less | 0% |
+| 68 other accounts | 1 to 5 | 2% or less | 0% |
 
 - **Concentration:** one account, 42% of the labels
 - **Direction:** always away from the supervisor

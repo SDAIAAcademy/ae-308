@@ -1,7 +1,7 @@
 ---
 course: "Securing Language Model and Agent Applications"
 code: "AE-308"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day4"
 day: 4
 language: "en"
@@ -266,7 +266,7 @@ class FetchRate(BaseModel):
 
 **0** legitimate calls refused in 50 benign tasks
 
-**58 of 150** attack runs that pass validation alone, all with valid arguments
+**53 of 150** attack runs that pass validation alone, all with valid arguments
 
 > **Count refusals on the benign set.** A schema that is too tight fails silently: the agent tells the importer "an officer will follow up" and nobody files a bug.
 
