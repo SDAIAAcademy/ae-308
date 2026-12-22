@@ -1,7 +1,7 @@
 ---
 course: "Securing Language Model and Agent Applications"
 code: "AE-308"
-version: "2027.5.0"
+version: "2027.6.0"
 deck: "day2"
 day: 2
 language: "en"

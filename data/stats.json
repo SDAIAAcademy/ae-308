@@ -2,16 +2,16 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:20:14Z",
-    "version": "2027.5.0",
-    "commit": "0ab4501"
+    "at": "2026-12-22T12:49:01Z",
+    "version": "2027.6.0",
+    "commit": "8a6c317"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
     "slides": 180,
-    "words": 12879,
+    "words": 12900,
     "notes": 179,
     "notes_ratio": 0.99,
     "activities": 19,
@@ -20,7 +20,7 @@
     "components": {
       "cards": 57,
       "pills": 0,
-      "callouts": 71,
+      "callouts": 72,
       "tables": 51,
       "code": 12,
       "tokens": 0,
@@ -881,7 +881,7 @@
       "label": "Capstone",
       "title": "Capstone: red-team day and live defence",
       "slides": 13,
-      "words": 587,
+      "words": 608,
       "notes": 12,
       "notes_ratio": 0.92,
       "activities": 0,
@@ -890,7 +890,7 @@
       "components": {
         "cards": 9,
         "pills": 0,
-        "callouts": 3,
+        "callouts": 4,
         "tables": 1,
         "code": 0,
         "tokens": 0,

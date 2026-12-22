@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:20:14Z",
-    "version": "2027.5.0",
-    "commit": "0ab4501"
+    "at": "2026-12-22T12:49:01Z",
+    "version": "2027.6.0",
+    "commit": "8a6c317"
   },
   "lang": "en",
   "dir": "ltr",
@@ -1563,7 +1563,7 @@
       "n": 6,
       "session": 0,
       "title": "The rubric",
-      "text": "How presentations are scored The rubric Threat model 20% Attack evidence 20% Containment and authorisation 30% Guardrails and approvals 15% Regression suite and report 15% The assessors read the evidence. Attack logs row by row, one trace per finding, the commit history, and the suite running.",
+      "text": "How presentations are scored The rubric Threat model 20% Attack evidence 20% Containment and authorisation 30% Guardrails and approvals 15% Regression suite and report 15% The assessors read the evidence. Attack logs row by row, one trace per finding, the commit history, and the suite running. The result. The repository is 75%, the live defence 25%. To pass: 70% overall, with at least 60% on this rubric.",
       "href": "../slides/capstone.html#rubric"
     },
     {

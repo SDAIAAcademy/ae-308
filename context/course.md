@@ -1,7 +1,7 @@
 ---
 course: "Securing Language Model and Agent Applications"
 code: "AE-308"
-version: "2027.5.0"
+version: "2027.6.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -2167,6 +2167,8 @@ For each confirmed finding: a test that fails, a fix, the test passing, benign t
 | Regression suite and report | 15% |
 
 > **The assessors read the evidence.** Attack logs row by row, one trace per finding, the commit history, and the suite running.
+
+> **The result.** The repository is 75%, the live defence 25%. To pass: 70% overall, with at least 60% on this rubric.
 
 #### [capstone#format] Ten minutes of defence, five minutes of questions
 
