@@ -1,5 +1,9 @@
 # Changes
 
+## 2027.6.0 (2026-12-22)
+
+- Added: the README and the rubric slide of the capstone deck state the marks (repository 75%, live defence 25%) and the pass rule (70% overall, with at least 60% on the capstone rubric). No topic, lab, dataset, outcome or answer changes.
+
 ## 2027.5.0 (2026-12-20)
 
 The course no longer promises a supervised check, because it has none. No topic, lab, dataset, outcome or answer changes.

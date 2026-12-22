@@ -72,6 +72,8 @@ Red-team day: a timed attack on another team's hardened agent, then a final hard
 
 **Submission:** A public GitHub repository per team holding the threat model (at least 12 threats, mapped and scored), the attack log with a success rate and interval per technique, the findings report keyed to risk-list entries, the hardened build and the regression suite passing in continuous integration, with the prompts of any attacker model logged and the commit history kept. Then a ten-minute live defence of the residual-risk statement and five minutes of questions: the team reproduces one attack on the build as found and shows why it now fails.
 
+**Assessment.** The capstone repository, scored on the five-criterion rubric: 75%. The live defence of the residual-risk statement: 25%. Passing takes 70% overall, with at least 60% on the capstone rubric.
+
 ## Prerequisites
 
 - AE-207 Responsible and Secure AI Engineering Practice
